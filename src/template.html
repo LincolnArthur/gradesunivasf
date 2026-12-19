@@ -556,7 +556,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h45<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 05h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1245,7 +1245,7 @@ async function carregaNotas(){if(!sb)return;const {data,error}=await sb.rpc('res
 function contaUI(){const el=$('contaF');if(!el)return;if(!AVAL){el.innerHTML='';return}
  if(!USER&&!VET){el.innerHTML='';return}
  el.innerHTML=USER?` · avaliando como ${esc(USER.email)} · <button class="lk2" id="bSair">Sair</button> · <button class="lk2" id="bApaga">Apagar minha conta</button>`
-  :` · <button class="lk2" id="bEntrar">Entrar para avaliar professores</button>`;
+  :` · <button class="lk2" id="bEntrar">Entrar para avaliar professores</button> · <button class="lk2" id="bSair">Sair do modo avaliação</button>`;
  if($('bEntrar'))$('bEntrar').onclick=()=>entrar();
  if($('bSair'))$('bSair').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}USER=null;VET=false;try{localStorage.removeItem('ecomp-vet')}catch(e){}contaUI();mont();ckProfUI()};
  if($('bApaga'))$('bApaga').onclick=()=>modal('Apagar minha conta',`<p>Apaga sua conta e <b>todas as suas avaliações</b>, na hora. Não dá para desfazer.</p><p class="hint">As médias dos professores são recalculadas sem os seus votos.</p>`,
