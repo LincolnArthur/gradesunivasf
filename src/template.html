@@ -262,6 +262,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
   <div class="acts">
    <button class="btn pri" id="bAuto">Montar automaticamente</button>
    <div class="rng"><span>até</span><div class="rw"><input id="maxCH" type="range" min="120" max="600" step="30" value="420" aria-label="Limite de horas da grade" aria-valuetext="420 horas"><output class="bub" id="chOut" aria-hidden="true">420 h</output></div><b class="chv" id="chTxt">420 h</b></div>
+   <button class="btn" id="bShare">Compartilhar</button>
    <button class="btn" id="bCopy">Copiar</button>
    <button class="btn" id="bLimpaSel">Limpar</button>
   </div>
@@ -606,7 +607,7 @@ footer a{color:#fff}
 
 <div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-t="pular">Pular</button><button type="button" class="btn" data-t="volta">Voltar</button><button type="button" class="btn pri" data-t="vai">Próximo</button></div></div></div>
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 14h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 15h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1476,6 +1477,68 @@ addEventListener('resize',()=>{if(!$('tut').hidden)tutPasso()});
  d.close=(...a)=>{if(!d.open||calmo.matches){clearTimeout(tm);d.classList.remove('saindo');return fecha(...a)}if(tm)return;d.classList.add('saindo');tm=setTimeout(()=>{tm=0;d.classList.remove('saindo');fecha(...a)},230)};
  d.showModal=(...a)=>{if(tm){clearTimeout(tm);tm=0;d.classList.remove('saindo');return}if(!d.open)abre(...a)};
  d.addEventListener('cancel',e=>{e.preventDefault();d.close()})});
+
+
+/* ---------- compartilhar a grade como imagem ----------
+   desenho a grade num canvas do zero (fica nítido, sem depender de print da tela).
+   1080 de largura lógica x2 = 2160 px, bom pra story e pra imprimir */
+function rrect(x,c,y,w,h,r){x.beginPath();x.roundRect?x.roundRect(c,y,w,h,r):x.rect(c,y,w,h)}
+function corta(x,t,max){t=String(t);if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'}
+async function desenhaGrade(){const ch=chosen();if(!ch.length)return null;
+ try{await document.fonts.ready}catch(e){}
+ const esc_=document.documentElement.dataset.modo==='escuro',F='Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+ const C=esc_?{bg:'#0f1319',pa:'#171c24',ln:'#2a3340',ink:'#e8edf4',mu:'#8d99a8'}:{bg:'#f4f7fb',pa:'#ffffff',ln:'#dde4ee',ink:'#16212e',mu:'#6b7787'};
+ const map={};ch.forEach(o=>o.cells.forEach(c=>(map[c]=map[c]||[]).push(o)));
+ const used=SLOTS.filter(sl=>DAYS.some(d=>map[d+'@'+sl]));
+ const i0=Math.min(SLOTS.indexOf(used[0]),SLOTS.indexOf('08:00')),i1=Math.max(SLOTS.indexOf(used[used.length-1]),SLOTS.indexOf('17:00'));
+ const rows=SLOTS.slice(i0,i1+1),dshow=DAYS.filter(d=>d!=='7'||SLOTS.some(sl=>map['7@'+sl]));
+ const col={};ch.forEach((o,i)=>col[o.s]=COLORS[i%COLORS.length]);
+ const tot=ch.reduce((a,o)=>a+chOf(o.s),0);
+ const W=1080,P=60,TW=84,HD=64,RH=Math.max(58,Math.min(80,Math.floor(1100/rows.length)));
+ const gx=P+TW,gw=W-P-gx,cw=gw/dshow.length,gy=P+150,gh=rows.length*RH;
+ const lista=[...new Map(ch.map(o=>[o.s,o])).values()],LH=44,ly=gy+HD+gh+56,H=ly+lista.length*LH+110;
+ const k=2,cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;const x=cv.getContext('2d');x.scale(k,k);
+ x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+ /* título */
+ x.fillStyle=C.ink;x.font=`600 54px ${F}`;x.textBaseline='alphabetic';x.fillText('Minha grade',P,P+56);
+ x.fillStyle=C.mu;x.font=`400 26px ${F}`;x.fillText(`Eng. de Computação · UNIVASF · ${lista.length} disciplina${lista.length>1?'s':''} · ${tot} h`,P,P+100);
+ /* cartão da grade */
+ x.fillStyle=C.pa;rrect(x,P-14,gy-14,W-2*P+28,HD+gh+28,28);x.fill();x.strokeStyle=C.ln;x.lineWidth=1.5;x.stroke();
+ x.textAlign='center';x.fillStyle=C.ink;x.font=`600 26px ${F}`;dshow.forEach((d,i)=>x.fillText(DN[d].toUpperCase(),gx+cw*i+cw/2,gy+42));
+ x.strokeStyle=C.ln;x.lineWidth=1;
+ rows.forEach((sl,r)=>{const y=gy+HD+r*RH;x.beginPath();x.moveTo(gx,y);x.lineTo(gx+gw,y);x.stroke();x.fillStyle=C.mu;x.font=`500 22px ${F}`;x.textAlign='right';x.fillText(fmtT(sl),gx-14,y+8)});
+ dshow.forEach((d,i)=>{if(!i)return;x.beginPath();x.moveTo(gx+cw*i,gy+HD);x.lineTo(gx+cw*i,gy+HD+gh);x.stroke()});
+ /* aulas (mesma lógica de faixas da tela, pra choques ficarem lado a lado) */
+ dshow.forEach((d,di)=>{const blocks=[];ch.forEach(o=>{const idx=o.cells.filter(c=>c.startsWith(d+'@')).map(c=>rows.indexOf(c.split('@')[1])).filter(v=>v>=0).sort((a,b)=>a-b);
+   let st=null,pr=null;idx.concat([null]).forEach(v=>{if(st===null){st=v;pr=v;return}if(v!==null&&v===pr+1){pr=v;return}blocks.push({o,a:st,b:pr+1});st=v;pr=v})});
+  blocks.sort((a,b)=>a.a-b.a||b.b-a.b);const lanes=[];blocks.forEach(bl=>{let l=lanes.findIndex(e=>e<=bl.a);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=bl.b;bl.l=l});
+  blocks.forEach(bl=>{bl.n=Math.max(...blocks.filter(z=>z.a<bl.b&&bl.a<z.b).map(z=>z.l))+1});
+  blocks.forEach(bl=>{const bw=cw/bl.n,bx=gx+cw*di+bw*bl.l+4,by=gy+HD+bl.a*RH+3,bh=(bl.b-bl.a)*RH-6,ww=bw-8;
+   x.save();rrect(x,bx,by,ww,bh,16);x.fillStyle=col[bl.o.s];x.fill();x.clip();
+   if(bl.n>1){x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=10;for(let t=-bh;t<ww+bh;t+=26){x.beginPath();x.moveTo(bx+t,by);x.lineTo(bx+t+bh,by+bh);x.stroke()}}
+   x.textAlign='left';x.fillStyle='#fff';const px=bx+14,mx=ww-24;let ty=by+34;
+   x.font=`700 ${ww<120?22:26}px ${F}`;x.fillText(corta(x,(isX(bl.o.s)?dname(bl.o.s):bl.o.s)+(bl.o.turma?' '+bl.o.turma:''),mx),px,ty);
+   x.font=`500 ${ww<120?18:21}px ${F}`;x.globalAlpha=.92;
+   if(bh>70){ty+=30;x.fillText(corta(x,fmtT(rows[bl.a])+'–'+fmtT(slotEnd(rows[bl.b-1])),mx),px,ty)}
+   if(bh>104&&bl.o.prof){ty+=28;x.fillText(corta(x,shortProf(bl.o.prof),mx),px,ty)}
+   x.restore()})});
+ /* lista das disciplinas */
+ x.textAlign='left';x.fillStyle=C.ink;x.font=`600 28px ${F}`;x.fillText('Disciplinas',P,ly-8);
+ lista.forEach((o,i)=>{const y=ly+20+i*LH;x.fillStyle=col[o.s];rrect(x,P,y,20,20,6);x.fill();
+  x.fillStyle=C.ink;x.font=`600 24px ${F}`;const sg=isX(o.s)?'':o.s;x.fillText(sg,P+34,y+18);const off=sg?x.measureText(sg).width+16:0;
+  x.fillStyle=C.mu;x.font=`400 24px ${F}`;x.fillText(corta(x,dname(o.s)+(o.prof?' · '+shortProf(o.prof):''),W-2*P-34-off-70),P+34+off,y+18);
+  x.textAlign='right';x.fillText(chOf(o.s)+' h',W-P,y+18);x.textAlign='left'});
+ x.fillStyle=C.mu;x.font=`400 20px ${F}`;x.textAlign='center';x.fillText('lincolnarthur.github.io/gradesunivasf',W/2,H-40);
+ return cv}
+async function compartilharGrade(){const bt=$('bShare');if(!chosen().length){modal('Grade vazia','<p>Escolha pelo menos uma turma antes de compartilhar.</p>',[['OK',()=>{},'pri']]);return}
+ bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';let cv=null;try{cv=await desenhaGrade()}catch(e){}bt.disabled=false;bt.textContent=t0;
+ if(!cv){modal('Não deu pra gerar','<p>Não consegui desenhar a imagem neste navegador.</p>',[['OK',()=>{},'pri']]);return}
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const url=URL.createObjectURL(blob);
+ const arq=new File([blob],'minha-grade.png',{type:'image/png'});const podeShare=!!(navigator.canShare&&navigator.canShare({files:[arq]}));
+ const baixar=()=>{const a=document.createElement('a');a.href=url;a.download='minha-grade.png';document.body.append(a);a.click();a.remove();return false};
+ modal('Compartilhar grade',`<img src="${url}" alt="Imagem da sua grade" style="width:100%;border-radius:14px;display:block;border:1px solid var(--ln)"><p class="hint" style="margin-top:8px">${cv.width} × ${cv.height} px</p>`,
+  [['Fechar',()=>{URL.revokeObjectURL(url)}],['Salvar imagem',baixar],...(podeShare?[['Compartilhar',()=>{navigator.share({files:[arq],title:'Minha grade'}).catch(()=>{});return false},'pri']]:[])])}
+$('bShare').onclick=()=>compartilharGrade();
 
 /* ---------- etapas ---------- */
 const VIEWS=['cursadas','minhas','ofertas','grade'];
