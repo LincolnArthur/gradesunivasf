@@ -4,7 +4,7 @@
 -- regras (tão na política de privacidade também):
 --  - só conta @discente.univasf.edu.br avalia
 --  - ninguém lê o voto de ninguém, o site só recebe as médias
---  - a média só aparece com 5 avaliações ou mais
+--  - ninguém vê estrela nem etiqueta: o site só mostra um nível de dificuldade, com 5 avaliações ou mais
 --  - só estrela (1 a 5) e etiqueta de uma lista fixa, sem texto livre
 --  - professor que pedir sai (tabela retirados)
 --  - só vota quem colocou o código de convite (tabela liberados)
@@ -147,21 +147,32 @@ drop trigger if exists avaliacoes_atualizado on public.avaliacoes;
 create trigger avaliacoes_atualizado before update on public.avaliacoes
   for each row execute function public.toca_atualizado();
 
--- ---------- o que todo mundo vê: só as médias, e só com 5 avaliações ou mais ----------
+-- ---------- o que todo mundo vê: só o nível de dificuldade, e só com 5 avaliações ou mais ----------
+-- estrela e etiqueta nunca saem do banco. cada voto vira um número de dificuldade:
+--   (5 - estrelas) * 0.75   (5 estrelas = 0, 3 = 1.5, 1 = 3)
+--   + 0.5 por etiqueta que pesa (exigente, prova longa, prova fora da aula, ritmo rápido, muitas listas,
+--     muitos trabalhos, explicação confusa, não responde dúvida, cobra presença)
+--   - 0.35 por etiqueta que alivia (explica bem, avaliação justa, tira dúvidas, bom material)
+-- a média disso vira o nível: 0 = Easy d+ (< 0.5), 1 = Easy (< 1.2), 2 = Médio (< 2), 3 = Hard (< 2.8), 4 = Extra Hard
+drop function if exists public.resumo();
 create or replace function public.resumo()
-returns table (prof text, n int, media numeric, tags jsonb)
+returns table (prof text, nivel smallint)
 language sql stable security definer set search_path = public as $$
-  select a.prof,
-         count(*)::int,
-         round(avg(a.estrelas)::numeric, 2),
-         coalesce((select jsonb_object_agg(t.tag, t.c)
-                     from (select x.tag, count(*) c
-                             from public.avaliacoes a2, unnest(a2.tags) as x(tag)
-                            where a2.prof = a.prof
-                            group by x.tag having count(*) >= 2) t), '{}'::jsonb)
-    from public.avaliacoes a
-   where not exists (select 1 from public.retirados r where r.nome = a.prof)
-   group by a.prof
+  with v as (
+    select a.prof,
+           (5 - a.estrelas) * 0.75
+           + 0.5  * cardinality(array(select unnest(a.tags) intersect select unnest(array[
+               'exigente','prova_longa','prova_fora','ritmo','listas','trabalhos','confusa','sem_retorno','chamada'])))
+           - 0.35 * cardinality(array(select unnest(a.tags) intersect select unnest(array[
+               'didatica','justa','duvidas','material']))) as d
+      from public.avaliacoes a
+     where not public.retirado(a.prof)
+  )
+  select prof,
+         (case when avg(d) < 0.5 then 0 when avg(d) < 1.2 then 1 when avg(d) < 2.0 then 2
+               when avg(d) < 2.8 then 3 else 4 end)::smallint
+    from v
+   group by prof
   having count(*) >= 5
 $$;
 revoke all on function public.resumo() from public;

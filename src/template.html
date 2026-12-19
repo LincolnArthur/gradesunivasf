@@ -250,7 +250,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    <label class="ckl"><input type="checkbox" data-pri="lib" checked> Disciplinas que destravam muitas outras</label>
    <label class="ckl"><input type="checkbox" data-pri="atr" checked> Período: o seu primeiro; adiantadas só a partir do 3º, e aos poucos</label>
    <label class="ckl"><input type="checkbox" data-pri="mar" checked> TCC e Estágio</label>
-   <label class="ckl" id="ckProf" hidden><input type="checkbox" data-pri="prof" checked> Nota dos professores, dada por outros alunos (muda o peso da turma em até 10%)</label>
+   <label class="ckl" id="ckProf" hidden><input type="checkbox" data-pri="prof" checked> Dificuldade dos professores, pela avaliação dos veteranos (muda o peso da turma em até 10%)</label>
    <button class="btn lnk" id="bPesos">Ver o peso de cada disciplina</button>
   </details>
   <div id="warns"></div>
@@ -468,7 +468,14 @@ footer .leg{margin-top:6px;line-height:1.7}
 .pfs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
 .pfs>span{font-size:11px;color:var(--mu);margin-right:2px}
 .pfb{border:1px dashed var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11.5px;display:inline-flex;gap:6px;align-items:baseline;cursor:pointer}
-.pfb small{color:var(--mu);font-size:11px}.pfb.tem small{color:var(--ink);font-weight:600}
+.pfb small{color:var(--mu);font-size:11px}
+.dif{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;border:1px solid var(--ln);color:var(--ink);background:var(--soft)}
+.tb .dif{margin:3px 0 0;align-self:flex-start}
+.dif.d0{background:#e6f1fb;border-color:#b9d6f2;color:#14508a}.dif.d1{background:#eef5fb;border-color:#cfe1f2;color:#265990}
+.dif.d3{background:#fff1e0;border-color:#f3cd9b;color:#8a4b00}.dif.d4{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+:root[data-modo=escuro] .dif.d0{background:#173452;border-color:#24507a;color:#cfe6ff}:root[data-modo=escuro] .dif.d1{background:#1d2f42;border-color:#2b4561;color:#cfe0f2}
+:root[data-modo=escuro] .dif.d3{background:#3b2a12;border-color:#6a4a1c;color:#ffd7a3}:root[data-modo=escuro] .dif.d4{background:#000;border-color:#555;color:#fff}
+.nota .dif{font-size:15px;padding:4px 12px;margin-left:0}
 .nota{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}.nota b{font-size:30px;line-height:1}.nota span{color:var(--mu);font-size:13px}
 .stars{display:flex;gap:2px;margin:4px 0 2px}
 .stars button{font-size:30px;line-height:1;background:none;border:0;color:var(--ln);padding:2px 3px;cursor:pointer;transition:transform .15s var(--mola,ease)}
@@ -549,7 +556,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h45<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1015,8 +1022,8 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  const ch=chosen();const clash=o=>ch.filter(x=>x.s!==o.s&&x.cells.some(c=>o.cells.includes(c))).map(x=>isX(x.s)?dname(x.s).slice(0,18):x.s);
  const multiSrc=srcs.length>1;
  $('ofCount').textContent=`${vis.length} disciplina${vis.length===1?'':'s'}`+(only?' que você pode cursar':'');
- $('ofertas').innerHTML=vis.length?vis.map(s=>`<div class="og"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');
-   const cl=clash(o);return `<button class="tb ${cl.length?'cf':''}" data-s="${esc(s)}" data-id="${o.id}" aria-pressed="${on}"${cl.length?` aria-description="choque com ${esc(cl.join(', '))}"`:''}><b>${esc(o.turma?o.turma+' · ':'')}${esc(shortHor(o))}</b>${sub?`<small>${esc(sub.slice(0,60))}</small>`:''}${cl.length?`<small class="cfm">${on?'⚠ em choque com':'Choque com'} ${esc(cl.join(', '))}</small>`:''}</button>`}).join('')}</div>${AVAL?profRow(g[s]):''}</div>`).join('')
+ $('ofertas').innerHTML=vis.length?vis.map(s=>`<div class="og"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');const dfs=AVAL?[...new Set(profsDe(o).map(difDe).filter(x=>x!=null))]:[];
+   const cl=clash(o);return `<button class="tb ${cl.length?'cf':''}" data-s="${esc(s)}" data-id="${o.id}" aria-pressed="${on}"${cl.length?` aria-description="choque com ${esc(cl.join(', '))}"`:''}><b>${esc(o.turma?o.turma+' · ':'')}${esc(shortHor(o))}</b>${sub?`<small>${esc(sub.slice(0,60))}</small>`:''}${dfs.map(difTag).join('')}${cl.length?`<small class="cfm">${on?'⚠ em choque com':'Choque com'} ${esc(cl.join(', '))}</small>`:''}</button>`}).join('')}</div>${AVAL?profRow(g[s]):''}</div>`).join('')
   :`<p class="empty">${only?'Nenhuma das ofertas é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas” ou abra os filtros.':'Nada com esses filtros.'}</p>`;
  /* as que estão no arquivo mas tão bloqueadas por pré-requisito, mostro pra não parecer que não foram lidas */
  const why=s=>{const d=DISC[s];const miss=(d.pre||[]).filter(p=>!isDone(p));if(miss.length)return{t:'falta '+miss.join(', '),miss};if(d.marco)return{t:'precisa de mais carga horária cursada',miss:[]};return{t:'bloqueada',miss:[]}};
@@ -1176,7 +1183,7 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
   $('cal').classList.add('anim');setTimeout(()=>$('cal').classList.remove('anim'),900);
   prev=JSON.stringify(S.sel);if(fromZero)S.sel={};best.forEach(o=>S.sel[o.s]=o.id);all();if(location.hash!=='#grade')location.hash='#grade';
   const added=best.map(o=>nm(o.s));
-  modal('Grade montada',`${keep.length?`<p>${keep.length>1?`Mantive as <b>${keep.length}</b> disciplinas que você já tinha escolhido.`:'Mantive a disciplina que você já tinha escolhido.'}</p>`:''}${(()=>{const inB=new Set(best.map(o=>o.s));const ps=picks.map(([a,o])=>[a,o.filter(x=>!inB.has(x))]).filter(([a,o])=>o.length);return ps.length?`<p>Suas escolhas: ${esc(ps.map(([a,o])=>`${nm(a)} em vez de ${o.map(nm).join('/')}`).join('; '))}.</p>`:''})()}<p>${added.length?`Acrescentei <b>${added.length}</b>, pela ordem de peso: ${esc(added.join(', '))}.`:'Não coube mais nenhuma disciplina sem choque ou dentro do limite de horas.'}</p>${cedo.size?`<p class="hint">Deixei de fora ${cedo.size} adiantada${cedo.size>1?'s':''} demais para quem está no ${curP()}º período (${esc([...cedo].join(', '))}). Se quiser, escolha à mão em Ofertas.</p>`:''}${AVAL&&priOn('prof')?`<p class="hint">${usouNota?'A <b>nota dos professores</b>, dada por outros alunos, entrou no cálculo: muda o peso de cada turma em até 10%.':'O critério <b>nota dos professores</b> está ligado, mas nenhum professor destas turmas tem nota ainda (precisa de 5 avaliações).'} Para desligar: Critérios da montagem automática.</p>`:''}<p class="hint">Limite: ${max} h. Para trocar uma turma, toque em outra em Ofertas.</p>`,
+  modal('Grade montada',`${keep.length?`<p>${keep.length>1?`Mantive as <b>${keep.length}</b> disciplinas que você já tinha escolhido.`:'Mantive a disciplina que você já tinha escolhido.'}</p>`:''}${(()=>{const inB=new Set(best.map(o=>o.s));const ps=picks.map(([a,o])=>[a,o.filter(x=>!inB.has(x))]).filter(([a,o])=>o.length);return ps.length?`<p>Suas escolhas: ${esc(ps.map(([a,o])=>`${nm(a)} em vez de ${o.map(nm).join('/')}`).join('; '))}.</p>`:''})()}<p>${added.length?`Acrescentei <b>${added.length}</b>, pela ordem de peso: ${esc(added.join(', '))}.`:'Não coube mais nenhuma disciplina sem choque ou dentro do limite de horas.'}</p>${cedo.size?`<p class="hint">Deixei de fora ${cedo.size} adiantada${cedo.size>1?'s':''} demais para quem está no ${curP()}º período (${esc([...cedo].join(', '))}). Se quiser, escolha à mão em Ofertas.</p>`:''}${AVAL&&priOn('prof')?`<p class="hint">${usouNota?'A <b>dificuldade dos professores</b> entrou no cálculo: muda o peso de cada turma em até 10%.':'O critério <b>dificuldade dos professores</b> está ligado, mas nenhum professor destas turmas tem avaliações suficientes ainda.'} Para desligar: Critérios da montagem automática.</p>`:''}<p class="hint">Limite: ${max} h. Para trocar uma turma, toque em outra em Ofertas.</p>`,
    [['Desfazer',()=>{S.sel=JSON.parse(prev);all()}],['OK',()=>{},'pri']])}
  step()}
 $('bAuto').onclick=()=>ocupado($('bAuto'),'Montando…',()=>autoMontar(false));
@@ -1188,7 +1195,7 @@ $('bCopy').onclick=async()=>{const ch=chosen();const t=ch.map(o=>`${isX(o.s)?dna
 /* ---------- avaliação de professores (supabase) ----------
    só @discente avalia e o público só vê as médias (função resumo(), com 5 avaliações ou mais). ver supabase/2_schema.sql */
 const SB={url:'__SB_URL__',key:'__SB_KEY__'},AVAL=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB.url)&&SB.key.length>20;
-const TERMOS_V='2026-12-19',DOM_ALUNO='discente.univasf.edu.br';
+const TERMOS_V='2026-12-19b',DOM_ALUNO='discente.univasf.edu.br';
 const TAGS=[['Positivas',[['didatica','Explica bem'],['pontual','Pontual'],['quadro','Quadro organizado'],['duvidas','Tira dúvidas'],['material','Bom material'],['justa','Avaliação justa']]],
  ['Neutras',[['listas','Muitas listas'],['prova_longa','Prova longa'],['chamada','Cobra presença'],['exigente','Exigente'],['trabalhos','Muitos trabalhos'],['ritmo','Ritmo rápido']]],
  ['Negativas',[['confusa','Explicação confusa'],['atrasa','Atrasa as aulas'],['prova_fora','Prova não condiz com a aula'],['correcao','Demora a corrigir'],['canceladas','Muitas aulas canceladas'],['sem_retorno','Não responde dúvidas']]]];
@@ -1203,14 +1210,19 @@ async function checaVet(){const m=location.hash.match(/^#v-([A-Za-z0-9_-]{6,})$/
  let ok=false;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1]));ok=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===VET_H}catch(e){}
  if(!ok)return;VET=true;try{localStorage.setItem('ecomp-vet','1')}catch(e){}contaUI();mont();
  if(AVAL)modal('Avaliação de professores','<p>Pronto, a avaliação tá liberada neste aparelho. Toque no nome de um professor em Ofertas pra avaliar.</p>',[['OK',()=>{},'pri']])}/* CONV: se essa conta já colocou o código de convite */
-try{RAT=JSON.parse(localStorage.getItem('ecomp-aval')||'{}').d||{}}catch(e){}
+try{localStorage.removeItem('ecomp-aval');RAT=JSON.parse(localStorage.getItem('ecomp-dif')||'{}').d||{}}catch(e){}
+/* o banco só devolve o nível (0 a 4), estrela e etiqueta nunca chegam aqui */
+const NIVEIS=['Easy d+','Easy','Médio','Hard','☠️ Extra Hard'];
+const difDe=p=>RAT[p]&&RAT[p].nv!=null?RAT[p].nv:null;
+const difTag=nv=>nv==null?'':`<small class="dif d${nv}">${NIVEIS[nv]}</small>`;
 const profsDe=o=>(o.prof||'').split(' / ').map(x=>x.trim()).filter(x=>PSET.has(x));
-const fmtN=m=>(+m).toFixed(1).replace('.',',');
 const curto=p=>{const w=p.split(' ');return w.length>2?w[0]+' '+w[w.length-1]:p};
 /* nota no montador: 1 estrela = 0.90, 3 = 1.00, 5 = 1.10. sem nota (menos de 5 avaliações) fica 1 */
-function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(p=>RAT[p]).filter(Boolean);if(!r.length)return 1;return 1+0.05*(r.reduce((a,x)=>a+x.m,0)/r.length-3)}
-function profRow(L){let ps=[...new Set(L.flatMap(profsDe))];if(!podeAvaliar())ps=ps.filter(p=>RAT[p]);if(!ps.length)return '';
- return `<div class="pfs"><span>Professores:</span>${ps.map(p=>{const r=RAT[p];return `<button class="pfb${r?' tem':''}" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}<small>${r?`★ ${fmtN(r.m)} (${r.n})`:'sem nota'}</small></button>`}).join('')}</div>`}
+/* no montador: Easy d+ vale 1.10, Médio 1.00, Extra Hard 0.90 */
+function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(difDe).filter(x=>x!=null);if(!r.length)return 1;return 1+0.05*(2-r.reduce((a,x)=>a+x,0)/r.length)}
+/* chips pra avaliar: só pra veterano. quem não é veterano vê a dificuldade direto na turma */
+function profRow(L){if(!podeAvaliar())return '';const ps=[...new Set(L.flatMap(profsDe))];if(!ps.length)return '';
+ return `<div class="pfs"><span>Avaliar:</span>${ps.map(p=>`<button class="pfb" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}${difTag(difDe(p))}</button>`).join('')}</div>`}
 $('bSobre').onclick=()=>sobre();
 $('ofertas').addEventListener('click',e=>{const b=e.target.closest('.pfb');if(b)fichaProf(b.dataset.prof)});
 function sbLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
@@ -1228,8 +1240,8 @@ async function trataSessao(ses){const u=ses?.user||null;
  if(u&&!antes){let v=null,f=null;try{v=sessionStorage.getItem('ecomp-volta');f=sessionStorage.getItem('ecomp-ficha');sessionStorage.removeItem('ecomp-volta');sessionStorage.removeItem('ecomp-ficha')}catch(e){}
   if(v&&location.hash!==v)location.hash=v;if(f)setTimeout(()=>fichaProf(f),300)}}
 async function carregaNotas(){if(!sb)return;const {data,error}=await sb.rpc('resumo');if(error)throw error;
- RAT={};(data||[]).forEach(r=>RAT[r.prof]={n:r.n,m:+r.media,t:r.tags||{}});
- try{localStorage.setItem('ecomp-aval',JSON.stringify({at:Date.now(),d:RAT}))}catch(e){}ckProfUI();mont()}
+ RAT={};(data||[]).forEach(r=>RAT[r.prof]={nv:+r.nivel});
+ try{localStorage.setItem('ecomp-dif',JSON.stringify({at:Date.now(),d:RAT}))}catch(e){}ckProfUI();mont()}
 function contaUI(){const el=$('contaF');if(!el)return;if(!AVAL){el.innerHTML='';return}
  if(!USER&&!VET){el.innerHTML='';return}
  el.innerHTML=USER?` · avaliando como ${esc(USER.email)} · <button class="lk2" id="bSair">Sair</button> · <button class="lk2" id="bApaga">Apagar minha conta</button>`
@@ -1249,11 +1261,10 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
  if(USER&&sb&&CONV==null){try{const {data,error}=await sb.rpc('esta_liberado');if(!error)CONV=!!data}catch(e){}}
  if(USER&&sb){try{const {data}=await sb.from('avaliacoes').select('estrelas,tags,aceite').eq('prof',p).maybeSingle();meu=data}catch(e){}}
  const onde=[...new Set(S.of.filter(o=>profsDe(o).includes(p)).map(o=>isX(o.s)?dname(o.s):o.s))];
- const tagsTop=r?Object.entries(r.t).sort((a,b)=>b[1]-a[1]).filter(([k])=>TAGN[k]):[];
  let st=meu?.estrelas||0;const sel=new Set(meu?.tags||[]);
  const corpo=`<div class="fic">${onde.length?`<p class="hint">Nas ofertas: ${esc(onde.join(', '))}</p>`:''}
-  ${r?`<div class="nota"><b>${fmtN(r.m)}</b><span>★ média de ${r.n} avaliações</span></div>${tagsTop.length?`<div class="tgs">${tagsTop.map(([k,c])=>`<span class="tg ro">${esc(TAGN[k])} · ${c}</span>`).join('')}</div>`:''}`
-   :`<p>Ainda não tem 5 avaliações. A nota aparece quando tiver.</p>`}
+  ${difDe(p)!=null?`<div class="nota"><span>Dificuldade</span><b class="dif d${difDe(p)}">${NIVEIS[difDe(p)]}</b></div>`:`<p>Ainda não tem avaliações suficientes pra mostrar a dificuldade.</p>`}
+  <p class="hint">Ninguém vê as estrelas nem as etiquetas: o site só mostra o nível de dificuldade, calculado com 5 avaliações ou mais.</p>
   ${!podeAvaliar()?'':`<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">`}
   ${!podeAvaliar()?'':!sb?`<p class="hint">Avaliações indisponíveis no momento.</p>`
    :!USER?`<p>Para avaliar, entre com seu e-mail <b>@${DOM_ALUNO}</b>. Ninguém vê quem votou.</p><div class="row"><button class="btn pri" id="fEntrar">Entrar com o Google</button></div>`
@@ -1282,7 +1293,7 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
   const bt=$('fSalva');bt.disabled=true;msg('Salvando…');
   const {error}=await sb.from('avaliacoes').upsert({prof:p,votante:USER.id,estrelas:st,tags:[...sel],aceite:TERMOS_V},{onConflict:'prof,votante'});bt.disabled=false;
   if(error){msg(error.code==='42501'?'Não deu para salvar: a conta não está liberada pelo código de convite, ou este professor pediu para não ser avaliado.':'Não deu para salvar agora. Tente de novo.');return}
-  confirma(bt,'Salvo ✓');msg('Obrigado! Sua avaliação entra na média, que só aparece com 5 ou mais.');try{await carregaNotas()}catch(e){}};
+  confirma(bt,'Salvo ✓');msg('Valeu! Sua avaliação entra no cálculo da dificuldade, que só aparece com 5 avaliações ou mais.');try{await carregaNotas()}catch(e){}};
  if($('fApaga'))$('fApaga').onclick=async()=>{const {error}=await sb.from('avaliacoes').delete().eq('prof',p).eq('votante',USER.id);
   if(error)return msg('Não deu para apagar agora.');try{await carregaNotas()}catch(e){}fichaProf(p)}}
 /* termos e privacidade abrem aqui dentro, mas os links também funcionam como página (termos.html e privacidade.html) */
