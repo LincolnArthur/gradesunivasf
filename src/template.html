@@ -6,7 +6,9 @@
 <title>Engenharia de Computação UNIVASF — grade e montador</title>
 <meta name="claude:search" content="Planejador de matrícula de Engenharia de Computação em três passos: marcar as disciplinas já cursadas, enviar o PDF ou a planilha de oferta do colegiado e montar a grade semanal sem choques. Lista simples por período com ementas, pré-requisitos e optativas; parecido com um planejador de horários ou fluxograma de curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--pa:#fff;--ink:#3a3a3a;--mu:#7a7a7a;--ln:#dcdcdc;--soft:#f4f4f4;
 --blue:#1769b0;--blued:#265990;--track:#b8cbd9;--dark:#616161;--light:#eeeeee;--ac:#1769b0;--acd:#265990;
@@ -29,6 +31,22 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 12px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+/* tela de carregamento: logo se desenhando + barrinha no topo, tipo a do youtube */
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f4f7fb;transition:opacity .3s ease,visibility .3s}
+:root[data-modo=escuro] #splash{background:#0f1319}
+#splash.fora{opacity:0;visibility:hidden}
+#splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;font:600 15px/1.2 Poppins,system-ui,sans-serif;color:#1c2a3a}
+:root[data-modo=escuro] #splash .sp-in{color:#e6ebf2}
+#splash svg path{stroke-dasharray:100;stroke-dashoffset:70;animation:spDesenha .9s ease-in-out infinite alternate}
+#splash svg path+path{animation-delay:.18s}
+@keyframes spDesenha{to{stroke-dashoffset:0}}
+#splash .sp-bar{position:fixed;top:0;left:0;height:3px;width:100%;overflow:hidden}
+#splash .sp-bar::before{content:'';position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#1769b0,#3f8f5a);border-radius:0 3px 3px 0;animation:spBarra 1.1s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes spBarra{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#splash svg path{animation:none;stroke-dashoffset:0}#splash .sp-bar::before{animation-duration:2.4s}}
+</style>
+<div id="splash" aria-hidden="true"><div class="sp-bar"></div><div class="sp-in"><svg width="64" height="47" viewBox="0 0 30 22"><path pathLength="100" d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path pathLength="100" d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg></div></div>
 <input type="file" id="file" class="vh" accept=".pdf,.xls,.xlsx,.ods,.xml,.csv,.txt,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/xml,application/xml,text/csv,text/plain" multiple>
 
 <style>
@@ -57,10 +75,9 @@ nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
  body{padding-bottom:58px}}
 </style>
 <script>try{if(localStorage.getItem('ecomp-modo')==='escuro')document.documentElement.dataset.modo='escuro'}catch(e){}</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lente" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="lenteMapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale=".045" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header>
  <div class="wrap top">
-  <a class="logo" href="#ofertas"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg><span><b>Eng. Computação</b><small class="cred">Inspirado por Daniel e Maic</small></span></a>
+  <a class="logo" href="#grade"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg><span><b>Eng. Computação</b><small class="cred">Inspirado por Daniel e Maic</small></span></a>
   <button class="tema" id="bTema" type="button" aria-label="Modo escuro" title="Modo escuro"><svg class="ic-lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3V1.5M12 22.5V21M3 12H1.5M22.5 12H21M5.6 5.6 4.5 4.5M19.5 19.5l-1.1-1.1M5.6 18.4l-1.1 1.1M19.5 4.5l-1.1 1.1"/><circle cx="12" cy="12" r="4.5"/></svg></button>
   <label class="up" for="file" id="upTop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Enviar<span class="upx"> ofertas</span></label>
  </div>
@@ -372,7 +389,7 @@ dialog[open]{animation:popo .24s cubic-bezier(.2,.9,.3,1.05)}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 /* efeito de vidro estilo iOS
-   vidro claro, borda com brilho, botões flutuando e lente nas bordas (só no chrome/android) */
+   vidro claro, borda com brilho e botões flutuando */
 :root{
  --mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
  --suave:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001);
@@ -396,7 +413,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .cal{border-radius:22px;overflow:hidden}.cal .hd{background:transparent}
 /* cabeçalho sem barra, o conteúdo some num desfoque quando rola */
 header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;isolation:isolate}
-header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 72%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 72%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
 /* cápsulas */
 .btn,.up,.tema,.busca,.segc,.selbar,.qopt,.drop.sm{border-radius:999px}
 .btn.pri,.up{background:linear-gradient(180deg,rgba(40,130,210,.96),rgba(23,105,176,.96));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 6px 18px rgba(23,105,176,.32)}
@@ -425,7 +442,7 @@ header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-e
  footer{padding-bottom:116px}
 }
 /* janelas: cantos bem redondos e título sem faixa */
-dialog{border-radius:28px;overflow:hidden;background:var(--vd2)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+dialog{border-radius:28px;overflow:hidden;background:var(--vd2)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
 @media(max-width:700px){#dlg{border-radius:0;background:color-mix(in srgb,var(--bg) 97%,transparent)!important}}
 dialog .dh{background:transparent!important;color:var(--ink);padding:18px 20px 4px}
 dialog .dh h2{font-size:18px}dialog .dh p{color:var(--mu)}
@@ -463,6 +480,18 @@ body.sem-cur #progW{display:none}
 .mhv{border:1px dashed var(--ln);border-radius:14px;padding:18px;text-align:center;color:var(--mu);margin-top:10px}#tabs a.ext svg{width:10px;height:10px;margin-left:3px;vertical-align:1px;opacity:.7}
 .jac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.jac label{font-weight:600}.jac small{color:var(--mu);font-size:11.5px;flex-basis:100%}
 footer .leg{margin-top:6px;line-height:1.7}
+#ofertas .og{content-visibility:auto;contain-intrinsic-size:auto 180px}
+#tut{position:fixed;inset:0;z-index:300}
+#tut .tut-buraco{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,12,20,.6);pointer-events:none;transition:top .35s var(--suave,ease),left .35s var(--suave,ease),width .35s var(--suave,ease),height .35s var(--suave,ease)}
+#tut .tut-buraco.nada{top:50%;left:50%;width:0;height:0}
+#tut .tut-cartao{position:fixed;width:min(340px,calc(100vw - 24px));padding:16px 16px 12px;border-radius:20px;background:var(--pa);color:var(--ink);border:1px solid var(--ln);box-shadow:0 12px 40px rgba(0,0,0,.25);transition:top .35s var(--suave,ease),left .35s var(--suave,ease)}
+#tut .tut-n{display:block;font-size:11px;color:var(--mu);letter-spacing:.04em;margin-bottom:2px}
+#tut .tut-t{display:block;font-size:16px;margin-bottom:4px}
+#tut .tut-d{margin:0 0 12px;font-size:13.5px;line-height:1.45}
+#tut .tut-b{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+#tut .tut-b [data-t=pular]{margin-right:auto;background:none;border:0;color:var(--mu);padding:6px 2px;font:inherit;font-size:13px;cursor:pointer}
+#tut .tut-pts{display:flex;gap:4px;margin:0 0 10px}#tut .tut-pts i{width:6px;height:6px;border-radius:50%;background:var(--ln)}#tut .tut-pts i.on{background:var(--blue);width:16px;border-radius:3px}
+
 .dmode{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff4d6;color:#3d2e00;font-size:14px;border-bottom:1px solid #e8d49a}
 :root[data-modo=escuro] .dmode{background:#3a3012;color:#ffe9a8;border-color:#5c4b1c}footer .leg button.lk2{background:none;border:0;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-decoration:underline}
 .pfs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
@@ -495,9 +524,6 @@ footer .leg{margin-top:6px;line-height:1.7}
 .tb small{opacity:.85}
 .hint{line-height:1.5}
 
-/* lente nas bordas, só funciona no chrome/android */
-@media(max-width:700px){.lente #tabs,.lente .selbar{-webkit-backdrop-filter:url(#lente) blur(5px) saturate(200%) brightness(1.05);backdrop-filter:url(#lente) blur(5px) saturate(200%) brightness(1.05)}
- :root[data-modo=escuro].lente #tabs,:root[data-modo=escuro].lente .selbar{backdrop-filter:url(#lente) blur(7px) saturate(170%) brightness(.92)}}
 /* brilho que acompanha o vidro */
 .tema,.segc,.busca{position:relative}
 .tema::after,.segc::after,#tabs::after,.selbar::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.18) 100%);mix-blend-mode:soft-light}
@@ -555,8 +581,9 @@ footer a{color:#fff}
 <dialog id="dlg" tabindex="-1"><div class="dh" id="dH"></div><div class="db" id="dB"></div><div class="df"><button class="btn" id="dTog"></button><button class="btn pri" id="dX">Fechar</button></div></dialog>
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
+<div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-t="pular">Pular</button><button type="button" class="btn" data-t="volta">Voltar</button><button type="button" class="btn pri" data-t="vai">Próximo</button></div></div></div>
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 12h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 14h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -621,8 +648,8 @@ function lista(){const q=norm($('q').value);if(!q){$('busList').innerHTML='<p cl
  $('busList').innerHTML=rs.length?rs.map(d=>row(d.s)).join(''):'<p class="empty">Nada encontrado.</p>'}
 function chips(a){return(a||[]).map(s=>`<span class="chip ${isDone(s)?'ok':'no'}">${esc(s)}</span>`).join('')||'—'}
 
-let sujo=false;const vAtual=()=>{let v=location.hash.slice(1);if(!ABA_CURSADAS&&v==='cursadas')v='minhas';return VIEWS.includes(v)?v:(ABA_CURSADAS?'cursadas':'ofertas')};
-function all(){prog();fluxo();trilhas();if(vAtual()==='cursadas'){if(v1==='bus')lista();sujo=true}else{lista();mont()}save();try{jacUI()}catch(e){}}
+let sujo=false;const vAtual=()=>{let v=location.hash.slice(1);if(!ABA_CURSADAS&&v==='cursadas')v='minhas';return VIEWS.includes(v)?v:(ABA_CURSADAS?'cursadas':'grade')};
+function all(){if(ABA_CURSADAS){prog();fluxo();trilhas()}if(vAtual()==='cursadas'){if(v1==='bus')lista();sujo=true}else{if(ABA_CURSADAS)lista();mont()}if(vAtual()==='minhas')minhas();save();try{jacUI()}catch(e){}}
 function toggle(s){const antes=snapSt();if(OPTS.includes(s)){const f=slotFill()[s];if(f&&f!=='manual'){S.done=S.done.filter(x=>x!==f)}else S.done=done(s)?S.done.filter(x=>x!==s):[...S.done,s]}else S.done=done(s)?S.done.filter(x=>x!==s):[...S.done,s];all();
  fx(s,antes)}
 
@@ -1102,10 +1129,7 @@ const gTab=()=>glide($('tabs'),$q('#tabs a[aria-current]'),$q('#tabs .ind'));
 function $q(x){return document.querySelector(x)}
 $q('.segc').addEventListener('click',()=>requestAnimationFrame(gSeg));addEventListener('hashchange',()=>requestAnimationFrame(()=>{gTab();gSeg()}));addEventListener('resize',()=>{gTab();gSeg()});
 requestAnimationFrame(()=>{gTab();gSeg();document.body.classList.add('pronto')});
-/* lente do vidro: distorce só perto das bordas, e só funciona em navegador chromium (chrome, brave, edge) */
-(function(){if(!/Chrome\//.test(navigator.userAgent)||/CriOS/.test(navigator.userAgent))return;const n=96,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),im=x.createImageData(n,n);
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/(n-1)*2-1,v=j/(n-1)*2-1,ex=Math.sign(u)*Math.pow(Math.abs(u),5),ey=Math.sign(v)*Math.pow(Math.abs(v),5),k=(j*n+i)*4;im.data[k]=128-ex*127;im.data[k+1]=128-ey*127;im.data[k+2]=128;im.data[k+3]=255}
- x.putImageData(im,0,0);$('lenteMapa').setAttribute('href',c.toDataURL());document.documentElement.classList.add('lente')})();
+
 /* botão que puxa o mouse (só no pc) */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('#bAuto,.up').forEach(b=>{
  b.addEventListener('pointermove',e=>{if(calmo.matches)return;const r=b.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;b.style.transform=`translate(${dx*6}px,${dy*5}px)`});
@@ -1223,7 +1247,7 @@ function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(difDe
 /* chips pra avaliar: só pra veterano. quem não é veterano vê a dificuldade direto na turma */
 function profRow(L){if(!podeAvaliar())return '';const ps=[...new Set(L.flatMap(profsDe))];if(!ps.length)return '';
  return `<div class="pfs"><span>Avaliar:</span>${ps.map(p=>`<button class="pfb" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}${difTag(difDe(p))}</button>`).join('')}</div>`}
-$('bSobre').onclick=()=>sobre();
+$('bSobre').onclick=()=>sobre();$('bTut').onclick=()=>tutorial();
 $('ofertas').addEventListener('click',e=>{const b=e.target.closest('.pfb');if(b)fichaProf(b.dataset.prof)});
 function sbLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
 function ckProfUI(){$('ckProf').hidden=!(AVAL&&(podeAvaliar()||Object.keys(RAT).length))}
@@ -1384,16 +1408,54 @@ function minhas(){const fe=S.done.filter(x=>DISC[x]);const ch=fe.reduce((a,x)=>a
 /* já abre no período atual, deixando o anterior aparecendo */
 function rolaPeriodo(){const sc=$q('#mhL .gscr');if(!sc)return;const c=sc.children[Math.max(0,perAuto()-2)];if(c)sc.scrollLeft=c.offsetLeft-sc.offsetLeft}
 $('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ementa(b.dataset.g)});
+
+/* ---------- tutorial (primeira visita e link "Tutorial" no rodapé). não fala da avaliação de professores ---------- */
+const TUT=[
+ {t:'Bem-vindo!',d:'Em menos de um minuto te mostro como montar sua grade aqui.'},
+ {v:'minhas',el:'#tabCur',t:'Suas cursadas',d:'Aqui aparecem as disciplinas que você já fez. Pra marcar, toque em “Marcar cursadas no Cursos UNIVASF” e, lá, use o botão “Montar minha grade” pra voltar com tudo.'},
+ {v:'ofertas',el:'#drop',t:'Envie as ofertas',d:'Mande o arquivo de ofertas do semestre (o PDF ou a planilha que o colegiado divulga). Ele é lido só no seu aparelho. Também dá pelo botão Enviar lá em cima.'},
+ {v:'ofertas',el:'#ofertas',t:'Escolha as turmas',d:'Depois de enviar, aparecem aqui as turmas que você pode cursar. Toque numa turma pra colocar ou tirar da grade.'},
+ {v:'grade',el:'#bAuto',t:'Ou deixe montar sozinho',d:'O site escolhe as disciplinas mais importantes pra você, sem choque de horário. O que você escolheu à mão continua.'},
+ {v:'grade',el:'.crit>summary',t:'Critérios',d:'Aqui você ajusta a montagem automática: limite de horas, seu período e o que deve pesar mais.'},
+ {v:'grade',el:'#cal',t:'Sua semana',d:'A grade da semana fica aqui. Listrado é choque de horário. Toque numa aula pra ver os detalhes ou tirar ela.'},
+ {el:'#bTema',t:'Claro ou escuro',d:'Troca o tema do site.'},
+ {t:'Pronto!',d:'Dá pra rever isso quando quiser no rodapé, em “Tutorial”. O site foi inspirado por Daniel e Maic e feito com ajuda de Inteligência Artificial; todo mérito vai pra eles.'}];
+let tutI=0;
+const tutVisivel=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'};
+function tutPasso(){const p=TUT[tutI],T=$('tut'),bur=T.querySelector('.tut-buraco'),car=T.querySelector('.tut-cartao');
+ if(p.v&&vAtual()!==p.v){location.hash='#'+p.v;route()}
+ T.querySelector('.tut-n').textContent=tutI&&tutI<TUT.length-1?`Passo ${tutI} de ${TUT.length-2}`:'';
+ T.querySelector('.tut-t').textContent=p.t;T.querySelector('.tut-d').textContent=p.d;
+ T.querySelector('.tut-pts').innerHTML=TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('');
+ T.querySelector('[data-t=volta]').hidden=!tutI;T.querySelector('[data-t=vai]').textContent=tutI===TUT.length-1?'Começar':'Próximo';
+ T.querySelector('[data-t=pular]').hidden=tutI===TUT.length-1;
+ requestAnimationFrame(()=>{const el=p.el&&$q(p.el);const vw=innerWidth,vh=innerHeight,cw=car.offsetWidth,ch=car.offsetHeight;
+  if(tutVisivel(el)){const fixo=!!el.closest('#tabs,header');if(!fixo)el.scrollIntoView({block:'center',behavior:'instant'});
+   const r=el.getBoundingClientRect(),m=6,top=Math.max(4,r.top-m),h=Math.min(r.height+2*m,vh*.55);bur.classList.remove('nada');
+   Object.assign(bur.style,{top:top+'px',left:Math.max(4,r.left-m)+'px',width:Math.min(vw-8,r.width+2*m)+'px',height:h+'px'});
+   const embaixo=top+h+12,y=embaixo+ch<vh-8?embaixo:Math.max(8,top-ch-12),x=Math.min(vw-cw-12,Math.max(12,r.left+r.width/2-cw/2));
+   car.style.top=y+'px';car.style.left=x+'px'}
+  else{bur.classList.add('nada');bur.removeAttribute('style');car.style.top=Math.max(12,vh/2-ch/2)+'px';car.style.left=Math.max(12,vw/2-cw/2)+'px'}
+  T.querySelector('[data-t=vai]').focus({preventScroll:true})})}
+function tutorial(){tutI=0;$('tut').hidden=false;document.body.style.overflow='hidden';tutPasso()}
+function tutFim(){$('tut').hidden=true;document.body.style.overflow='';try{localStorage.setItem('ecomp-tut','1')}catch(e){}location.hash='#grade'}
+$('tut').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+ if(t==='pular')return tutFim();if(t==='volta'){tutI=Math.max(0,tutI-1);return tutPasso()}if(tutI>=TUT.length-1)return tutFim();tutI++;tutPasso()});
+addEventListener('keydown',e=>{if(!$('tut').hidden){if(e.key==='Escape')tutFim();else if(e.key==='ArrowRight')$q('#tut [data-t=vai]').click();else if(e.key==='ArrowLeft'&&tutI)$q('#tut [data-t=volta]').click()}});
+addEventListener('resize',()=>{if(!$('tut').hidden)tutPasso()});
+
 /* ---------- etapas ---------- */
 const VIEWS=['cursadas','minhas','ofertas','grade'];
-function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'ofertas';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
+function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'grade';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
 addEventListener('hashchange',route);
 /* link dos veteranos ou de importar colado com o site já aberto: o navegador não recarrega, só troca o #, então trato aqui também */
 addEventListener('hashchange',()=>{if(/^#v-/.test(location.hash))checaVet();else if(/^#importar=/.test(location.hash)){const r=lerImport();if(r)mostraImport(r)}});
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
-function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
- let visto=false;try{visto=localStorage.getItem('ecomp-aviso')==='1';localStorage.setItem('ecomp-aviso','1')}catch(e){}
- if(ext)mostraImport(ext);else if(imp)modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]);else if(!visto)modal('Aviso',AVISO,[['Entendi',()=>{},'pri']])}
+function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{try{sbInit()}catch(e){}});contaUI();avisoDesktop();
+ let tutVisto=false;try{tutVisto=localStorage.getItem('ecomp-tut')==='1'}catch(e){}
+ /* tira a tela de carregamento (fica no mínimo meio segundo pra não piscar) */
+ const sp=$('splash');setTimeout(()=>{sp.classList.add('fora');setTimeout(()=>sp.remove(),350)},Math.max(0,500-performance.now()));
+ if(ext)mostraImport(ext);else if(imp)modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]);else if(!tutVisto)setTimeout(tutorial,Math.max(350,550-performance.now()))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
