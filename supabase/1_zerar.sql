@@ -1,5 +1,5 @@
--- 1) ZERAR: apaga TODAS as tabelas e funções das avaliações (e todas as avaliações).
--- Rode este, e LOGO EM SEGUIDA rode o 2_schema.sql.
+-- 1) zerar: apaga TODAS as tabelas e funções das avaliações (e as avaliações junto)
+-- roda esse e logo depois o 2_schema.sql
 drop table if exists public.avaliacoes, public.liberados, public.tentativas,
   public.convite, public.retirados, public.professores cascade;
 drop function if exists public.resumo(), public.apagar_minha_conta(),

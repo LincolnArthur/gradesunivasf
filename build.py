@@ -1,5 +1,5 @@
-"""Monta o site a partir de src/: gera index.html, termos.html e privacidade.html na raiz.
-Uso: python3 build.py   (só precisa de Python 3, sem bibliotecas extras)"""
+# monta o site a partir do src/ e gera index.html, termos.html e privacidade.html aqui na raiz
+# uso: python3 build.py (só precisa de python 3, nada pra instalar)
 import json, os, re
 R = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(R, 'src')
 rd = lambda *p: open(os.path.join(S, *p), encoding='utf-8').read()
@@ -12,12 +12,12 @@ E.update(json.loads(rd('e3.json'))); d['EMENTARIO'] = E
 d['CODES'] = json.loads(rd('codes.json'))
 dados = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 profs = json.dumps(json.loads(rd('profs.json')), ensure_ascii=False)
-cfg = json.loads(rd('config.json'))          # chave PÚBLICA (publishable) do Supabase; nunca a secret
+cfg = json.loads(rd('config.json'))          # chave pública (publishable) do supabase, a secret nunca vai aqui
 T, P = rd('legal', 'termos.html'), rd('legal', 'privacidade.html')
 h = (rd('template.html').replace('__DATA__', dados).replace('__PROFS__', profs)
      .replace('__TERMOS__', T).replace('__PRIV__', P)
      .replace('__SB_URL__', cfg['url']).replace('__SB_KEY__', cfg['key']))
-# versão "solta" (fora do Claude): tira os ganchos do ambiente de artefatos
+# tira umas linhas que só servem pra pré-visualização e deixa o site puro
 h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)
 h = h.replace('window.claude?.hot?.snapshot(()=>S);', '').replace('claude:export', 'x-export')
 h = h.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});', 'start({});')

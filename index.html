@@ -263,7 +263,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
 dialog{border:0;border-radius:6px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--pa);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 dialog:focus{outline:none}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-/* acabamentos: movimento curto e discreto; some com "reduzir movimento" */
+/* animações curtas, e somem se o celular tiver 'reduzir movimento' ligado */
 header{transition:box-shadow .2s}header.sh{box-shadow:0 2px 10px rgba(0,0,0,.08)}
 :root[data-modo=escuro] header.sh{box-shadow:0 2px 12px rgba(0,0,0,.45)}
 section[data-view].on{animation:fade .14s ease-out}
@@ -281,28 +281,27 @@ dialog[open]{animation:pop .2s cubic-bezier(.2,.8,.3,1)}dialog[open]::backdrop{a
 .tb[aria-pressed=true]{box-shadow:0 2px 6px rgba(23,105,176,.3)}
 html.tt,html.tt *{transition:background-color .3s,color .3s,border-color .3s!important}
 .prog .t i{transition:width .5s cubic-bezier(.2,.8,.3,1)}
-/*mi*/
 
 .psel{border:1px solid var(--ln);border-radius:4px;background:var(--pa);color:var(--ink);padding:3px 6px;font-size:13px;min-height:30px}
 
 @media(max-width:700px){.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts #bAuto,.acts .rng{grid-column:1/-1}.acts #bAuto{min-height:44px;font-size:14px}.rng .rw{flex:1;width:auto}}
 
-/* 6) destacar o foco: o fundo escurece e desfoca */
+/* foco: escurece e desfoca o fundo */
 dialog::backdrop{background:rgba(10,14,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-/* 3) ícones trocam com desfoque e escala */
+/* troca de ícone com desfoque */
 .tema{position:relative}.tema svg{position:absolute;inset:0;margin:auto;transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1),filter .3s}
 .tema .ic-sol{opacity:0;transform:scale(.4) rotate(-90deg);filter:blur(4px)}
 :root[data-modo=escuro] .tema .ic-lua{opacity:0;transform:scale(.4) rotate(90deg);filter:blur(4px)}
 :root[data-modo=escuro] .tema .ic-sol{opacity:1;transform:none;filter:none}
-/* 1) pulso ao confirmar */
+/* pulso quando confirma */
 .btn.ok{background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important;animation:confirma .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes confirma{0%{transform:scale(.94);box-shadow:0 0 0 0 rgba(46,125,50,.55)}60%{transform:scale(1.04)}100%{transform:none;box-shadow:0 0 0 10px rgba(46,125,50,0)}}
-/* 10) resposta imediata */
+/* resposta rápida no toque */
 .btn.busy{pointer-events:none;opacity:.85}.btn.busy::before{content:'';display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gira .6s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 
-/* ===== microinterações (inspiradas em "high craft transitions") ===== */
-/* chaves que amassam ao tocar */
+/* microinterações */
+/* switches que afundam no toque */
 .ckl input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:36px!important;height:21px!important;border-radius:11px;background:var(--ln);position:relative;cursor:pointer;margin:0;transition:background-color .2s}
 .ckl input[type=checkbox]::before{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .26s cubic-bezier(.3,1.4,.5,1),width .16s ease}
 .ckl input[type=checkbox]:checked{background:var(--blue)}
@@ -310,7 +309,7 @@ dialog::backdrop{background:rgba(10,14,20,.5);-webkit-backdrop-filter:blur(3px);
 .ckl input[type=checkbox]:active::before{width:23px}
 .ckl input[type=checkbox]:checked:active::before{left:11px}
 .ckl input[type=checkbox]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-/* pílula que desliza */
+/* pílula que desliza entre as abas */
 .segc{position:relative;background:var(--pa)}.segc button{position:relative;z-index:1;background:transparent!important;transition:color .25s}
 .segc button+button{border-left-color:transparent}
 .segc button[aria-pressed=true]{color:#fff}
@@ -326,14 +325,14 @@ body:not(.pronto) .segc .pill,body:not(.pronto) #tabs .ind{transition:none}
 .drop.busy{pointer-events:none;border-style:solid}.drop.busy .dp{opacity:1}
 .drop.busy .ic{animation:respira 1s ease-in-out infinite}
 @keyframes respira{50%{transform:translateY(-3px)}}
-/* esqueleto -> conteúdo */
+/* esqueleto enquanto carrega */
 .sk{display:grid;gap:14px;padding:6px 0}
 .skc i,.skc b{display:block;border-radius:4px;background:linear-gradient(90deg,var(--light) 25%,var(--soft) 50%,var(--light) 75%);background-size:300% 100%;animation:brilho 1.2s linear infinite}
 .skc i{height:13px;width:62%;margin-bottom:6px}.skc i+i{width:34%;height:10px}.skc b{height:44px;width:46%;margin-top:8px}
 @keyframes brilho{from{background-position:100% 0}to{background-position:-200% 0}}
 #ofertas.hand .og{animation:entra .32s ease-out both}
 #ofertas.hand .og:nth-child(2){animation-delay:40ms}#ofertas.hand .og:nth-child(3){animation-delay:80ms}#ofertas.hand .og:nth-child(4){animation-delay:120ms}#ofertas.hand .og:nth-child(n+5){animation-delay:160ms}
-/* filtros como menu que nasce do botão */
+/* menu de filtros abre a partir do botão */
 .ofh{position:relative}.ofh h2{flex:1}
 .flt .in{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(300px,88vw);padding:12px 14px;background:var(--pa);border:1px solid var(--ln);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.16);transform-origin:top right}
 .flt[open] .in{animation:menu .2s cubic-bezier(.2,.9,.3,1.1)}
@@ -343,18 +342,18 @@ body:not(.pronto) .segc .pill,body:not(.pronto) #tabs .ind{transition:none}
 @keyframes menu{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 dialog[open]{animation:popo .24s cubic-bezier(.2,.9,.3,1.05)}
 @keyframes popo{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
-/* busca que expande */
+/* busca que abre */
 .busca{flex:none;display:flex;align-items:center;height:36px;width:36px;border:1px solid var(--ln);border-radius:15px;overflow:hidden;transition:width .3s cubic-bezier(.3,1.1,.45,1),border-color .2s;background:var(--pa)}
 .busca .sbtn{flex:none;width:34px;height:34px;border:0;background:none;display:grid;place-items:center;color:var(--mu);padding:0}
 .busca input{border:0;outline:0;background:none;font-size:14px;width:100%;padding:0 10px 0 0;opacity:0;transition:opacity .2s}
 .busca.open{width:auto;flex:1;border-color:var(--blue)}.busca.open input{opacity:1}
 .busca input::-webkit-search-cancel-button{display:none}
-/* segurar para confirmar */
+/* segurar pra confirmar */
 .btn.hold{position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
 .btn.hold::after{content:'';position:absolute;inset:0;z-index:-1;background:rgba(198,40,40,.22);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
 .btn.hold.holding{border-color:#c62828;color:#c62828}.btn.hold.holding::after{transform:scaleX(1);transition:transform var(--hold,800ms) linear}
 .btn.hold.held{border-color:#2e7d32;color:#2e7d32}
-/* controle de horas com balão */
+/* slider de horas com balão */
 .rng{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
 .rw{position:relative;width:150px;padding-top:2px}
 .rw input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
@@ -372,9 +371,8 @@ dialog[open]{animation:popo .24s cubic-bezier(.2,.9,.3,1.05)}
 *{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-/* ===== liquid glass (no espírito do iOS 26) =====
-   vidro claro e pouco fosco, borda com brilho especular, cápsulas flutuantes,
-   lente nas bordas (Chrome/Android, via filtro SVG) e movimento com molas. */
+/* efeito de vidro estilo iOS
+   vidro claro, borda com brilho, botões flutuando e lente nas bordas (só no chrome/android) */
 :root{
  --mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
  --suave:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001);
@@ -388,15 +386,15 @@ dialog[open]{animation:popo .24s cubic-bezier(.2,.9,.3,1.05)}
 body{background:var(--bg)}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 8% -10%,rgba(23,105,176,.16),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.12),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(23,105,176,.10),transparent 60%)}
 :root[data-modo=escuro] body::before{background:radial-gradient(900px 520px at 8% -10%,rgba(47,127,196,.24),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.15),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(47,127,196,.15),transparent 60%)}
-/* superfícies de vidro */
-/* conteúdo parado: vidro "estático" (sem desfoque, leve para o celular) */
+/* vidro */
+/* o que fica parado usa vidro sem desfoque pra não pesar no celular */
 .tema,.busca,.segc,.cal,.btn:not(.pri):not(.lnk):not(.ok),.flt summary{background:var(--vs2);border:1px solid var(--vb);box-shadow:var(--vh),var(--vs)}
-/* o que flutua sobre o conteúdo: vidro com desfoque */
+/* o que flutua por cima usa desfoque */
 .selbar,.flt .in,dialog,#tabs{background:var(--vd);border:1px solid var(--vb);box-shadow:var(--vh),var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf)}
 @media(min-width:701px){#tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vs2)}}
 .flt .in,dialog{background:var(--vd2)}
 .cal{border-radius:22px;overflow:hidden}.cal .hd{background:transparent}
-/* cabeçalho: sem barra; o conteúdo some sob um desfoque progressivo (como no iOS) */
+/* cabeçalho sem barra, o conteúdo some num desfoque quando rola */
 header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;isolation:isolate}
 header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 72%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
 /* cápsulas */
@@ -406,7 +404,7 @@ header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-e
 .tema{border-radius:50%;width:40px;min-height:40px}
 .drop{border-radius:22px;background:var(--vs2);box-shadow:var(--vh)}
 .tb{border-radius:12px}.cd{border-radius:14px}.qopt{border-radius:16px}
-/* segmentado e abas: "gota" de vidro que desliza e estica */
+/* abas e segmentados: a bolinha de vidro desliza e estica */
 .segc{padding:3px;gap:0}.segc button{border-radius:999px;border-left:0!important;color:var(--mu)}
 .segc button[aria-pressed=true]{color:var(--blue);font-weight:600}
 :root[data-modo=escuro] .segc button[aria-pressed=true],:root[data-modo=escuro] #tabs a[aria-current=page]{color:#fff}
@@ -426,7 +424,7 @@ header::before{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-e
  .selbar{bottom:calc(78px + env(safe-area-inset-bottom));margin:12px 0 0;padding:6px 6px 6px 16px}
  footer{padding-bottom:116px}
 }
-/* janelas como no iOS: cantos grandes, título sem faixa colorida */
+/* janelas: cantos bem redondos e título sem faixa */
 dialog{border-radius:28px;overflow:hidden;background:var(--vd2)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
 @media(max-width:700px){#dlg{border-radius:0;background:color-mix(in srgb,var(--bg) 97%,transparent)!important}}
 dialog .dh{background:transparent!important;color:var(--ink);padding:18px 20px 4px}
@@ -435,7 +433,7 @@ dialog .df{border-top:0!important;gap:8px}
 dialog::backdrop{background:rgba(10,14,20,.28);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%)}
 .flt .in{border-radius:22px}
 
-/* polimento */
+/* ajustes finos */
 .sem h3{border-radius:999px;border:1px solid var(--vb);background:var(--vs2);box-shadow:var(--vh);font-size:10.5px;letter-spacing:.04em;font-weight:600;color:var(--mu);padding:6px 2px}
 .lg i{border-radius:4px}
 .pr{border-radius:999px;padding:2px 9px}
@@ -490,14 +488,14 @@ footer .leg{margin-top:6px;line-height:1.7}
 .tb small{opacity:.85}
 .hint{line-height:1.5}
 
-/* lente: refração nas bordas (só Chrome/Android) */
+/* lente nas bordas, só funciona no chrome/android */
 @media(max-width:700px){.lente #tabs,.lente .selbar{-webkit-backdrop-filter:url(#lente) blur(5px) saturate(200%) brightness(1.05);backdrop-filter:url(#lente) blur(5px) saturate(200%) brightness(1.05)}
  :root[data-modo=escuro].lente #tabs,:root[data-modo=escuro].lente .selbar{backdrop-filter:url(#lente) blur(7px) saturate(170%) brightness(.92)}}
-/* brilho especular que acompanha o vidro */
+/* brilho que acompanha o vidro */
 .tema,.segc,.busca{position:relative}
 .tema::after,.segc::after,#tabs::after,.selbar::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.18) 100%);mix-blend-mode:soft-light}
 @media(min-width:701px){#tabs{position:relative}}
-/* movimento: molas em vez de curvas duras */
+/* animações com mola */
 .btn,.up,.tema,.tb,.qopt,.drop,.segc button,#tabs a{transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .3s ease,transform .5s var(--mola)}
 .btn:active,.up:active,.tema:active,.tb:active,.qopt:active,.drop:active{transform:scale(.95);transition-duration:.12s}
 .cd{transition:background-color .3s ease,box-shadow .3s ease,transform .5s var(--mola)}
@@ -516,7 +514,7 @@ section[data-view].on{animation:entra2 .4s var(--suave)}
 .cal.anim .ev{animation:surge .6s var(--suave) both;animation-delay:calc(var(--i,0) * 40ms)}
 #ofertas.hand .og{animation:entra2 .45s var(--suave) both}
 .btn.ok{animation:confirma .6s var(--mola)}
-/* marcar como cursada: preenche a partir do toque, ✓ se desenha */
+/* marcar cursada: a cor preenche a partir de onde tocou e o ✓ se desenha */
 .cd>span{position:relative;z-index:1}.cd .i{z-index:2}
 .cd .ck{position:absolute;right:8px;bottom:7px;width:14px;height:14px;z-index:1;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:22;stroke-dashoffset:22;transition:opacity .2s}
 .cd.done .ck{opacity:.9;stroke-dashoffset:0}
@@ -720,7 +718,7 @@ function pct(){const b=chDone();return Object.values(b).reduce((a,c)=>a+c,0)/TOT
 function status(s){const d=DISC[s];if(isDone(s))return'done';if(d.marco){const need=s==='ES'?50:70;if(pct()<need)return'lock'}if((d.pre||[]).every(isDone))return'avail';return'lock'}
 const STL={done:'✓ cursada',avail:'disponível',lock:'bloqueada'};
 
-/* efeitos ao marcar: cor nasce do ponto tocado, ✓ desenhado, vibração curta, liberadas brilham */
+/* ao marcar: cor sai do ponto do toque, ✓ desenhado, vibra rapidinho e as liberadas brilham */
 const COR={done:'var(--blue)',avail:'var(--dark)',lock:'var(--light)'};
 function snapSt(){const m={};Object.keys(DISC).forEach(k=>m[k]=status(k));return m}
 function fx(s,antes){const depois=snapSt();try{navigator.vibrate&&navigator.vibrate(isDone(s)?[12]:[6])}catch(e){}
@@ -763,7 +761,7 @@ $('q').oninput=lista;
 document.addEventListener('click',e=>{const i=e.target.closest('[data-i]');if(i){ementa(i.dataset.i);return}const t=e.target.closest('[data-t]');if(t)toggle(t.dataset.t)});
 document.addEventListener('keydown',e=>{const c=e.target.closest?.('.cd');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(c.dataset.t)}});
 
-/* no computador: ao passar o mouse, destaca requisitos (laranja) e o que a disciplina libera (azul) */
+/* no pc: passando o mouse mostra os requisitos (laranja) e o que ela libera (azul) */
 function anc(s,set=new Set()){(DISC[s]?.pre||[]).concat(DISC[s]?.co||[]).forEach(p=>{if(!set.has(p)){set.add(p);anc(p,set)}});return set}
 function des(s,set=new Set()){(LIB[s]||[]).forEach(p=>{if(!set.has(p)){set.add(p);des(p,set)}});return set}
 const hov=matchMedia('(hover:hover) and (min-width:701px)');
@@ -786,7 +784,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 function modal(t,body,btns){$('d2t').textContent=t;$('d2b').innerHTML=body;$('d2f').innerHTML='';btns.forEach(([l,f,c])=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=l;b.onclick=()=>{if(f()!==false)$('dlg2').close()};$('d2f').append(b)});$('dlg2').showModal()}
 $('bAte').onclick=()=>modal('Marcar até um período',`<p>Marca como cursadas todas as obrigatórias até o período escolhido. Depois é só desmarcar o que faltou.</p><div class="row"><select id="ateP">${[1,2,3,4,5,6,7,8,9,10].map(p=>`<option value="${p}">até o ${p}º período</option>`).join('')}</select></div>`,[['Cancelar',()=>{}],['Marcar',()=>{const p=+$('ateP').value;const add=D.CURSO.filter(d=>d.p<=p&&!OPTS.includes(d.s)).map(d=>d.s);S.done=[...new Set([...S.done,...add])];all()},'pri']]);
-/* Limpar tudo: segurar para confirmar (definido mais abaixo, em hold) */
+/* limpar tudo: segurar pra confirmar (o hold tá mais abaixo) */
 $('bExp').onclick=async()=>{const t='ECOMP:'+S.done.join(',');try{await navigator.clipboard.writeText(t);modal('Progresso copiado',`<p>Guarde este texto. Para restaurar em outro aparelho, use “Colar progresso”.</p><pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}catch(e){modal('Copie o texto abaixo',`<pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}};
 $('bImp').onclick=()=>modal('Colar progresso',`<textarea id="impT" placeholder="ECOMP:GA,CDI-I,…"></textarea>`,[['Cancelar',()=>{}],['Restaurar',()=>{const v=$('impT').value.replace(/^\s*ECOMP:/i,'').split(/[,;\s]+/).map(x=>x.trim().toUpperCase()).filter(x=>DISC[x]);S.done=[...new Set(v)];all()},'pri']]);
 
@@ -835,7 +833,7 @@ const isX=s=>s.startsWith('X:');
 const dname=s=>isX(s)?s.slice(2):DISC[s].f;
 function canTake(s){return isX(s)||status(s)==='avail'}
 
-/* ---------- leitura de quadros de horário (planilhas e PDFs no formato da UNIVASF) ---------- */
+/* ---------- leitura dos quadros de horário (planilha e pdf da univasf) ---------- */
 const CODE1=/^[A-Z]{3,5}\d{3,4}$/;
 const DAYW={segunda:2,seg:2,terca:3,ter:3,quarta:4,qua:4,quinta:5,qui:5,sexta:6,sex:6,sabado:7,sab:7};
 const dayOf=t=>{const raw=String(t).trim();if(raw.length>14)return undefined;let n=norm(raw).replace(/ ?feira$/,'').trim();if(/^[2-7]$/.test(n))return /(ª|a\b|feira)/i.test(raw)?+n:undefined;return DAYW[n]};
@@ -887,7 +885,7 @@ function parseRows(rows,src,excel,loose){
  const fileDict={},blocks=[];
  const isTHead=r=>r.filter(c=>{const t=timeOf(c.t);return t&&(t.e||/:/.test(c.t))}).length>=3&&!isHead(r);
  const theads=heads.length?[]:rows.map((r,i)=>isTHead(r)?i:-1).filter(i=>i>=0);
- /* quadro invertido: horas nas colunas, dias nas linhas */
+ /* quadro invertido, com as horas nas colunas e os dias nas linhas */
  theads.forEach((h,k)=>{const end=k+1<theads.length?theads[k+1]:rows.length;const ts=rows[h].map(c=>({x:c.x,tm:timeOf(c.t)})).filter(c=>c.tm).sort((a,b)=>a.x-b.x);
   const mg=excel?0:4,step=ts.length>1?ts[1].x-ts[0].x:2;const lo=ts.map(c=>c.x-mg),hi=ts.map((c,i)=>i+1<ts.length?ts[i+1].x-mg:c.x+step-mg);
   let title='';for(let j=Math.max(0,h-4);j<=h;j++){const tm=rowText(rows[j]).match(/\d+\s*[ºo°]\s*(?:per[ií]odo|semestre)|turmas?\s+extras?|optativas?|eletivas?/i);if(tm)title=tm[0].replace(/\s+/g,' ')}
@@ -941,7 +939,7 @@ function parseRows(rows,src,excel,loose){
   b.details.forEach(e=>{if(!e.cells.length||G[e.code]||!(e.name||fileDict[e.code]))return;out.push({code:e.code,name:e.name||fileDict[e.code],turma:e.turma,cells:e.cells,prof:e.prof,src:srcT+(e.curso?' · '+e.curso:'')})})});
  Object.assign(S.codes,fileDict);
  return{offers:out,unk:[...unk],blocks:blocks.length}}
-/* relatório "Turma/Horário" do SIGAA: uma ficha por turma */
+/* relatório turma/horário do sigaa, uma ficha por turma */
 function parseRecords(lines,src){const out=[];let rec=null,mode='';const recs=[];
  const DRE2=/^(SEG|TER|QUA|QUI|SEX|S[AÁ]B|DOM)(?=\s|$)/i,TRE=/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/g;
  const flush=()=>{if(rec){if(rec.pend)rec.pend=null;recs.push(rec)}rec=null};
@@ -967,7 +965,7 @@ function parseRecords(lines,src){const out=[];let rec=null,mode='';const recs=[]
  return out}
 function entTurma(ents,t){if(t)return t;const ts=[...new Set(ents.map(e=>e.turma).filter(Boolean))];return ts.length===1?ts[0]:''}
 
-/* limpeza final, para qualquer formato: código grudado no nome, carga (T:60 P:0), professor falso */
+/* limpeza no final pra qualquer formato: código colado no nome, carga tipo (T:60 P:0) e professor falso */
 function tidy(o){let n=String(o.name||'').replace(/\s+/g,' ').trim();
  const cm=n.match(/^\(?([A-Z]{3,5}\d{3,4})\)?\s*[-–:]?\s*/i);if(cm){if(!o.code)o.code=cm[1].toUpperCase();n=n.slice(cm[0].length)}
  const cm2=n.match(/\s*\(([A-Z]{3,5}\d{3,4})\)/i);if(cm2){if(!o.code)o.code=cm2[1].toUpperCase();n=n.replace(cm2[0],' ')}
@@ -977,25 +975,25 @@ function tidy(o){let n=String(o.name||'').replace(/\s+/g,' ').trim();
  if(/^\(?\s*[TP]\s*:\s*\d|^(oferta|ofertad|a ser indicado|a definir|cenmec|ccivil|cecomp|cenel|cprod|cenamb|volunt|indefinid|professor indefinid)|vagas\b|^\W*$/i.test(p))p='';
  if(p&&p===p.toUpperCase()&&/[A-ZÀ-Ú]{3}/.test(p))p=tc(p);
  o.prof=p;return o}
-/* nomes completos de professores, tirados dos relatórios do SIGAA (2026.2 e 2027.1);
-   completam nomes curtos das planilhas ("Beto" → "Beto Rober Bautista Saavedra") quando há um só candidato */
+/* nomes completos dos professores, peguei dos relatórios do sigaa (2026.2 e 2027.1)
+   servem pra completar nome curto da planilha (ex: Beto vira Beto Rober Bautista Saavedra) quando só tem um que encaixa */
 const PROFA={"Acácio Figueiredo Neto": ["AGRI"], "Adeon Cecilio Pinto": ["ELET"], "Adriana Moreno Costa Silva": ["QUIM"], "Alan Francisco Carvalho Pereira": ["ADMT", "ECON", "MECN", "PROD"], "Alex Vieira Alves": ["CIVL"], "Alexandre Ramalho Silva": ["MATM"], "Aline Flávia Nunes Remigio": ["CIVL"], "Alison Marcelo Van Der Laan Melo": ["MATM"], "Ana Cristina Gonçalves Castro Silva": ["PROD"], "Ana Emilia de Melo Queiroz": ["CCMP"], "Ana Julia Fernandes de Oliveira Barros": ["CCMP"], "Anderson Henrique Barbosa": ["CIVI", "CIVL"], "Andréa de Vasconcelos Ferraz": ["QUIM"], "Angelo Antonio Macedo Leite": ["ADMT", "PROD"], "Anibal Livramento da Silva Netto": ["FISC"], "Antonio de Almeida Fernandes": ["ELET"], "Antonio Pereira Filho": ["AGRI", "CIEN"], "Antonio Pires Crisostomo": ["PROD"], "Beto Rober Bautista Saavedra": ["MATM"], "Brauliro Gonçalves Leal": ["CCMP"], "Camila Coelho Guimarães": ["CIEN", "MECN"], "Carmem Sueze Silva Miranda": ["AGRI", "CIEN"], "Clóvis Manoel Carvalho Ramos": ["AGRI"], "Clóvis Manoel de Carvalho": ["AGRI"], "Daniel dos Santos Costa": ["AGRI", "ELET"], "Dennis Marinho Oliveira Ramalho de Souza": ["ELET", "PRBE"], "Edgardo Guillermo Camacho Palomino": ["ELET"], "Edmar José do Nascimento": ["ELET"], "Edna Santiago Benta": ["ELET", "MECN"], "Edson Leite Araujo": ["MATM"], "Edson Tetsuo Kogachi": ["PROD"], "Eduard Montgomery Meira Costa": ["ELET"], "Erlon Rabelo Cordeiro": ["CIEN"], "Eubis Pereira Machado": ["ELET"], "Fabiana Gomes dos Passos": ["PROD"], "Fabio Henrique de Carvalho": ["MAMT", "MATM"], "Fabio Jose de Matos Barbosa": ["DPRJ"], "Felipe Wergete Cruz": ["MATM"], "Fernanda Santos Carvalho dos Anjos": ["QUIM"], "Fernanda Santos Carvalho dos AnjosFernanda": ["QUIM"], "Francisco Alves Pinheiro": ["ELET"], "Geida Maria Cavalcanti de Sousa": ["LING"], "Gerson Marques dos Santos": ["CIVL"], "Gunther Josuá Costa": ["PROD"], "Helinando Pequeno de Oliveira": ["FISC"], "Henrique T Idogava": ["MECN"], "Henrique T. Idogava": ["MECN"], "Isnaldo Jose de Souza Coelho": ["ELET"], "Jaderson de Araujo Barros Barbosa": ["FISC"], "Jadsonlee da Silva Sá": ["CCMP"], "Jairson Barbosa Rodrigues": ["CCMP"], "Joao Alves Silva Junior": ["ELET", "MATM", "PROD"], "João Barbosa de Souza Neto": ["CIVL"], "João Carlos Sedraz Silva": ["MECN"], "João Gabriel Gomes de Sales": ["CIVL"], "João Paulo da Silva Fernandes": ["LING"], "João Paulo da Silva Fernandes - CPSI": ["LING"], "João Pedro da Silva Neto": ["CIVL", "MECN"], "Joaquim Junior Isidio de Lima": ["CIEN", "ELET"], "Jorge Luis Cavalcanti Ramos": ["CCMP"], "José Américo de Sousa Moura": ["ELET"], "Jose Bismark de Medeiros": ["ELET", "MECN"], "José de Castro": ["MECN"], "Jose Getulio Gomes de Sousa": ["CIVL"], "Jose Luiz Moreira de Carvalho": ["PROD"], "José Pereira Alencar Junior": ["MECN"], "Judas Tadeu Gomes de Sousa": ["CIVL", "MECN"], "Juracy Emanuel Magalhães da Franca": ["CCMP"], "Lino Marcos da Silva": ["MATM"], "Lucimar Pacheco Gomes da Rocha": ["QUIM"], "Luiz Antônio Costa de Santana": ["CCMP", "CIVL"], "Luiz Mariano Pereira": ["MECN"], "Manoel de Oliveira Santos Sobrinho": ["ELET"], "Marcelo Santos Linder": ["CCMP"], "Márcia Rejane Oliveira Barros Cavalho Macedo": ["GEOC"], "Marcio Pazetti": ["FISC"], "Marconi Oliveira de Almeida": ["CIVL"], "Marcus Vinicius Midena Ramos": ["CCMP"], "Mariele Regina Pinheiro Gonçalves": ["FISC"], "Mario Godoy Neto": ["CCMP"], "Max Santana Rolemberg Farias": ["CCMP"], "Miriam Cleide Cavalcante de Amorim": ["AGRI"], "Nailde de Amorim Coelho": ["CIVL", "MECN"], "Naítalo do Carmo Lima": ["LING"], "Nelson Cardenas Olivier": ["CIEN", "MECN"], "Nikifor Rakov Gomez": ["FISC"], "Patrícia dos Santos Nascimento": ["AGRI"], "Paulo César Rodrigues de Lima Júnior": ["CIVI", "CIVL"], "Paulo Gustavo Serafim de Carvalho": ["CIEN", "FISC"], "Paulo José Pereira": ["PRBE", "PROD"], "Pedro Macario de Moura": ["MATM"], "Pedro Robinson Fernandes de Medeiros": ["CIVL"], "Petrucio Antunes Martins": ["CIVL"], "Rafael Amorim Viana de Moura": ["CIVL"], "Rafael Moura Duarte": ["CCMP"], "Raliny Mota de Souza Farias": ["CIVL"], "Raphael Bruno do Nascimento Bezerra": ["CSOC"], "Raquel Aline Pessoa Oliveira": ["FISC"], "Rene Geraldo Cordeiro Silva Júnior": ["CCMP"], "Rennan Kertlly de Medeiros": ["ECON", "PROD"], "Ricardo Argenton Ramos": ["CCMP"], "Ricardo Menezes Prates": ["ELET"], "Roberto Tenorio Figueiredo": ["CCMP"], "Rodrigo Pereira Ramos": ["CCMP", "ELET"], "Rosalvo Ferreira de Oliveira Neto": ["CCMP"], "Sayonara M. M. Pinheiro": ["CIEN", "CIVL"], "Sergio Floquet Sales": ["MATM"], "Sérgio Luis de Oliveira": [], "Sergio Marcelino da Motta Lopes": ["CIVL", "DPRJ"], "Silvia Patricia de Oliveira Sousa Coelho": ["CIVL"], "Sylvia Paes Farias de Omena": ["CIEN", "CILV", "CIVL"], "Targieli dos Santos Soares": ["ELET", "PROD"], "Thais Pereira de Azevedo": ["AGRI", "GEOC"], "Thiago Magalhães Amaral": ["PROD"], "Tuanny da Silva Maciel": ["MATM"], "Verônica da Nova Quadros Côrtes": ["PROD"], "Vivianni Marques Leite dos Santos": ["CIEN", "PROD"], "Wagner Carvalho Santiago": ["CIEN", "CIVL"], "Wagner de Assis Cangussu Passos": ["FISC"], "Ysmailyn Siqueira Costa": ["MATM"], "Ziel Ferreira Lopes": ["CIVL"], "Militão Vieira Figueredo": ["FISC"]},PROFS=Object.keys(PROFA);
-/* quem pode dar o quê (informado pela usuária): GA, Álgebra Linear e Cálculo = professores de Matemática;
-   Cálculo Numérico = Matemática + Jorge Cavalcanti */
+/* quem pode dar cada disciplina: GA, álgebra linear e cálculo são os de matemática
+   cálculo numérico é matemática + Jorge Cavalcanti */
 const EXTRA_AREA={CNUM:['Jorge Luis Cavalcanti Ramos']};
 const daArea=(n,ar)=>(PROFA[n]||[]).includes(ar)||(ar==='CNUM'&&((PROFA[n]||[]).includes('MATM')||(EXTRA_AREA.CNUM||[]).includes(n)));
-/* área pela disciplina, quando a turma não traz código */
+/* acha a área pelo nome da disciplina quando a turma não vem com código */
 const AREA_NOME=[[/c[aá]lculo num[eé]rico/i,'CNUM'],[/c[aá]lculo|[aá]lgebra|geometria anal|equa[cç][oõ]es dif|matem[aá]tica/i,'MATM'],[/f[ií]sica/i,'FISC'],[/qu[ií]mica/i,'QUIM'],[/desenho/i,'DPRJ']];
-const pk=w=>deacc(w).toLowerCase().replace(/(.)\1/g,'$1'); /* tolera letra dobrada: Pazzeti = Pazetti */
+const pk=w=>deacc(w).toLowerCase().replace(/(.)\1/g,'$1'); /* aceita letra dobrada (Pazzeti e Pazetti) */
 function fullProf(p,o){const ws=p.replace(/^prof[a-zª.]*\s+/i,'').split(/\s+/).filter(w=>w.length>1&&!/^(de|da|do|dos|das|e)$/i.test(w));
  if(!ws.length||ws.length>3||/\be\b/i.test(p))return p;
  const pool=new Set(PROFS);S.of.forEach(o=>(o.prof||'').split(' / ').forEach(n=>{if(n.split(' ').length>=3&&!/[\d:(]/.test(n))pool.add(n)}));
  const t=ws.map(pk);const hit=[...pool].filter(n=>{const nt=n.split(/\s+/).map(pk);return nt[0].startsWith(t[0])&&t.every(x=>nt.some(y=>y.startsWith(x)))&&nt.length>ws.length});
  const uniq=[...new Set(hit.map(pk))];if(uniq.length===1)return hit[0];
- /* chamado pelo sobrenome ("Siqueira"): só vale dentro da mesma área da disciplina, para não confundir */
+ /* quando chamam pelo sobrenome (tipo Siqueira) só vale dentro da mesma área, senão confunde */
  if(!uniq.length&&o){const ars=[(o.code||'').slice(0,4).toUpperCase(),(AREA_NOME.find(([re])=>re.test(o.name||dname(o.s)||''))||[])[1]].filter(Boolean);
   for(const ar of ars){const h3=[...new Set([...pool].filter(n=>daArea(n,ar)&&t.every(x=>n.split(/\s+/).map(pk).some(y=>y.startsWith(x)))))];if(h3.length===1)return h3[0]}}
- /* empate: fica quem dá disciplina da mesma área (prefixo do código, ou deduzido do nome da disciplina) */
+ /* se empatar, fica quem dá aula na mesma área (pelo prefixo do código ou pelo nome da disciplina) */
  if(uniq.length>1&&o){const ars=[(o.code||'').slice(0,4).toUpperCase(),(AREA_NOME.find(([re])=>re.test(o.name||dname(o.s)||''))||[])[1]].filter(Boolean);
   for(const ar of ars){const h2=[...new Set(hit.filter(n=>daArea(n,ar)))];if(h2.length===1)return h2[0]}}
  return p}
@@ -1038,7 +1036,7 @@ async function getPdf(){if(!libs.pdf){await loadScript(CDN+'pdf.js/3.11.174/pdf.
 async function getXlsx(){if(!libs.x){await loadScript(CDN+'xlsx/0.18.5/xlsx.full.min.js');libs.x=window.XLSX}return libs.x}
 async function pdfRows(buf){const lib=await getPdf();const doc=await lib.getDocument({data:buf,isEvalSupported:false}).promise;const rows=[];
  for(let p=1;p<=doc.numPages;p++){$('fileMsg').textContent=`Lendo PDF: página ${p} de ${doc.numPages}…`;const page=await doc.getPage(p);const vp=page.getViewport({scale:1});const tc=await page.getTextContent();
-  /* posição de cada letra já na orientação de leitura (funciona com página girada e texto picotado) */
+  /* posição de cada letra já na ordem de leitura (funciona com página girada e texto quebrado) */
   const its=tc.items.filter(it=>it.str&&it.str.trim()).map(it=>{const m=lib.Util.transform(vp.transform,it.transform);const L=Math.hypot(m[0],m[1])||1;return{it,m,dx:m[0]/L,dy:m[1]/L,q:((Math.round(Math.atan2(m[1],m[0])/(Math.PI/2))%4)+4)%4}});
   const cnt=[0,0,0,0];its.forEach(o=>cnt[o.q]+=o.it.str.length);const Q=cnt.indexOf(Math.max(...cnt));
   const rot=(x,y)=>Q===0?[x,y]:Q===1?[y,-x]:Q===2?[-x,-y]:[-y,x];
@@ -1093,26 +1091,26 @@ $('bAdd').onclick=()=>{let s=$('mDisc').value;const cs=cellsFromText($('mHor').v
  addOffers([{code:'',name,turma:$('mTurma').value.trim().toUpperCase(),cells:cs,prof:$('mProf').value.trim(),src:'manual'}]);['mTurma','mHor','mProf','mOutra'].forEach(i=>$(i).value='');all()};
 ['soDisp','incX','ofSrc'].forEach(i=>$(i).onchange=mont);$('ofQ').oninput=mont;
 
-/* ---------- peso de cada disciplina na montagem automática ----------
-   Parâmetros por curso: para outras engenharias basta trocar PESO e a regra de oferta anual. */
-const PESO={tipo:{geral:30,complementar:22,basica:26,flexivel:12},anual:12,porLib:2.5,maxLib:12,porCadeia:4,porAtraso:6,maxAtraso:4,/* adiantar: 1º e 2º período nada adiantado; do 3º em diante libera aos poucos:
-   penalidade por semestre à frente = adiantBase × adiantQueda^(período−3)  (3º: 24, 4º: 16, 5º: 10, 6º: 7, 7º: 4…)
-   e no máximo ⌊1,5^(período−3)⌋ semestres à frente (3º: 1, 4º: 1, 5º: 2, 6º: 3, 7º: 5) */ adiantBase:24,adiantQueda:0.65,marco:20,fora:4,marcos:['TCC-I','TCC-II','ES'],
- /* acima deste peso, um choque entre duas disciplinas vira pergunta ao usuário */ pergunta:35,maxPerguntas:4,
- /* só pergunta se a diferença de peso for pequena; se uma for bem mais importante, decide sozinho */ difMax:20};
+/* ---------- peso de cada disciplina no montador ----------
+   pra usar em outra engenharia é só trocar o PESO e a lista de oferta anual */
+const PESO={tipo:{geral:30,complementar:22,basica:26,flexivel:12},anual:12,porLib:2.5,maxLib:12,porCadeia:4,porAtraso:6,maxAtraso:4,/* adiantar disciplina: no 1º e 2º período não adianta nada, do 3º em diante vai liberando aos poucos
+   penalidade por semestre adiantado = adiantBase * adiantQueda^(período-3)   (3º: 24, 4º: 16, 5º: 10, 6º: 7, 7º: 4)
+   e no máximo floor(1.5^(período-3)) semestres à frente   (3º: 1, 4º: 1, 5º: 2, 6º: 3, 7º: 5) */ adiantBase:24,adiantQueda:0.65,marco:20,fora:4,marcos:['TCC-I','TCC-II','ES'],
+ /* a partir desse peso, choque entre duas disciplinas vira pergunta */ pergunta:35,maxPerguntas:4,
+ /* só pergunta se os pesos forem parecidos, se uma for bem mais importante ele decide sozinho */ difMax:20};
 const NXT={};D.CURSO.forEach(d=>(d.pre||[]).forEach(p=>(NXT[p]=NXT[p]||[]).push(d.s)));
 const DESC={},DEP={};
 function descN(s){if(DESC[s]!=null)return DESC[s];const seen=new Set(),st=[...(NXT[s]||[])];while(st.length){const q=st.pop();if(!seen.has(q)){seen.add(q);st.push(...(NXT[q]||[]))}}return DESC[s]=seen.size}
 function depN(s){if(DEP[s]!=null)return DEP[s];return DEP[s]=Math.max(0,...(NXT[s]||[]).map(q=>1+depN(q)))}
-/* oferta anual x semestral, observada nas ofertas reais de 2026.2 e 2027.1 (todos os colegiados):
-   estas apareceram nos dois semestres; as demais só em um (o CEComp oferta períodos pares no 2º semestre e ímpares no 1º). */
+/* anual ou semestral: vi nas ofertas de 2026.2 e 2027.1 (todos os colegiados)
+   essas apareceram nos dois semestres, o resto só em um (o cecomp oferta par no 2º semestre e ímpar no 1º) */
 const SEMESTRAIS=new Set(['CDI-I','CEXP','GA','MD','AL','CDI-II','FT-I','FE-A','FT-II','CDI-IV','CN','FT-III','AE','MADS','MP','ASS','PT','IE','LEA','TCC-I','TCC-II','ES']);
 const isAnual=s=>!isX(s)&&!SEMESTRAIS.has(s);
-/* disciplinas que são do próprio curso: o TCC ou Estágio de outro curso não conta */
+/* disciplinas do próprio curso, TCC ou estágio de outro curso não conta */
 const DO_CURSO=new Set(['TCC-I','TCC-II','ES','NT']),COD_CURSO=/^CCMP/i,SRC_CURSO=/cecomp|ccomp|ecomp|computa/i;
-/* turma ofertada pelo próprio colegiado (aqui, CEComp): preferida quando há outra opção da mesma disciplina */
+/* turma do próprio colegiado (cecomp) tem preferência quando tem outra opção da mesma disciplina */
 const daCasa=o=>SRC_CURSO.test((o.src||'').split(' / ')[0].split(' · ')[0]);
-/* período em que o aluno está, pela carga horária obrigatória já cursada (uma disciplina adiantada não "pula" o aluno de período) */
+/* período do aluno pela carga horária obrigatória que ele já fez (adiantar uma disciplina não muda o período) */
 const OBR=D.CURSO.filter(d=>d.p&&!/^(OPT|ELT)-/.test(d.s)),CHP={};OBR.forEach(d=>CHP[d.p]=(CHP[d.p]||0)+(+d.ch||0));
 function perAuto(){const feito=OBR.filter(d=>isDone(d.s)).reduce((a,d)=>a+(+d.ch||0),0);let acc=0,P=1;
  for(let k=1;k<=10;k++){acc+=CHP[k]||0;if(feito>=acc-(CHP[k]||0)/2)P=k+1;else break}return Math.min(P,10)}
@@ -1156,7 +1154,7 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  $('ofertas').innerHTML=vis.length?vis.map(s=>`<div class="og"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');
    const cl=clash(o);return `<button class="tb ${cl.length?'cf':''}" data-s="${esc(s)}" data-id="${o.id}" aria-pressed="${on}"${cl.length?` aria-description="choque com ${esc(cl.join(', '))}"`:''}><b>${esc(o.turma?o.turma+' · ':'')}${esc(shortHor(o))}</b>${sub?`<small>${esc(sub.slice(0,60))}</small>`:''}${cl.length?`<small class="cfm">${on?'⚠ em choque com':'Choque com'} ${esc(cl.join(', '))}</small>`:''}</button>`}).join('')}</div>${AVAL?profRow(g[s]):''}</div>`).join('')
   :`<p class="empty">${only?'Nenhuma das ofertas é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas” ou abra os filtros.':'Nada com esses filtros.'}</p>`;
- /* reconhecidas no arquivo, mas bloqueadas por pré-requisito: mostra para não parecer que não foram lidas */
+ /* as que estão no arquivo mas tão bloqueadas por pré-requisito, mostro pra não parecer que não foram lidas */
  const why=s=>{const d=DISC[s];const miss=(d.pre||[]).filter(p=>!isDone(p));if(miss.length)return{t:'falta '+miss.join(', '),miss};if(d.marco)return{t:'precisa de mais carga horária cursada',miss:[]};return{t:'bloqueada',miss:[]}};
  const lk=only?keys.filter(s=>!isX(s)&&!isDone(s)&&!canTake(s)&&!S.sel[s]):[];
  $('ofLock').hidden=!lk.length;$('ofLockS').textContent=`${lk.length} disciplina${lk.length>1?'s':''} do arquivo que você ainda não pode cursar`;
@@ -1204,9 +1202,9 @@ function temaUI(){const d=document.documentElement.dataset.modo==='escuro';const
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('sh',scrollY>4),{passive:true});
 $('bTema').onclick=()=>{document.documentElement.classList.add('tt');setTimeout(()=>document.documentElement.classList.remove('tt'),350);const d=document.documentElement.dataset.modo==='escuro';if(d)delete document.documentElement.dataset.modo;else document.documentElement.dataset.modo='escuro';try{localStorage.setItem('ecomp-modo',d?'claro':'escuro')}catch(e){}temaUI()};temaUI();
 
-/* ===== microinterações ===== */
+/* microinterações */
 const calmo=matchMedia('(prefers-reduced-motion: reduce)');
-/* leitura: a área de envio vira barra de progresso; a lista mostra esqueleto e depois o conteúdo */
+/* lendo arquivo: a área de envio vira barra de progresso e a lista mostra esqueleto antes */
 const SKEL='<div class="sk">'+'<div class="skc"><i></i><i></i><b></b></div>'.repeat(3)+'</div>';
 async function readMany(files){if(!files.length)return;$('parseMsg').innerHTML='';const dz=$('drop'),t0=$('dropT').textContent;dz.classList.add('busy');
  $('ofBody').hidden=false;const keep=S.of.length;if(!keep){$('ofertas').innerHTML=SKEL;$('ofCount').textContent='Lendo ofertas…'}
@@ -1214,11 +1212,11 @@ async function readMany(files){if(!files.length)return;$('parseMsg').innerHTML='
   await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));await readFile(files[i]);dz.style.setProperty('--pr',(i+1)/files.length);
   const L=$('ofertas');L.classList.remove('hand');void L.offsetWidth;L.classList.add('hand')}
  setTimeout(()=>{dz.classList.remove('busy');dz.style.removeProperty('--pr');mont()},350)}
-/* pulso ao confirmar: o próprio botão vira a confirmação, sem janela extra */
+/* pulso quando confirma: o próprio botão mostra que deu certo, sem abrir janela */
 function confirma(el,txt){const l=el.dataset.l||(el.dataset.l=el.textContent);el.textContent=txt;el.classList.remove('ok');void el.offsetWidth;el.classList.add('ok');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('ok');el.textContent=l},1600)}
-/* resposta imediata (< 400 ms): o botão reage antes do cálculo */
+/* o botão reage na hora, antes do cálculo terminar */
 function ocupado(el,txt,fn){if(el.classList.contains('busy'))return;el.classList.add('busy');el.textContent=txt;requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{el.classList.remove('busy')}},20))}
-/* segurar para confirmar */
+/* segurar pra confirmar */
 function hold(el,ms,txtHold,fn){const lbl=el.textContent;let t=null,done=false;el.classList.add('hold');el.style.setProperty('--hold',ms+'ms');
  const start=e=>{if(e.type==='keydown'&&!(e.key==='Enter'||e.key===' '))return;if(t)return;e.preventDefault();done=false;el.classList.add('holding');el.textContent=txtHold;
   t=setTimeout(()=>{done=true;t=null;el.classList.remove('holding');el.classList.add('held');fn();el.textContent='Feito ✓';setTimeout(()=>{el.classList.remove('held');el.textContent=lbl},1100)},ms)};
@@ -1226,32 +1224,32 @@ function hold(el,ms,txtHold,fn){const lbl=el.textContent;let t=null,done=false;e
  el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(ev=>el.addEventListener(ev,stop));el.addEventListener('contextmenu',e=>e.preventDefault())}
 hold($('bLimpaSel'),800,'Segure…',()=>{S.sel={};all()});
 hold($('bLimpa'),900,'Segure…',()=>{S.done=[];all()});
-/* pílula / indicador que desliza */
+/* pílula que desliza */
 function glide(box,act,ind,vert){if(!act||!box.offsetWidth)return;const nx=act.offsetLeft+'';if(ind.dataset.x&&ind.dataset.x!==nx){ind.classList.remove('mov');void ind.offsetWidth;ind.classList.add('mov')}ind.dataset.x=nx;ind.style.width=act.offsetWidth+'px';ind.style.transform=`translateX(${act.offsetLeft}px)`;ind.style.opacity=1}
 const gSeg=()=>glide($q('.segc'),$q('.segc [aria-pressed=true]'),$q('.segc .pill'));
 const gTab=()=>glide($('tabs'),$q('#tabs a[aria-current]'),$q('#tabs .ind'));
 function $q(x){return document.querySelector(x)}
 $q('.segc').addEventListener('click',()=>requestAnimationFrame(gSeg));addEventListener('hashchange',()=>requestAnimationFrame(()=>{gTab();gSeg()}));addEventListener('resize',()=>{gTab();gSeg()});
 requestAnimationFrame(()=>{gTab();gSeg();document.body.classList.add('pronto')});
-/* lente do vidro: mapa de deslocamento forte só perto das bordas; só em navegadores Chromium (Android, Chrome, Brave, Edge) */
+/* lente do vidro: distorce só perto das bordas, e só funciona em navegador chromium (chrome, brave, edge) */
 (function(){if(!/Chrome\//.test(navigator.userAgent)||/CriOS/.test(navigator.userAgent))return;const n=96,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),im=x.createImageData(n,n);
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/(n-1)*2-1,v=j/(n-1)*2-1,ex=Math.sign(u)*Math.pow(Math.abs(u),5),ey=Math.sign(v)*Math.pow(Math.abs(v),5),k=(j*n+i)*4;im.data[k]=128-ex*127;im.data[k+1]=128-ey*127;im.data[k+2]=128;im.data[k+3]=255}
  x.putImageData(im,0,0);$('lenteMapa').setAttribute('href',c.toDataURL());document.documentElement.classList.add('lente')})();
-/* botão magnético (só com mouse) */
+/* botão que puxa o mouse (só no pc) */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('#bAuto,.up').forEach(b=>{
  b.addEventListener('pointermove',e=>{if(calmo.matches)return;const r=b.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;b.style.transform=`translate(${dx*6}px,${dy*5}px)`});
  b.addEventListener('pointerleave',()=>{b.style.transform=''})});
-/* busca que expande */
+/* busca que abre */
 const sr=$('srch');$('sBtn').onclick=()=>{sr.classList.add('open');sr.parentElement.classList.add('buscando');$('ofQ').focus()};
 $('ofQ').addEventListener('blur',()=>{if(!$('ofQ').value){sr.classList.remove('open');sr.parentElement.classList.remove('buscando')}});
 $('ofQ').addEventListener('keydown',e=>{if(e.key==='Escape'){$('ofQ').value='';mont();$('ofQ').blur()}});
-/* menu de filtros: fecha ao tocar fora */
+/* fecha o menu de filtros quando toca fora */
 document.addEventListener('pointerdown',e=>{const f=$q('.flt');if(f.open&&!f.contains(e.target))f.open=false});
-/* janelas abrem a partir de onde se tocou */
+/* janela abre a partir de onde tocou */
 window.lastPt=null;document.addEventListener('pointerdown',e=>{window.lastPt={x:e.clientX,y:e.clientY,t:Date.now()}},true);
 const _sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){_sm.call(this);const r=this.getBoundingClientRect();
  if(lastPt&&Date.now()-lastPt.t<1500){const x=Math.max(0,Math.min(r.width,lastPt.x-r.left)),y=Math.max(0,Math.min(r.height,lastPt.y-r.top));this.style.transformOrigin=`${x}px ${y}px`}else this.style.transformOrigin='50% 40%'};
-/* controle de horas: balão que inclina com a velocidade */
+/* slider de horas: o balão inclina conforme a velocidade */
 const rg=$('maxCH'),bub=$('chOut');let lv=+rg.value,lt=performance.now(),tiltT=null;
 function posBub(){const mn=+rg.min,mx=+rg.max,f=(rg.value-mn)/(mx-mn),w=rg.offsetWidth,th=22;bub.style.left=(th/2+f*(w-th))+'px';bub.textContent=rg.value+' h';$('chTxt').textContent=rg.value+' h';rg.setAttribute('aria-valuetext',rg.value+' horas');rg.style.setProperty('--f',f)}
 rg.addEventListener('input',()=>{const now=performance.now(),v=+rg.value,dt=Math.max(16,now-lt),vel=(v-lv)/dt;lv=v;lt=now;
@@ -1263,7 +1261,7 @@ $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!
  modal(isX(o.s)?dname(o.s):dname(o.s),`<p><b>${esc(isX(o.s)?'Fora do PPC':o.s)}</b>${o.turma?' · turma '+esc(o.turma):''}</p><p>${esc(o.hor)}</p>${o.prof?`<p>Professor(a): ${esc(o.prof)}</p>`:''}<p class="hint">${esc([o.code,o.src].filter(Boolean).join(' · '))}</p>`,
  [['Tirar da grade',()=>{delete S.sel[o.s];mont();save()}],['Fechar',()=>{},'pri']])});
 $('ofertas').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const s=b.dataset.s,id=b.dataset.id;if(S.sel[s]===id)delete S.sel[s];else S.sel[s]=id;mont();save()});
-/* Limpar grade: segurar para confirmar (hold) */
+/* limpar grade: segurar pra confirmar */
 let prev=null;
 function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('incX').checked;const fs=$('ofSrc').value;
  const keep=fromZero?[]:chosen();const fixed=new Set(keep.map(o=>o.s));
@@ -1272,24 +1270,25 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
  const g={};S.of.filter(o=>!fixed.has(o.s)&&!cedo.has(o.s)&&canTake(o.s)&&(incX||!isX(o.s))&&(!fs||o.src.includes(fs))&&!o.cells.some(c=>occ0.has(c))).forEach(o=>(g[o.s]=g[o.s]||[]).push(o));
  Object.values(g).forEach(L=>L.sort((a,b)=>daCasa(b)-daCasa(a)));
  const W={},V={};Object.keys(g).forEach(s=>{W[s]=peso(s).v;V[s]=W[s]*chOf(s)/60});
- /* valor de cada turma = valor da disciplina × nota do professor (0,90 a 1,10). Turma de outro curso nunca vale mais que a pior
-    turma do próprio curso (CEComp continua preferida quando cabe); entre turmas da casa, ganha a de professor melhor avaliado. */
+ /* valor da turma = valor da disciplina * nota do professor (de 0.90 a 1.10)
+    turma de outro curso nunca vale mais que a pior turma do cecomp, então a do cecomp continua na frente quando cabe.
+    entre turmas do cecomp ganha a do professor melhor avaliado */
  const VO=new Map();let usouNota=false;Object.entries(g).forEach(([s,L])=>{L.forEach(o=>{const f=profF(o);if(f!==1)usouNota=true;VO.set(o,V[s]*f)});
   const cs=L.filter(daCasa);if(cs.length){const mc=Math.min(...cs.map(o=>VO.get(o)));L.forEach(o=>{if(!daCasa(o))VO.set(o,Math.min(VO.get(o),mc))})}
   L.sort((a,b)=>daCasa(b)-daCasa(a)||VO.get(b)-VO.get(a))});
- const VM=s=>Math.max(...g[s].map(o=>VO.get(o)));/* valor = peso × carga: com limite de horas, 2 disciplinas curtas não vencem 1 importante */
+ const VM=s=>Math.max(...g[s].map(o=>VO.get(o)));/* valor = peso * carga, assim com limite de horas duas curtinhas não passam na frente de uma importante */
  const ks=Object.keys(g).sort((a,b)=>W[b]-W[a]);
  if(!ks.length){modal('Nada para acrescentar',!S.of.length?`<p>Envie primeiro as ofertas do semestre.</p>`:keep.length?`<p>Não há outras disciplinas que você possa cursar sem choque com as que já estão na grade.</p>`:`<p>Nenhuma oferta é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas”.</p>`,[['OK',()=>{if(!S.of.length)location.hash='#ofertas'},'pri']]);return}
  const rest=[];for(let i=ks.length-1,acc=0;i>=0;i--){acc+=VM(ks[i]);rest[i]=acc}rest[ks.length]=0;
  const coOk=sel=>sel.every(o=>isX(o.s)||(DISC[o.s].co||[]).every(c=>isDone(c)||sel.some(x=>x.s===c)));
  const run=need=>{let best=null,bsc=-1,steps=0;
   function go(i,sel,occ,ch,sc){if(++steps>400000)return;if(sc+rest[i]+(sel.length+ks.length-i)*0.01+0.01<=bsc)return;
-   if(i===ks.length){if(!coOk(keep.concat(sel)))return;/* desempates bem menores que qualquer diferença de peso: 1º turmas do curso, 2º mais horas */const v=sc+sel.filter(daCasa).length*0.01+ch/1e5;if(v>bsc){bsc=v;best=sel.slice()}return}
+   if(i===ks.length){if(!coOk(keep.concat(sel)))return;/* desempate bem pequeno pra não mexer no peso: primeiro turma do curso, depois mais horas */const v=sc+sel.filter(daCasa).length*0.01+ch/1e5;if(v>bsc){bsc=v;best=sel.slice()}return}
    for(const o of g[ks[i]]){if(ch+chOf(o.s)>max||o.cells.some(x=>occ.has(x)))continue;o.cells.forEach(x=>occ.add(x));sel.push(o);go(i+1,sel,occ,ch+chOf(o.s),sc+VO.get(o));sel.pop();o.cells.forEach(x=>occ.delete(x))}
    if(!need.has(ks[i]))go(i+1,sel,occ,ch,sc)}
   go(0,[],new Set(occ0),ch0,0);return best};
- /* Perguntas: monta, procura a disciplina importante que ficou de fora porque TODAS as turmas dela
-    batem com algo escolhido, e pergunta entre ela e quem tomou o horário. Repete com a resposta. */
+ /* perguntas: monta a grade, vê qual disciplina importante ficou de fora porque TODAS as turmas dela batem com algo,
+    e pergunta qual a pessoa prefere. depois monta de novo com a resposta */
  const forced=new Set(),decided=new Set(),picks=[];let nq=0,best=run(forced)||[];
  const nm=s=>isX(s)?dname(s):s;
  function nextQ(){if(!$('askClash').checked||nq>=PESO.maxPerguntas)return null;
@@ -1297,7 +1296,7 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
   for(const x of ks){if(inSel.has(x)||decided.has(x)||forced.has(x)||W[x]<PESO.pergunta)continue;
    const bl=new Set();let free=false;
    for(const o of g[x]){const hit=best.filter(y=>y.cells.some(c=>o.cells.includes(c))).map(y=>y.s);if(!hit.length){free=true;break}hit.forEach(h=>bl.add(h))}
-   decided.add(x);if(free)continue; /* ficou de fora pelo limite de horas, não por choque */
+   decided.add(x);if(free)continue; /* ficou de fora pelo limite de horas e não por choque */
    const rivals=[...bl].filter(y=>!forced.has(y)&&W[y]>=PESO.pergunta&&Math.abs(W[x]-W[y])<=PESO.difMax).sort((p,q)=>W[q]-W[p]).slice(0,2);
    if(!rivals.length)continue;
    const ok=[...rivals,x].filter(c=>run(new Set([...forced,c])));if(ok.length>1)return ok}
@@ -1322,8 +1321,8 @@ $('bPesos').onclick=()=>{const rows=Object.values(DISC).filter(d=>!/^(OPT|ELT)-/
  modal('Peso de cada disciplina',`<p class="hint">Só as que você ainda não cursou. Muda conforme os critérios marcados.</p><table class="ptab"><tr><th>Disciplina</th><th>Por quê</th><th>Peso</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.d.s)}</b> ${esc(r.d.f)}</td><td>${esc(r.p.why.join(' · '))}</td><td>${r.p.v}</td></tr>`).join('')}</table>`,[['Fechar',()=>{},'pri']])};
 $('bCopy').onclick=async()=>{const ch=chosen();const t=ch.map(o=>`${isX(o.s)?dname(o.s):o.s+' — '+dname(o.s)} | ${o.turma||'turma única'} | ${o.hor}${o.prof?' | '+o.prof:''}${o.code?' | '+o.code:''}`).join('\n')||'(nenhuma turma escolhida)';try{await navigator.clipboard.writeText(t);confirma($('bCopy'),'Copiado ✓')}catch(e){modal('Copie o texto',`<pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}};
 
-/* ---------- avaliação de professores (Supabase) ----------
-   Só @discente avalia; o público só recebe médias (função resumo(), 5+ avaliações). Ver supabase/schema.sql. */
+/* ---------- avaliação de professores (supabase) ----------
+   só @discente avalia e o público só vê as médias (função resumo(), com 5 avaliações ou mais). ver supabase/2_schema.sql */
 const SB={url:'https://vjgzmtmnqiajrjiyowxr.supabase.co',key:'sb_publishable_2xRKq8HIbWFG-tTDVTZUsA_p5TqL4gU'},AVAL=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB.url)&&SB.key.length>20;
 const TERMOS_V='2026-12-19',DOM_ALUNO='discente.univasf.edu.br';
 const TAGS=[['Positivas',[['didatica','Explica bem'],['pontual','Pontual'],['quadro','Quadro organizado'],['duvidas','Tira dúvidas'],['material','Bom material'],['justa','Avaliação justa']]],
@@ -1331,12 +1330,12 @@ const TAGS=[['Positivas',[['didatica','Explica bem'],['pontual','Pontual'],['qua
  ['Negativas',[['confusa','Explicação confusa'],['atrasa','Atrasa as aulas'],['prova_fora','Prova não condiz com a aula'],['correcao','Demora a corrigir'],['canceladas','Muitas aulas canceladas'],['sem_retorno','Não responde dúvidas']]]];
 const TAGN={};TAGS.forEach(([,L])=>L.forEach(([k,l])=>TAGN[k]=l));
 const PSET=new Set(PROFS);
-let RAT={},sb=null,USER=null,CONV=null;/* CONV: esta conta já digitou o código de convite? */
+let RAT={},sb=null,USER=null,CONV=null;/* CONV: se essa conta já colocou o código de convite */
 try{RAT=JSON.parse(localStorage.getItem('ecomp-aval')||'{}').d||{}}catch(e){}
 const profsDe=o=>(o.prof||'').split(' / ').map(x=>x.trim()).filter(x=>PSET.has(x));
 const fmtN=m=>(+m).toFixed(1).replace('.',',');
 const curto=p=>{const w=p.split(' ');return w.length>2?w[0]+' '+w[w.length-1]:p};
-/* fator do montador: nota 1 → 0,90 · 3 → 1,00 · 5 → 1,10; sem nota (menos de 5 avaliações) → 1 */
+/* nota no montador: 1 estrela = 0.90, 3 = 1.00, 5 = 1.10. sem nota (menos de 5 avaliações) fica 1 */
 function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(p=>RAT[p]).filter(Boolean);if(!r.length)return 1;return 1+0.05*(r.reduce((a,x)=>a+x.m,0)/r.length-3)}
 function profRow(L){const ps=[...new Set(L.flatMap(profsDe))];if(!ps.length)return '';
  return `<div class="pfs"><span>Professores:</span>${ps.map(p=>{const r=RAT[p];return `<button class="pfb${r?' tem':''}" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}<small>${r?`★ ${fmtN(r.m)} (${r.n})`:'sem nota'}</small></button>`}).join('')}</div>`}
@@ -1412,19 +1411,19 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
   confirma(bt,'Salvo ✓');msg('Obrigado! Sua avaliação entra na média, que só aparece com 5 ou mais.');try{await carregaNotas()}catch(e){}};
  if($('fApaga'))$('fApaga').onclick=async()=>{const {error}=await sb.from('avaliacoes').delete().eq('prof',p).eq('votante',USER.id);
   if(error)return msg('Não deu para apagar agora.');try{await carregaNotas()}catch(e){}fichaProf(p)}}
-/* Termos e Privacidade abrem dentro do site; os links funcionam também como páginas próprias (termos.html, privacidade.html) */
+/* termos e privacidade abrem aqui dentro, mas os links também funcionam como página (termos.html e privacidade.html) */
 function legal(k){const t=$(k==='priv'?'tplPriv':'tplTermos'),tit=k==='priv'?'Política de Privacidade':'Termos de Uso',h=`<div class="legal">${t.innerHTML}</div>`;
  if(!$('dlg2').open){modal(tit,h,[['Fechar',()=>{},'pri']]);$('d2b').scrollTop=0;return}
- /* aberto por cima da ficha do professor: usa o outro diálogo para não perder o que já foi marcado */
+ /* se abrir por cima da ficha do professor, usa o outro diálogo pra não perder o que já tava marcado */
  $('dH').innerHTML=`<h2>${tit}</h2>`;$('dB').innerHTML=h;$('dTog').hidden=true;$('dlg').addEventListener('close',()=>{$('dTog').hidden=false},{once:true});$('dlg').showModal();$('dB').scrollTop=0}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(!a)return;e.preventDefault();legal(a.dataset.legal)});
 
 
-/* ---------- aba "Cursadas" escondida por enquanto (o site de Maic e Daniel cuida do progresso do curso) ----------
-   Tudo por baixo continua: S.done, pré-requisitos, período. Para reativar a aba: ABA_CURSADAS=true.
-   Entrada para integrar com outro site: ?cursadas=CDI-I,GA,MATM0120,... (siglas do PPC ou códigos do SIGAA). */
+/* ---------- aba de cursadas antiga escondida (quem cuida das cursadas agora é o site do Daniel e do Maic) ----------
+   o resto continua funcionando (S.done, pré-requisito, período). pra voltar a aba é só ABA_CURSADAS=true
+   também dá pra mandar as cursadas pelo link: ?cursadas=CDI-I,GA,MATM0120 (sigla do ppc ou código do sigaa) */
 const ABA_CURSADAS=false;
-/* marcar cursadas aqui (fora da aba)? Desligado: as cursadas vêm só do Cursos UNIVASF */
+/* deixar marcar cursada aqui? desligado, as cursadas vêm só do Cursos UNIVASF */
 const EDITA_AQUI=false;
 const OBRIG=D.CURSO.filter(d=>d.p&&!OPTS.includes(d.s)&&!/^(OPT|ELT)-/.test(d.s));
 function ateAuto(){let P=0;for(let k=1;k<=10;k++){const L=OBRIG.filter(d=>d.p===k);if(L.length&&L.every(d=>isDone(d.s)))P=k;else break}return P}
@@ -1433,7 +1432,7 @@ function jacUI(){$('jac').hidden=true;if(!ABA_CURSADAS||!EDITA_AQUI)return;$('ja
  const extra=S.done.filter(x=>DISC[x]&&!OBRIG.some(d=>d.s===x&&d.p<=P)).length;
  $('jacInfo').textContent=(extra?`Mais ${extra} disciplina${extra>1?'s':''} marcada${extra>1?'s':''} à parte. `:'')+'Ajuste fino: em “ainda não pode cursar”, abaixo das ofertas.'}
 $('jacSel').onchange=()=>{const P=+$('jacSel').value;const ate=new Set(OBRIG.filter(d=>d.p<=P).map(d=>d.s));
- /* troca só as obrigatórias; optativas e outras marcações ficam */
+ /* só troca as obrigatórias, optativa e o resto ficam */
  S.done=[...new Set([...S.done.filter(x=>!OBRIG.some(d=>d.s===x)),...ate])];all();jacUI()};
 function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search).get('cursadas')}catch(e){}if(q==null)return '';
  const ok=new Set(),nao=[];q.split(/[,;\s]+/).map(t=>t.trim()).filter(Boolean).forEach(t=>{const u=t.toUpperCase();
@@ -1442,23 +1441,23 @@ function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search)
  if(!ok.size)return '<p class="hint">O link não trouxe disciplinas cursadas que eu reconheça.</p>';
  S.done=[...ok];S.doneAt=Date.now();
  return `<p>Importei <b>${ok.size}</b> disciplina${ok.size>1?'s':''} cursada${ok.size>1?'s':''} pelo link.</p>${nao.length?`<p class="hint">Não reconheci: ${esc(nao.slice(0,12).join(', '))}${nao.length>12?'…':''}</p>`:''}`}
-/* sem a aba própria, a pílula "Cursadas" leva ao Cursos UNIVASF (Daniel e Maic), onde o aluno marca o que já cursou.
-   Quando o site deles tiver o botão "Montar minha grade", ele volta para cá com as cursadas (#importar=…). */
+/* a pílula Cursadas mostra a grade e o botão leva pro Cursos UNIVASF (Daniel e Maic) pra marcar lá.
+   o botão Montar minha grade de lá volta pra cá com as cursadas (#importar=...) */
 const CURSOS_UNIVASF='https://univasf-courses.netlify.app/course/9';
 if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href='#minhas';$('mhIr').href=CURSOS_UNIVASF;}
 
 
-/* ---------- importar cursadas de outro site (ex.: Cursos UNIVASF, de Daniel e Maic) ----------
-   O outro site abre  .../gradesunivasf/#importar=<JSON em base64url>  com o JSON do jeito que ele guarda.
-   Tudo é lido aqui no navegador; nada vai para servidor. Aceita lista de siglas, códigos do SIGAA ou nomes,
-   objetos {SIGLA:true}, listas de objetos com campo de situação (concluída/aprovada/done…), JSON dentro de JSON. */
-/* Cursos UNIVASF (github.com/Daniel-Alencar/courses-univasf): guarda em localStorage "succeed:9" uma tabela
-   [período][posição] de true/false, na ordem de src/data/json/computacao-novo-PPC.json. Esta é a mesma ordem em siglas: */
+/* ---------- importar cursadas de outro site (Cursos UNIVASF) ----------
+   o outro site abre .../gradesunivasf/#importar=<json em base64url> com o json do jeito que tá salvo lá.
+   é tudo lido no navegador, nada vai pra servidor. aceita lista de siglas, código do sigaa, nome,
+   {SIGLA:true}, lista de objetos com situação (concluida, aprovado, done...) e json dentro de string */
+/* o Cursos UNIVASF (github.com/Daniel-Alencar/courses-univasf) salva no localStorage "succeed:9" uma tabela
+   [período][posição] de true/false, na ordem do computacao-novo-PPC.json deles. aqui é a mesma ordem só que em sigla: */
 const MAPA_CU9=[["GA","CDI-I","CEXP","APC","IEC","MD"],["AL","CDI-II","FT-I","AED","ED","LED"],["LC","FE-A","FT-II","CE","LCE","OAC","LOAC"],["CN","CDI-IV","FT-III","EA","LEA","POO","EPC"],["SO","RC","LRC","SM","ASS","BD-I","ES-I"],["SD-I","IE","AE","IA","LFA","BD-II","ES-II"],["PT","SC-I","CG","MADS","CO","IEE","ELT-I"],["ALC","SC-II","TCC-I","MP","MSD","TC","OPT-I"],["EMP","OPT-II","TCC-II","NT","OPT-III","ADS"],["ES","ELT-II","OPT-IV"]];
 function deCursosUnivasf(t){if(!Array.isArray(t)||!t.length||!t.every(p=>Array.isArray(p)&&p.every(v=>typeof v==='boolean')))return null;
  const out=[];t.forEach((p,i)=>p.forEach((v,j)=>{const sg=(MAPA_CU9[i]||[])[j];if(v&&sg&&DISC[sg])out.push(sg)}));return out}
 function extraiCursadas(obj){
- /* formato do botão do Cursos UNIVASF: {origem:'courses-univasf', curso:9, succeed:[[…]]}, ou a tabela pura */
+ /* jeito que o botão de lá manda: {origem:'courses-univasf', curso:9, succeed:[[...]]}, ou só a tabela */
  if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&'succeed' in obj){if(+obj.curso!==9)return[];return deCursosUnivasf(obj.succeed)||[]}
  {const r=deCursosUnivasf(obj);if(r)return r}
  const out=new Set();
@@ -1481,18 +1480,18 @@ function mostraImport(r){if(!r.lista.length){modal('Nada para importar','<p>O li
  const L=r.lista.slice().sort((a,b)=>(DISC[a].p||11)-(DISC[b].p||11)||a.localeCompare(b));
  modal('Importar cursadas',`<p>Encontrei <b>${L.length}</b> disciplina${L.length>1?'s':''} cursada${L.length>1?'s':''} no outro site:</p><p class="hint">${esc(L.join(', '))}</p><p class="hint">Isso substitui o que estava marcado neste aparelho.</p>`,
   [['Cancelar',()=>{}],['Marcar como cursadas',()=>{S.done=L;S.doneAt=Date.now();all();if(vAtual()==='minhas')minhas()},'pri']])}
-/* aviso de créditos: só na primeira visita (e pelo link "Sobre" no rodapé) */
+/* aviso dos créditos só na primeira vez (e no link Sobre do rodapé) */
 const AVISO='<p>Esse site foi inspirado por Daniel e Maic, e produzido com auxílio de Inteligência Artificial. Todo mérito vai para estes.</p>';
 const sobre=()=>modal('Sobre',AVISO,[['Fechar',()=>{},'pri']]);
-/* navegador em "versão para computador" no celular: avisa uma vez por sessão (o site não consegue desligar isso) */
+/* se o celular tiver em versão pra computador avisa uma vez por sessão (o site não tem como desligar isso) */
 function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const mob=matchMedia('(pointer:coarse)').matches,curto=Math.min(screen.width,screen.height)<600;
  if(!(mob&&curto&&innerWidth>=900))return;const d=document.createElement('div');d.className='dmode';
  d.innerHTML='<span>Seu navegador está em <b>“Versão para computador”</b>. Desative no menu ⋮ para ver o site no tamanho certo.</span><button class="btn" type="button">OK</button>';
  d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('ecomp-dm','1')}catch(e){}};document.body.prepend(d)}catch(e){}}
 
 
-/* aba "Cursadas" (só leitura), no formato do Cursos UNIVASF: um período por coluna, rolando na horizontal.
-   Cursada = preenchida · pode cursar = contorno · bloqueada = apagada. Tocar abre a ementa (sem marcar nada). */
+/* aba Cursadas (só pra ver), igual a do Cursos UNIVASF: um período por coluna rolando pro lado.
+   cursada = preenchida, pode cursar = só a borda, bloqueada = apagada. tocar abre a ementa e não marca nada */
 function minhas(){const fe=S.done.filter(x=>DISC[x]);const ch=fe.reduce((a,x)=>a+(+DISC[x].ch||0),0);
  $('mhRes').textContent=fe.length?`${fe.length} disciplina${fe.length>1?'s':''} · ${ch} h · você está no ${perAuto()}º período${S.doneAt?' · trazidas em '+new Date(S.doneAt).toLocaleDateString('pt-BR'):''}`:'Nenhuma disciplina trazida ainda.';
  const P=[...new Set(D.CURSO.filter(d=>d.p).map(d=>d.p))].sort((a,b)=>a-b);
@@ -1500,7 +1499,7 @@ function minhas(){const fe=S.done.filter(x=>DISC[x]);const ch=fe.reduce((a,x)=>a
   return `<div class="gcol"><div class="ghd"><b>${k}º período</b><small>${n}/${L.length}</small></div>${L.map(d=>{const st=status(d.s);
    return `<button type="button" class="gcd ${st}" data-g="${esc(d.s)}" aria-label="${esc(d.f)}: ${st==='done'?'cursada':st==='avail'?'pode cursar':'bloqueada'}"><b>${esc(d.s)}</b><span>${esc(d.f)}</span>${st==='done'?'<i aria-hidden="true">✓</i>':''}</button>`}).join('')}</div>`};
  $('mhL').innerHTML=`<div class="gleg"><span class="lg done">Cursada</span><span class="lg avail">Pode cursar</span><span class="lg lock">Bloqueada</span></div><div class="gscr" tabindex="0" aria-label="Grade do curso por período">${P.map(col).join('')}</div>${fe.length?'':`<div class="mhv">Toque em <b>Marcar cursadas no Cursos UNIVASF</b>, marque o que você já cursou e use o botão <b>“Montar minha grade”</b> de lá para voltar.</div>`}`;requestAnimationFrame(rolaPeriodo)}
-/* abre rolada até o período atual (o anterior fica à vista, para dar contexto) */
+/* já abre no período atual, deixando o anterior aparecendo */
 function rolaPeriodo(){const sc=$q('#mhL .gscr');if(!sc)return;const c=sc.children[Math.max(0,perAuto()-2)];if(c)sc.scrollLeft=c.offsetLeft-sc.offsetLeft}
 $('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ementa(b.dataset.g)});
 /* ---------- etapas ---------- */

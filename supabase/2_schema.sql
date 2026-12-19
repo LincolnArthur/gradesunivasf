@@ -1,14 +1,15 @@
--- gradesunivasf · banco das avaliações de professores
--- Cole TUDO no Supabase → SQL Editor → New query → Run. Pode rodar de novo sem estragar nada.
+-- banco das avaliações de professores do gradesunivasf
+-- cola tudo no supabase (SQL Editor > New query > Run). pode rodar de novo que não estraga nada
 --
--- Princípios (ver Política de Privacidade):
---  • só contas @discente.univasf.edu.br avaliam;
---  • ninguém lê a tabela de votos de outra pessoa: o site só recebe médias;
---  • média só aparece com 5 avaliações ou mais;
---  • só estrelas (1 a 5) e etiquetas de uma lista fixa: nenhum texto livre;
---  • professor que pedir é retirado (tabela "retirados").
+-- regras (tão na política de privacidade também):
+--  - só conta @discente.univasf.edu.br avalia
+--  - ninguém lê o voto de ninguém, o site só recebe as médias
+--  - a média só aparece com 5 avaliações ou mais
+--  - só estrela (1 a 5) e etiqueta de uma lista fixa, sem texto livre
+--  - professor que pedir sai (tabela retirados)
+--  - só vota quem colocou o código de convite (tabela liberados)
 
--- ---------- professores que podem ser avaliados ----------
+-- ---------- professores que dá pra avaliar ----------
 create table if not exists public.professores (
   nome text primary key check (char_length(nome) between 3 and 120)
 );
@@ -16,13 +17,13 @@ alter table public.professores enable row level security;
 drop policy if exists "professores: leitura pública" on public.professores;
 create policy "professores: leitura pública" on public.professores for select using (true);
 
--- ---------- professores que pediram para sair ----------
+-- ---------- professores que pediram pra sair ----------
 create table if not exists public.retirados (
   nome text primary key,
   pedido_em timestamptz not null default now()
 );
 alter table public.retirados enable row level security;
--- sem políticas: só o responsável, pelo painel do Supabase, mexe aqui.
+-- sem policy: só eu mexo aqui, pelo painel do supabase
 
 -- ---------- avaliações ----------
 create table if not exists public.avaliacoes (
@@ -35,14 +36,14 @@ create table if not exists public.avaliacoes (
       'listas','prova_longa','chamada','exigente','trabalhos','ritmo',
       'confusa','atrasa','prova_fora','correcao','canceladas','sem_retorno'
     ]::text[]),
-  aceite text not null,                      -- versão dos Termos aceita no voto
+  aceite text not null,                      -- versão dos termos que a pessoa aceitou
   criado_em timestamptz not null default now(),
   atualizado_em timestamptz not null default now(),
   primary key (prof, votante)
 );
 alter table public.avaliacoes enable row level security;
 
--- consulta "retirados" por cima do RLS (o usuário comum não enxerga essa tabela)
+-- olha a tabela retirados passando por cima do RLS (o usuário normal não enxerga ela)
 create or replace function public.retirado(p text) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.retirados r where r.nome = p)
@@ -55,7 +56,7 @@ language sql stable as $$
 $$;
 
 -- ---------- código de convite: só vota quem recebeu o código de um veterano ----------
--- O banco guarda só o hash (bcrypt) do código; o código em si nunca fica no site nem no GitHub.
+-- o banco guarda só o hash (bcrypt), o código mesmo nunca vai pro site nem pro github
 create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.convite (
@@ -63,15 +64,15 @@ create table if not exists public.convite (
   hash text not null,
   trocado_em timestamptz not null default now()
 );
-alter table public.convite enable row level security;      -- sem políticas: ninguém lê pela API
+alter table public.convite enable row level security;      -- sem policy, ninguém lê pela api
 
-create table if not exists public.liberados (               -- contas que já digitaram o código certo
+create table if not exists public.liberados (               -- contas que já colocaram o código certo
   votante uuid primary key references auth.users(id) on delete cascade,
   liberado_em timestamptz not null default now()
 );
 alter table public.liberados enable row level security;
 
-create table if not exists public.tentativas (              -- trava contra chute: 5 erros por hora
+create table if not exists public.tentativas (              -- trava contra chute (5 erros por hora)
   votante uuid primary key references auth.users(id) on delete cascade,
   erros int not null default 0,
   ultima timestamptz not null default now()
@@ -133,7 +134,7 @@ drop trigger if exists avaliacoes_atualizado on public.avaliacoes;
 create trigger avaliacoes_atualizado before update on public.avaliacoes
   for each row execute function public.toca_atualizado();
 
--- ---------- o que o público vê: só agregados, só com 5+ avaliações ----------
+-- ---------- o que todo mundo vê: só as médias, e só com 5 avaliações ou mais ----------
 create or replace function public.resumo()
 returns table (prof text, n int, media numeric, tags jsonb)
 language sql stable security definer set search_path = public as $$
@@ -153,7 +154,7 @@ $$;
 revoke all on function public.resumo() from public;
 grant execute on function public.resumo() to anon, authenticated;
 
--- ---------- "Apagar minha conta": apaga a conta e, junto, todas as avaliações ----------
+-- ---------- apagar minha conta: apaga a conta e todas as avaliações junto ----------
 create or replace function public.apagar_minha_conta() returns void
 language sql security definer set search_path = public, auth as $$
   delete from auth.users where id = auth.uid()
@@ -161,8 +162,8 @@ $$;
 revoke all on function public.apagar_minha_conta() from public, anon;
 grant execute on function public.apagar_minha_conta() to authenticated;
 
--- ---------- (opcional, recomendado) bloquear cadastro de e-mails que não sejam @discente ----------
--- Depois de rodar este arquivo: Authentication → Hooks → "Before User Created" → Postgres → hook_so_discente
+-- ---------- bloquear cadastro de quem não é @discente (opcional, mas melhor ter) ----------
+-- depois de rodar: Authentication > Hooks > Before User Created > Postgres > hook_so_discente
 create or replace function public.hook_so_discente(event jsonb) returns jsonb
 language plpgsql as $$
 begin
@@ -301,9 +302,9 @@ insert into public.professores(nome) values
   ('Ziel Ferreira Lopes')
 on conflict do nothing;
 
--- Para incluir um professor novo depois:
+-- pra colocar professor novo:
 --   insert into public.professores(nome) values ('Nome Completo');
--- Para atender um pedido de retirada:
+-- pra tirar um professor que pediu:
 --   insert into public.retirados(nome) values ('Nome Completo');
--- Para tirar a liberação de uma conta específica:
+-- pra tirar a liberação de uma conta:
 --   delete from public.liberados where votante = (select id from auth.users where email = 'fulano@discente.univasf.edu.br');
