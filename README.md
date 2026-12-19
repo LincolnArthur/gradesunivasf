@@ -1,5 +1,7 @@
 # gradesunivasf
 
+**Site:** https://lincolnarthur.github.io/gradesunivasf/
+
 Montador de grade e acompanhamento do curso de Engenharia de Computação da UNIVASF.
 **Site não oficial, sem vínculo com a UNIVASF.** Inspirado por Daniel e Maic.
 
@@ -7,7 +9,7 @@ Montador de grade e acompanhamento do curso de Engenharia de Computação da UNI
 
 | Caminho | O que é |
 | --- | --- |
-| `index.html`, `termos.html`, `privacidade.html` | O site pronto (é isso que vai para o Netlify). **Gerados pelo `build.py`: não edite à mão.** |
+| `index.html`, `termos.html`, `privacidade.html` | O site pronto, publicado pelo GitHub Pages. **Gerados pelo `build.py`: não edite à mão.** |
 | `src/template.html` | Página, estilos e todo o JavaScript (montador, leitura de PDF/planilha, avaliações). |
 | `src/p1.txt`, `src/e1.txt`, `src/e2.txt`, `src/e3.json` | Dados do PPC: disciplinas, pré-requisitos e ementas. |
 | `src/codes.json` | Códigos do SIGAA → nome da disciplina. |
@@ -22,12 +24,12 @@ Montador de grade e acompanhamento do curso de Engenharia de Computação da UNI
 
 1. Edite os arquivos em `src/`.
 2. Rode `python3 build.py` (Python 3, sem bibliotecas extras).
-3. Publique `index.html`, `termos.html` e `privacidade.html` no Netlify.
+3. Faça commit e push: o GitHub Pages publica sozinho em 1 ou 2 minutos.
 
 ## Integração com outros sites
 
 O site aceita as disciplinas cursadas pelo endereço:
-`https://gradesunivasf.netlify.app/?cursadas=CDI-I,GA,MATM0120`
+`https://lincolnarthur.github.io/gradesunivasf/?cursadas=CDI-I,GA,MATM0120`
 (siglas do PPC ou códigos do SIGAA, separados por vírgula).
 
 ## Créditos
@@ -51,17 +53,17 @@ Supabase → **Authentication → Hooks** → *Before User Created* → tipo **P
 
 ### 3. Login com Google
 1. Em <https://console.cloud.google.com>, crie o projeto `gradesunivasf`.
-2. **Google Auth Platform → Branding**: nome `gradesunivasf`, e-mail de suporte, página inicial `https://gradesunivasf.netlify.app`, política de privacidade `https://gradesunivasf.netlify.app/privacidade.html`, termos `https://gradesunivasf.netlify.app/termos.html`. Em *Authorized domains*, adicione `<ID-DO-PROJETO>.supabase.co` e `gradesunivasf.netlify.app`.
+2. **Google Auth Platform → Branding**: nome `gradesunivasf`, e-mail de suporte, página inicial `https://lincolnarthur.github.io/gradesunivasf/`, política de privacidade `https://lincolnarthur.github.io/gradesunivasf/privacidade.html`, termos `https://lincolnarthur.github.io/gradesunivasf/termos.html`. Em *Authorized domains*, adicione `<ID-DO-PROJETO>.supabase.co` e `lincolnarthur.github.io`.
 3. **Audience**: *External*. Clique em **Publish app** (o site só pede nome e e-mail, que não exigem verificação).
 4. **Data Access**: deixe só `openid`, `.../auth/userinfo.email` e `.../auth/userinfo.profile`.
 5. **Clients → Create client → Web application**:
-   - *Authorized JavaScript origins*: `https://gradesunivasf.netlify.app`
+   - *Authorized JavaScript origins*: `https://lincolnarthur.github.io`
    - *Authorized redirect URIs*: a URL que o Supabase mostra em Authentication → Sign In / Providers → Google (formato `https://<ID-DO-PROJETO>.supabase.co/auth/v1/callback`)
    - Copie o **Client ID** e o **Client Secret**.
 6. Supabase → **Authentication → Sign In / Providers → Google**: ative e cole o Client ID e o Client Secret. O Secret fica **só aqui**.
 7. Supabase → **Authentication → URL Configuration**:
-   - *Site URL*: `https://gradesunivasf.netlify.app`
-   - *Redirect URLs*: `https://gradesunivasf.netlify.app/**`
+   - *Site URL*: `https://lincolnarthur.github.io/gradesunivasf/`
+   - *Redirect URLs*: `https://lincolnarthur.github.io/gradesunivasf/**`
 
 ### 4. Pedidos de retirada (professores)
 SQL Editor: `insert into public.retirados(nome) values ('Nome Completo');`
