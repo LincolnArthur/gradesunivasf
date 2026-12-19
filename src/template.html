@@ -1578,7 +1578,7 @@ function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' /
  /* fica pelo menos 1,6 s: dá tempo do logo terminar de se desenhar e respirar uma vez */
  const sp=$('splash');setTimeout(()=>{sp.classList.add('fora');document.body.classList.add('chegando');setTimeout(()=>{sp.remove();document.body.classList.remove('chegando')},950)},Math.max(0,1600-performance.now()));
  /* janelas da abertura esperam a tela de carregamento sair e o site chegar */
- const depois=f=>setTimeout(f,Math.max(400,2300-performance.now()));
+ const depois=f=>setTimeout(f,Math.max(400,2650-performance.now()));
  if(ext)depois(()=>mostraImport(ext));else if(imp)depois(()=>modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]));else if(!tutVisto)depois(tutorial)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
