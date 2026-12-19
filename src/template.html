@@ -437,7 +437,9 @@ html body>footer{background:transparent;color:var(--mu);border-top:1px solid var
 html body>footer a{color:var(--blue)}
 body.sem-cur #progW{display:none}body.sem-cur nav#tabs{grid-template-columns:repeat(2,1fr)}
 .jac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.jac label{font-weight:600}.jac small{color:var(--mu);font-size:11.5px;flex-basis:100%}
-footer .leg{margin-top:6px;line-height:1.7}footer .leg button.lk2{background:none;border:0;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-decoration:underline}
+footer .leg{margin-top:6px;line-height:1.7}
+.dmode{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff4d6;color:#3d2e00;font-size:14px;border-bottom:1px solid #e8d49a}
+:root[data-modo=escuro] .dmode{background:#3a3012;color:#ffe9a8;border-color:#5c4b1c}footer .leg button.lk2{background:none;border:0;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-decoration:underline}
 .pfs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
 .pfs>span{font-size:11px;color:var(--mu);margin-right:2px}
 .pfb{border:1px dashed var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11.5px;display:inline-flex;gap:6px;align-items:baseline;cursor:pointer}
@@ -522,7 +524,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 01h45<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 02h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1175,6 +1177,7 @@ const curto=p=>{const w=p.split(' ');return w.length>2?w[0]+' '+w[w.length-1]:p}
 function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(p=>RAT[p]).filter(Boolean);if(!r.length)return 1;return 1+0.05*(r.reduce((a,x)=>a+x.m,0)/r.length-3)}
 function profRow(L){const ps=[...new Set(L.flatMap(profsDe))];if(!ps.length)return '';
  return `<div class="pfs"><span>Professores:</span>${ps.map(p=>{const r=RAT[p];return `<button class="pfb${r?' tem':''}" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}<small>${r?`★ ${fmtN(r.m)} (${r.n})`:'sem nota'}</small></button>`}).join('')}</div>`}
+$('bSobre').onclick=()=>sobre();
 $('ofertas').addEventListener('click',e=>{const b=e.target.closest('.pfb');if(b)fichaProf(b.dataset.prof)});
 function sbLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
 async function sbInit(){if(!AVAL)return;$('ckProf').hidden=false;
@@ -1276,12 +1279,48 @@ function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search)
  return `<p>Importei <b>${ok.size}</b> disciplina${ok.size>1?'s':''} cursada${ok.size>1?'s':''} pelo link.</p>${nao.length?`<p class="hint">Não reconheci: ${esc(nao.slice(0,12).join(', '))}${nao.length>12?'…':''}</p>`:''}`}
 if(!ABA_CURSADAS){document.body.classList.add('sem-cur');$('tabCur').hidden=true;[...document.querySelectorAll('#tabs a:not([hidden]) b')].forEach((b,i)=>b.textContent=i+1)}
 
+
+/* ---------- importar cursadas de outro site (ex.: Cursos UNIVASF, de Daniel e Maic) ----------
+   O outro site abre  .../gradesunivasf/#importar=<JSON em base64url>  com o JSON do jeito que ele guarda.
+   Tudo é lido aqui no navegador; nada vai para servidor. Aceita lista de siglas, códigos do SIGAA ou nomes,
+   objetos {SIGLA:true}, listas de objetos com campo de situação (concluída/aprovada/done…), JSON dentro de JSON. */
+function extraiCursadas(obj){const out=new Set();
+ const tenta=t=>{if(typeof t!=='string')return;const v=t.trim();if(!v||v.length>120)return;const u=v.toUpperCase();
+  if(DISC[u]){out.add(u);return}const nm=(D.CODES||{})[u]||S.codes[u];if(nm){const s=findDisc(nm,true)||findDisc(nm);if(s&&DISC[s]){out.add(s);return}}
+  if(v.length>=6&&/[a-zà-ú]/i.test(v)){const s=findDisc(v,true);if(s&&DISC[s])out.add(s)}};
+ const SIT=/^(done|feit[ao]|cursad[ao]|conclu[ií]d[ao]|aprovad[ao]|completed?|checked|marcad[ao]|status|situa[cç][aã]o)$/i;
+ const feito=o=>{for(const k of Object.keys(o))if(SIT.test(k)){const x=o[k];if(typeof x==='boolean')return x;if(typeof x==='number')return x>0;
+   if(typeof x==='string')return /conclu|aprov|cursad|done|complet|feit|dispens/i.test(x)}return null};
+ const anda=(x,d)=>{if(d>8||x==null)return;
+  if(typeof x==='string'){const t=x.trim();if(/^[\[{]/.test(t)){try{anda(JSON.parse(t),d+1);return}catch(e){}}tenta(t);return}
+  if(Array.isArray(x)){x.forEach(y=>anda(y,d+1));return}
+  if(typeof x==='object'){if(feito(x)===false)return;for(const [k,v] of Object.entries(x)){if(typeof v==='boolean'){if(v)tenta(k);continue}tenta(k);anda(v,d+1)}}};
+ anda(obj,0);return [...out]}
+function lerImport(){const m=location.hash.match(/^#importar=([A-Za-z0-9_-]+)/);if(!m)return null;let raw=null;
+ try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');raw=decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4))))}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search+'#ofertas')}catch(e){}
+ if(raw==null)return{lista:[]};let obj=raw;try{obj=JSON.parse(raw)}catch(e){}return{lista:extraiCursadas(obj)}}
+function mostraImport(r){if(!r.lista.length){modal('Nada para importar','<p>O link não trouxe disciplinas cursadas que eu reconheça. Se você marcou disciplinas no outro site, avise quem mantém o gradesunivasf.</p>',[['OK',()=>{},'pri']]);return}
+ const L=r.lista.slice().sort((a,b)=>(DISC[a].p||11)-(DISC[b].p||11)||a.localeCompare(b));
+ modal('Importar cursadas',`<p>Encontrei <b>${L.length}</b> disciplina${L.length>1?'s':''} cursada${L.length>1?'s':''} no outro site:</p><p class="hint">${esc(L.join(', '))}</p><p class="hint">Isso substitui o que estava marcado neste aparelho.</p>`,
+  [['Cancelar',()=>{}],['Marcar como cursadas',()=>{S.done=L;all()},'pri']])}
+/* aviso de créditos: só na primeira visita (e pelo link "Sobre" no rodapé) */
+const AVISO='<p>Esse site foi inspirado por Daniel e Maic, e produzido com auxílio de Inteligência Artificial. Todo mérito vai para estes.</p>';
+const sobre=()=>modal('Sobre',AVISO,[['Fechar',()=>{},'pri']]);
+/* navegador em "versão para computador" no celular: avisa uma vez por sessão (o site não consegue desligar isso) */
+function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const mob=matchMedia('(pointer:coarse)').matches,curto=Math.min(screen.width,screen.height)<600;
+ if(!(mob&&curto&&innerWidth>=900))return;const d=document.createElement('div');d.className='dmode';
+ d.innerHTML='<span>Seu navegador está em <b>“Versão para computador”</b>. Desative no menu ⋮ para ver o site no tamanho certo.</span><button class="btn" type="button">OK</button>';
+ d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('ecomp-dm','1')}catch(e){}};document.body.prepend(d)}catch(e){}}
+
 /* ---------- etapas ---------- */
 const VIEWS=['cursadas','ofertas','grade'];
 function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!VIEWS.includes(v)||(!ABA_CURSADAS&&v==='cursadas'))v=ABA_CURSADAS?'cursadas':'ofertas';document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
-function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}const imp=importaCursadas();route();all();try{sbInit()}catch(e){}contaUI();modal('Aviso',imp+'<p>Esse site foi inspirado por Daniel e Maic, e produzido com auxílio de Inteligência Artificial. Todo mérito vai para estes.</p>',[['Entendi',()=>{},'pri']])}
+function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
+ let visto=false;try{visto=localStorage.getItem('ecomp-aviso')==='1';localStorage.setItem('ecomp-aviso','1')}catch(e){}
+ if(ext)mostraImport(ext);else if(imp)modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]);else if(!visto)modal('Aviso',AVISO,[['Entendi',()=>{},'pri']])}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

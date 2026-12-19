@@ -28,7 +28,9 @@ Montador de grade e acompanhamento do curso de Engenharia de Computação da UNI
 
 ## Integração com outros sites
 
-O site aceita as disciplinas cursadas pelo endereço:
+Botão pronto para o Cursos UNIVASF (manda o JSON salvo lá, sem converter): [`integracao/README.md`](integracao/README.md).
+
+Também aceita as disciplinas cursadas pelo endereço:
 `https://lincolnarthur.github.io/gradesunivasf/?cursadas=CDI-I,GA,MATM0120`
 (siglas do PPC ou códigos do SIGAA, separados por vírgula).
 
