@@ -154,6 +154,16 @@ create trigger avaliacoes_atualizado before update on public.avaliacoes
 --     muitos trabalhos, explicação confusa, não responde dúvida, cobra presença)
 --   - 0.35 por etiqueta que alivia (explica bem, avaliação justa, tira dúvidas, bom material)
 -- a média disso vira o nível: 0 = Easy d+ (< 0.5), 1 = Easy (< 1.2), 2 = Médio (< 2), 3 = Hard (< 2.8), 4 = Extra Hard
+-- níveis iniciais combinados entre os veteranos. aparecem até o professor ter 5 avaliações,
+-- depois quem manda é o cálculo. com travada = true o nível fica fixo mesmo com avaliação
+create table if not exists public.dificuldade_fixa (
+  nome text primary key references public.professores(nome) on update cascade on delete cascade,
+  nivel smallint not null check (nivel between 0 and 4),   -- 0 Easy d+, 1 Easy, 2 Médio, 3 Hard, 4 Extra Hard
+  travada boolean not null default false,
+  definida_em timestamptz not null default now()
+);
+alter table public.dificuldade_fixa enable row level security;   -- sem policy, só pelo painel
+
 drop function if exists public.resumo();
 create or replace function public.resumo()
 returns table (prof text, nivel smallint)
@@ -168,12 +178,20 @@ language sql stable security definer set search_path = public as $$
       from public.avaliacoes a
      where not public.retirado(a.prof)
   )
-  select prof,
-         (case when avg(d) < 0.5 then 0 when avg(d) < 1.2 then 1 when avg(d) < 2.0 then 2
-               when avg(d) < 2.8 then 3 else 4 end)::smallint
-    from v
-   group by prof
-  having count(*) >= 5
+  , calc as (
+    select prof,
+           (case when avg(d) < 0.5 then 0 when avg(d) < 1.2 then 1 when avg(d) < 2.0 then 2
+                 when avg(d) < 2.8 then 3 else 4 end)::smallint as nivel
+      from v
+     group by prof
+    having count(*) >= 5
+  )
+  select c.prof, c.nivel from calc c
+   where not exists (select 1 from public.dificuldade_fixa f where f.nome = c.prof and f.travada)
+  union all
+  select f.nome, f.nivel from public.dificuldade_fixa f
+   where not public.retirado(f.nome)
+     and (f.travada or not exists (select 1 from calc c where c.prof = f.nome))
 $$;
 revoke all on function public.resumo() from public;
 grant execute on function public.resumo() to anon, authenticated;
@@ -334,3 +352,17 @@ on conflict do nothing;
 --   delete from public.tentativas where votante = (select id from auth.users where email = 'fulano@discente.univasf.edu.br');
 -- pra tirar a liberação de uma conta:
 --   delete from public.liberados where votante = (select id from auth.users where email = 'fulano@discente.univasf.edu.br');
+
+-- ---------- níveis iniciais (combinados entre os veteranos) ----------
+insert into public.dificuldade_fixa(nome, nivel) values
+  ('Fabio Henrique de Carvalho', 4),
+  ('Beto Rober Bautista Saavedra', 3),
+  ('Jorge Luis Cavalcanti Ramos', 1),
+  ('Angelo Antonio Macedo Leite', 0),
+  ('Rafael Moura Duarte', 4),
+  ('Wagner de Assis Cangussu Passos', 3),
+  ('Mario Godoy Neto', 3),
+  ('Edson Leite Araujo', 2),
+  ('Ysmailyn Siqueira Costa', 2)
+on conflict (nome) do update set nivel = excluded.nivel, definida_em = now();
+-- pra travar um nível: update public.dificuldade_fixa set travada = true where nome = 'Nome Completo';

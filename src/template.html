@@ -556,7 +556,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1264,7 +1264,7 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
  let st=meu?.estrelas||0;const sel=new Set(meu?.tags||[]);
  const corpo=`<div class="fic">${onde.length?`<p class="hint">Nas ofertas: ${esc(onde.join(', '))}</p>`:''}
   ${difDe(p)!=null?`<div class="nota"><span>Dificuldade</span><b class="dif d${difDe(p)}">${NIVEIS[difDe(p)]}</b></div>`:`<p>Ainda não tem avaliações suficientes pra mostrar a dificuldade.</p>`}
-  <p class="hint">Ninguém vê as estrelas nem as etiquetas: o site só mostra o nível de dificuldade, calculado com 5 avaliações ou mais.</p>
+  <p class="hint">Ninguém vê as estrelas nem as etiquetas: o site só mostra o nível de dificuldade, que vem da avaliação dos veteranos.</p>
   ${!podeAvaliar()?'':`<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">`}
   ${!podeAvaliar()?'':!sb?`<p class="hint">Avaliações indisponíveis no momento.</p>`
    :!USER?`<p>Para avaliar, entre com seu e-mail <b>@${DOM_ALUNO}</b>. Ninguém vê quem votou.</p><div class="row"><button class="btn pri" id="fEntrar">Entrar com o Google</button></div>`
