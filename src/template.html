@@ -556,7 +556,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 04h45<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1260,23 +1260,20 @@ async function entrar(prof){if(!sb){modal('Avaliações indisponíveis','<p>Não
 async function fichaProf(p){const r=RAT[p];let meu=null;
  if(USER&&sb&&CONV==null){try{const {data,error}=await sb.rpc('esta_liberado');if(!error)CONV=!!data}catch(e){}}
  if(USER&&sb){try{const {data}=await sb.from('avaliacoes').select('estrelas,tags,aceite').eq('prof',p).maybeSingle();meu=data}catch(e){}}
- const onde=[...new Set(S.of.filter(o=>profsDe(o).includes(p)).map(o=>isX(o.s)?dname(o.s):o.s))];
  let st=meu?.estrelas||0;const sel=new Set(meu?.tags||[]);
- const corpo=`<div class="fic">${onde.length?`<p class="hint">Nas ofertas: ${esc(onde.join(', '))}</p>`:''}
-  ${difDe(p)!=null?`<div class="nota"><span>Dificuldade</span><b class="dif d${difDe(p)}">${NIVEIS[difDe(p)]}</b></div>`:`<p>Ainda não tem avaliações suficientes pra mostrar a dificuldade.</p>`}
-  <p class="hint">Ninguém vê as estrelas nem as etiquetas: o site só mostra o nível de dificuldade, que vem da avaliação dos veteranos.</p>
-  ${!podeAvaliar()?'':`<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">`}
+ /* direto pra avaliação: sem resumo, sem média, sem texto explicando */
+ const corpo=`<div class="fic">
   ${!podeAvaliar()?'':!sb?`<p class="hint">Avaliações indisponíveis no momento.</p>`
-   :!USER?`<p>Para avaliar, entre com seu e-mail <b>@${DOM_ALUNO}</b>. Ninguém vê quem votou.</p><div class="row"><button class="btn pri" id="fEntrar">Entrar com o Google</button></div>`
-   :!CONV?`<p><b>Avaliar</b> <span class="hint">· precisa do código de convite</span></p><p class="hint">A avaliação é liberada para quem recebeu o código de um veterano. Você só digita uma vez.</p>
+   :!USER?`<p>Entre com o e-mail <b>@${DOM_ALUNO}</b> pra avaliar.</p><div class="row"><button class="btn pri" id="fEntrar">Entrar com o Google</button></div>`
+   :!CONV?`<p>Coloca o código de convite (só na primeira vez).</p>
     <div class="row"><input id="fCod" class="campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de convite" aria-label="Código de convite" style="flex:1;min-width:150px"><button class="btn pri" id="fLib">Liberar</button></div><p class="hint" id="fMsg" role="status"></p>`
-   :`<p><b>${meu?'Sua avaliação':'Avaliar'}</b> <span class="hint">· só se você teve aula com ${esc(curto(p))}</span></p>
+   :`${meu?'<p class="hint">Você já avaliou. Pode mudar ou apagar.</p>':''}
     <div class="stars" role="radiogroup" aria-label="Estrelas">${[1,2,3,4,5].map(i=>`<button type="button" data-st="${i}" role="radio" aria-label="${i} estrela${i>1?'s':''}">★</button>`).join('')}</div>
     ${TAGS.map(([g,L])=>`<div class="tgl">${g}</div><div class="tgs">${L.map(([k,l])=>`<button type="button" class="tg" data-tg="${k}">${esc(l)}</button>`).join('')}</div>`).join('')}
     <p class="hint" id="fMax">Até 5 etiquetas, sobre a aula, não sobre a pessoa.</p>
     <label class="aceite"><input type="checkbox" id="fAce"${meu?.aceite===TERMOS_V?' checked':''}> <span>Li e aceito os <a href="termos.html" data-legal="termos">Termos de Uso</a> e a <a href="privacidade.html" data-legal="priv">Política de Privacidade</a>, e tive aula com este professor.</span></label>
     <div class="row"><button class="btn pri" id="fSalva">${meu?'Salvar mudanças':'Salvar avaliação'}</button>${meu?'<button class="btn" id="fApaga">Apagar minha avaliação</button>':''}</div><p class="hint" id="fMsg" role="status"></p>`}</div>`;
- modal(p,corpo,[['Fechar',()=>{},'pri']]);
+ modal('Avaliar '+curto(p),corpo,[['Fechar',()=>{},'pri']]);
  const b=$('d2b');
  if($('fEntrar'))$('fEntrar').onclick=()=>entrar(p);
  if($('fLib')){const vai=async()=>{const c=$('fCod').value.trim();if(!c)return;const bt=$('fLib');bt.disabled=true;$('fMsg').textContent='Conferindo…';
@@ -1293,7 +1290,7 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
   const bt=$('fSalva');bt.disabled=true;msg('Salvando…');
   const {error}=await sb.from('avaliacoes').upsert({prof:p,votante:USER.id,estrelas:st,tags:[...sel],aceite:TERMOS_V},{onConflict:'prof,votante'});bt.disabled=false;
   if(error){msg(error.code==='42501'?'Não deu para salvar: a conta não está liberada pelo código de convite, ou este professor pediu para não ser avaliado.':'Não deu para salvar agora. Tente de novo.');return}
-  confirma(bt,'Salvo ✓');msg('Valeu! Sua avaliação entra no cálculo da dificuldade, que só aparece com 5 avaliações ou mais.');try{await carregaNotas()}catch(e){}};
+  confirma(bt,'Salvo ✓');msg('Valeu, avaliação salva.');try{await carregaNotas()}catch(e){}};
  if($('fApaga'))$('fApaga').onclick=async()=>{const {error}=await sb.from('avaliacoes').delete().eq('prof',p).eq('votante',USER.id);
   if(error)return msg('Não deu para apagar agora.');try{await carregaNotas()}catch(e){}fichaProf(p)}}
 /* termos e privacidade abrem aqui dentro, mas os links também funcionam como página (termos.html e privacidade.html) */
