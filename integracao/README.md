@@ -7,6 +7,7 @@ Leva as disciplinas que o aluno marcou no Cursos UNIVASF para o gradesunivasf, q
   com campo de situação (`done`, `concluida`, `status: "aprovado"`…). Se o JSON vier dentro de uma string, também funciona.
 - Vai depois do `#` no endereço, então **não passa por servidor nenhum**: tudo é lido no navegador do aluno.
 - Antes de marcar, o gradesunivasf mostra a lista encontrada e pede confirmação.
+- No gradesunivasf, a pílula **Cursadas ↗** abre o Cursos UNIVASF; o aluno marca o que cursou e volta pelo botão.
 
 Só é preciso trocar `CHAVE` pelo nome da chave do `localStorage` onde o Cursos UNIVASF guarda as cursadas.
 
@@ -28,7 +29,7 @@ export default function BotaoMontarGrade() {
   return (
     <button
       type="button"
-      onClick={() => window.open(linkMontarGrade(), '_blank', 'noopener')}
+      onClick={() => { window.location.href = linkMontarGrade(); }}
     >
       Montar minha grade
     </button>
@@ -45,7 +46,7 @@ Depois é só usar `<BotaoMontarGrade />` onde quiserem (por exemplo, perto da l
   const CHAVE = 'CHAVE';
   const salvo = localStorage.getItem(CHAVE) || '[]';
   const b64 = btoa(unescape(encodeURIComponent(salvo))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  window.open('https://lincolnarthur.github.io/gradesunivasf/#importar=' + b64, '_blank');
+  location.href = 'https://lincolnarthur.github.io/gradesunivasf/#importar=' + b64;
 })();
 ```
 

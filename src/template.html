@@ -435,7 +435,7 @@ dialog::backdrop{background:rgba(10,14,20,.28);-webkit-backdrop-filter:blur(6px)
 .pr{border-radius:999px;padding:2px 9px}
 html body>footer{background:transparent;color:var(--mu);border-top:1px solid var(--ln);font-size:11.5px;padding-top:14px}
 html body>footer a{color:var(--blue)}
-body.sem-cur #progW{display:none}body.sem-cur nav#tabs{grid-template-columns:repeat(2,1fr)}
+body.sem-cur #progW{display:none}#tabs a.ext svg{width:10px;height:10px;margin-left:3px;vertical-align:1px;opacity:.7}
 .jac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.jac label{font-weight:600}.jac small{color:var(--mu);font-size:11.5px;flex-basis:100%}
 footer .leg{margin-top:6px;line-height:1.7}
 .dmode{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff4d6;color:#3d2e00;font-size:14px;border-bottom:1px solid #e8d49a}
@@ -524,7 +524,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 02h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 02h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1277,7 +1277,13 @@ function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search)
  if(!ok.size)return '<p class="hint">O link não trouxe disciplinas cursadas que eu reconheça.</p>';
  S.done=[...ok];
  return `<p>Importei <b>${ok.size}</b> disciplina${ok.size>1?'s':''} cursada${ok.size>1?'s':''} pelo link.</p>${nao.length?`<p class="hint">Não reconheci: ${esc(nao.slice(0,12).join(', '))}${nao.length>12?'…':''}</p>`:''}`}
-if(!ABA_CURSADAS){document.body.classList.add('sem-cur');$('tabCur').hidden=true;[...document.querySelectorAll('#tabs a:not([hidden]) b')].forEach((b,i)=>b.textContent=i+1)}
+/* sem a aba própria, a pílula "Cursadas" leva ao Cursos UNIVASF (Daniel e Maic), onde o aluno marca o que já cursou.
+   Quando o site deles tiver o botão "Montar minha grade", ele volta para cá com as cursadas (#importar=…). */
+const CURSOS_UNIVASF='https://univasf-courses.netlify.app/course/9';
+if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href=CURSOS_UNIVASF;t.target='_blank';t.rel='noopener';t.classList.add('ext');
+ t.title='Abre o Cursos UNIVASF, de Daniel e Maic, para marcar o que você já cursou';
+ t.innerHTML='<b>1</b>Cursadas<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg>';
+ t.setAttribute('aria-label','Cursadas (abre o Cursos UNIVASF em outra aba)');}
 
 
 /* ---------- importar cursadas de outro site (ex.: Cursos UNIVASF, de Daniel e Maic) ----------
