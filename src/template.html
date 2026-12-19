@@ -556,7 +556,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 05h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 12h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1388,6 +1388,8 @@ $('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)
 const VIEWS=['cursadas','minhas','ofertas','grade'];
 function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'ofertas';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
 addEventListener('hashchange',route);
+/* link dos veteranos ou de importar colado com o site já aberto: o navegador não recarrega, só troca o #, então trato aqui também */
+addEventListener('hashchange',()=>{if(/^#v-/.test(location.hash))checaVet();else if(/^#importar=/.test(location.hash)){const r=lerImport();if(r)mostraImport(r)}});
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
 function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
  let visto=false;try{visto=localStorage.getItem('ecomp-aviso')==='1';localStorage.setItem('ecomp-aviso','1')}catch(e){}
