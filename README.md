@@ -1,6 +1,6 @@
 # gradesunivasf
 
-Montador de grade e acompanhamento do curso de Engenharia de Computação da UNIVASF, com avaliação anônima de professores.
+Montador de grade e acompanhamento do curso de Engenharia de Computação da UNIVASF.
 **Site não oficial, sem vínculo com a UNIVASF.** Inspirado por Daniel e Maic.
 
 ## Arquivos
