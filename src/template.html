@@ -632,7 +632,7 @@ footer a{color:#fff}
 
 <div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-t="pular">Pular</button><button type="button" class="btn" data-t="volta">Voltar</button><button type="button" class="btn pri" data-t="vai">Próximo</button></div></div></div>
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 15h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 16h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1576,9 +1576,12 @@ function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' /
  let tutVisto=false;try{tutVisto=localStorage.getItem('ecomp-tut')==='1'}catch(e){}
  /* tira a tela de carregamento (fica no mínimo meio segundo pra não piscar) */
  /* fica pelo menos 1,6 s: dá tempo do logo terminar de se desenhar e respirar uma vez */
- const sp=$('splash');setTimeout(()=>{sp.classList.add('fora');document.body.classList.add('chegando');setTimeout(()=>{sp.remove();document.body.classList.remove('chegando')},950)},Math.max(0,1600-performance.now()));
+ /* a saída começa com no mínimo 1,6 s desde o início e pelo menos 0,9 s de tela de carregamento visível,
+    e só depois dela terminar (950 ms) é que qualquer janela da abertura aparece */
+ const sp=$('splash');let fimSplash;const splashSaiu=new Promise(r=>fimSplash=r);
+ setTimeout(()=>{sp.classList.add('fora');document.body.classList.add('chegando');setTimeout(()=>{sp.remove();document.body.classList.remove('chegando');fimSplash()},950)},Math.max(900,1600-performance.now()));
  /* janelas da abertura esperam a tela de carregamento sair e o site chegar */
- const depois=f=>setTimeout(f,Math.max(400,2650-performance.now()));
+ const depois=f=>splashSaiu.then(()=>setTimeout(f,200));
  if(ext)depois(()=>mostraImport(ext));else if(imp)depois(()=>modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]));else if(!tutVisto)depois(tutorial)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
