@@ -1,55 +1,37 @@
-# Botão "Montar minha grade" (para o Cursos UNIVASF)
+# Botão "Montar minha grade" no Cursos UNIVASF
 
-Leva as disciplinas que o aluno marcou no Cursos UNIVASF para o gradesunivasf, que já abre com tudo marcado.
+Leva as disciplinas marcadas no [Cursos UNIVASF](https://univasf-courses.netlify.app/course/9)
+([código](https://github.com/Daniel-Alencar/courses-univasf)) para o gradesunivasf.
 
-- O JSON vai **do jeito que está salvo**: não precisa converter nada. O gradesunivasf entende listas de siglas
-  (`CDI-I`), códigos do SIGAA (`MATM0120`), nomes de disciplinas, objetos `{"CDI-I": true}` e listas de objetos
-  com campo de situação (`done`, `concluida`, `status: "aprovado"`…). Se o JSON vier dentro de uma string, também funciona.
-- Vai depois do `#` no endereço, então **não passa por servidor nenhum**: tudo é lido no navegador do aluno.
-- Antes de marcar, o gradesunivasf mostra a lista encontrada e pede confirmação.
-- No gradesunivasf, a pílula **Cursadas ↗** abre o Cursos UNIVASF; o aluno marca o que cursou e volta pelo botão.
+## Como funciona
 
-Só é preciso trocar `CHAVE` pelo nome da chave do `localStorage` onde o Cursos UNIVASF guarda as cursadas.
+1. No gradesunivasf, a aba **Cursadas** só mostra o que o aluno já cursou. O botão
+   **"Marcar cursadas no Cursos UNIVASF"** leva para lá.
+2. No Cursos UNIVASF o aluno marca as disciplinas, como sempre. Lá elas ficam salvas em
+   `localStorage["succeed:9"]`: uma tabela `[período][posição]` de `true`/`false`, na ordem de
+   `src/data/json/computacao-novo-PPC.json`.
+3. O botão **"Montar minha grade"** (só no curso 9, abaixo da barra de progresso) abre
+   `https://lincolnarthur.github.io/gradesunivasf/#importar=<base64url de {"origem":"courses-univasf","curso":9,"succeed":[...]}>`.
+4. O gradesunivasf traduz a tabela para as siglas do PPC (`MAPA_CU9` em `src/template.html`),
+   mostra a lista e pede confirmação antes de marcar.
 
-## React (create-react-app)
+Os dados vão depois do `#`: **não passam por servidor nenhum**, só pelo navegador do aluno.
 
-```jsx
-// src/components/BotaoMontarGrade.jsx
-const CHAVE = 'CHAVE'; // ← nome da chave no localStorage
-const DESTINO = 'https://lincolnarthur.github.io/gradesunivasf/';
+## A mudança no Cursos UNIVASF
 
-function linkMontarGrade() {
-  const salvo = localStorage.getItem(CHAVE) || '[]';
-  const b64 = btoa(unescape(encodeURIComponent(salvo)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return `${DESTINO}#importar=${b64}`;
-}
+Está em [`cursos-univasf-botao.patch`](cursos-univasf-botao.patch): cria `src/components/MontarGrade/index.jsx`
+e acrescenta `<MontarGrade id={id} />` em `src/pages/Course/index.jsx`. Testado com `yarn build`.
 
-export default function BotaoMontarGrade() {
-  return (
-    <button
-      type="button"
-      onClick={() => { window.location.href = linkMontarGrade(); }}
-    >
-      Montar minha grade
-    </button>
-  );
-}
+Para aplicar no repositório deles:
+
+```bash
+git checkout -b botao-montar-grade
+git am < cursos-univasf-botao.patch
 ```
 
-Depois é só usar `<BotaoMontarGrade />` onde quiserem (por exemplo, perto da lista de disciplinas).
-
-## JavaScript puro (para testar no console do navegador)
-
-```js
-(() => {
-  const CHAVE = 'CHAVE';
-  const salvo = localStorage.getItem(CHAVE) || '[]';
-  const b64 = btoa(unescape(encodeURIComponent(salvo))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  location.href = 'https://lincolnarthur.github.io/gradesunivasf/#importar=' + b64;
-})();
-```
+Se a ordem das disciplinas em `computacao-novo-PPC.json` mudar, é preciso atualizar `MAPA_CU9` aqui.
 
 ## Alternativa simples
 
-Se preferirem mandar só as siglas ou os códigos: `https://lincolnarthur.github.io/gradesunivasf/?cursadas=CDI-I,GA,MATM0120`
+Também aceita siglas ou códigos do SIGAA pelo endereço:
+`https://lincolnarthur.github.io/gradesunivasf/?cursadas=CDI-I,GA,MATM0120`

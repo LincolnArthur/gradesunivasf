@@ -158,6 +158,12 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
 @media(max-width:700px){.selbar{bottom:calc(52px + env(safe-area-inset-bottom))}}
 .empty{color:var(--mu);font-size:13px;padding:14px 0}
 </style>
+ <section data-view="minhas">
+  <div class="mh"><div><h2>Suas cursadas</h2><p class="hint" id="mhRes"></p></div>
+   <a class="btn pri mhb" id="mhIr" href="#">Marcar cursadas no Cursos UNIVASF<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg></a></div>
+  <p class="hint">As cursadas são marcadas no <b>Cursos UNIVASF</b>, de Daniel e Maic. Lá, depois de marcar, toque em <b>“Montar minha grade”</b> para trazer tudo para cá.</p>
+  <div id="mhL"></div>
+ </section>
  <section data-view="ofertas">
   <div class="jac" id="jac" hidden><label for="jacSel">Já cursei</label><select id="jacSel" class="psel" aria-label="Até que período você já cursou"></select><small id="jacInfo"></small></div>
   <label class="drop" id="drop" for="file"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span><span><b id="dropT">Enviar PDF ou planilha de oferta</b><small>Arquivo do colegiado (PDF, XLS, XLSX). Pode escolher vários.</small></span><i class="dp" aria-hidden="true"></i></label>
@@ -174,7 +180,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    </div>
    <p class="hint" style="margin:0 0 4px">Toque numa turma para pôr na grade. <span style="color:#c62828;font-weight:600">Vermelho</span> = choque com algo que já está na grade.</p>
    <div id="ofertas"></div>
-   <details class="more lockd" id="ofLock" hidden><summary id="ofLockS"></summary><p class="hint">Estão no arquivo, mas faltam pré-requisitos nas suas marcações. Se você já cursou, marque aqui.</p><div id="ofLockL"></div></details>
+   <details class="more lockd" id="ofLock" hidden><summary id="ofLockS"></summary><p class="hint">Estão no arquivo, mas faltam pré-requisitos nas suas cursadas. Se já cursou, marque no Cursos UNIVASF (aba “Cursadas”).</p><div id="ofLockL"></div></details>
   </div>
   <details class="more" id="dPaste"><summary>Colar texto ou adicionar turma à mão</summary>
    <p class="hint">Uma turma por linha: disciplina; turma; horário (SN 08:00-10:00 ou 24M12).</p>
@@ -435,7 +441,13 @@ dialog::backdrop{background:rgba(10,14,20,.28);-webkit-backdrop-filter:blur(6px)
 .pr{border-radius:999px;padding:2px 9px}
 html body>footer{background:transparent;color:var(--mu);border-top:1px solid var(--ln);font-size:11.5px;padding-top:14px}
 html body>footer a{color:var(--blue)}
-body.sem-cur #progW{display:none}#tabs a.ext svg{width:10px;height:10px;margin-left:3px;vertical-align:1px;opacity:.7}
+body.sem-cur #progW{display:none}
+.mh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:4px 0 8px}.mh h2{margin:0 0 2px}
+.mhb{display:inline-flex;align-items:center;gap:6px;text-decoration:none}.mhb svg{width:11px;height:11px}
+@media(max-width:700px){.mhb{width:100%;justify-content:center;padding:12px}}
+.mhp{margin:14px 0 4px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.mhc{display:flex;flex-wrap:wrap;gap:6px}.mhc span{border:1px solid var(--ln);background:var(--light);border-radius:999px;padding:5px 11px;font-size:12.5px}.mhc b{font-weight:600;margin-right:4px}
+.mhv{border:1px dashed var(--ln);border-radius:14px;padding:18px;text-align:center;color:var(--mu);margin-top:10px}#tabs a.ext svg{width:10px;height:10px;margin-left:3px;vertical-align:1px;opacity:.7}
 .jac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.jac label{font-weight:600}.jac small{color:var(--mu);font-size:11.5px;flex-basis:100%}
 footer .leg{margin-top:6px;line-height:1.7}
 .dmode{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff4d6;color:#3d2e00;font-size:14px;border-bottom:1px solid #e8d49a}
@@ -524,7 +536,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 02h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -589,7 +601,7 @@ function lista(){const q=norm($('q').value);if(!q){$('busList').innerHTML='<p cl
  $('busList').innerHTML=rs.length?rs.map(d=>row(d.s)).join(''):'<p class="empty">Nada encontrado.</p>'}
 function chips(a){return(a||[]).map(s=>`<span class="chip ${isDone(s)?'ok':'no'}">${esc(s)}</span>`).join('')||'—'}
 
-let sujo=false;const vAtual=()=>{const v=location.hash.slice(1);return VIEWS.includes(v)&&(ABA_CURSADAS||v!=='cursadas')?v:(ABA_CURSADAS?'cursadas':'ofertas')};
+let sujo=false;const vAtual=()=>{let v=location.hash.slice(1);if(!ABA_CURSADAS&&v==='cursadas')v='minhas';return VIEWS.includes(v)?v:(ABA_CURSADAS?'cursadas':'ofertas')};
 function all(){prog();fluxo();trilhas();if(vAtual()==='cursadas'){if(v1==='bus')lista();sujo=true}else{lista();mont()}save();try{jacUI()}catch(e){}}
 function toggle(s){const antes=snapSt();if(OPTS.includes(s)){const f=slotFill()[s];if(f&&f!=='manual'){S.done=S.done.filter(x=>x!==f)}else S.done=done(s)?S.done.filter(x=>x!==s):[...S.done,s]}else S.done=done(s)?S.done.filter(x=>x!==s):[...S.done,s];all();
  fx(s,antes)}
@@ -992,12 +1004,12 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  $('ofCount').textContent=`${vis.length} disciplina${vis.length===1?'':'s'}`+(only?' que você pode cursar':'');
  $('ofertas').innerHTML=vis.length?vis.map(s=>`<div class="og"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');
    const cl=clash(o);return `<button class="tb ${cl.length?'cf':''}" data-s="${esc(s)}" data-id="${o.id}" aria-pressed="${on}"${cl.length?` aria-description="choque com ${esc(cl.join(', '))}"`:''}><b>${esc(o.turma?o.turma+' · ':'')}${esc(shortHor(o))}</b>${sub?`<small>${esc(sub.slice(0,60))}</small>`:''}${cl.length?`<small class="cfm">${on?'⚠ em choque com':'Choque com'} ${esc(cl.join(', '))}</small>`:''}</button>`}).join('')}</div>${AVAL?profRow(g[s]):''}</div>`).join('')
-  :`<p class="empty">${only?'Nenhuma das ofertas é de disciplina que você já pode cursar. Confira o “Já cursei” no topo ou abra os filtros.':'Nada com esses filtros.'}</p>`;
+  :`<p class="empty">${only?'Nenhuma das ofertas é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas” ou abra os filtros.':'Nada com esses filtros.'}</p>`;
  /* reconhecidas no arquivo, mas bloqueadas por pré-requisito: mostra para não parecer que não foram lidas */
  const why=s=>{const d=DISC[s];const miss=(d.pre||[]).filter(p=>!isDone(p));if(miss.length)return{t:'falta '+miss.join(', '),miss};if(d.marco)return{t:'precisa de mais carga horária cursada',miss:[]};return{t:'bloqueada',miss:[]}};
  const lk=only?keys.filter(s=>!isX(s)&&!isDone(s)&&!canTake(s)&&!S.sel[s]):[];
  $('ofLock').hidden=!lk.length;$('ofLockS').textContent=`${lk.length} disciplina${lk.length>1?'s':''} do arquivo que você ainda não pode cursar`;
- $('ofLockL').innerHTML=lk.map(s=>{const w=why(s);return `<div class="lk"><b>${esc(s)}</b><span>${esc(dname(s))}</span><small>${esc(w.t)}</small>${w.miss.length?`<button class="btn" data-pre="${esc(w.miss.join(','))}">Já cursei ${esc(w.miss.join(', '))}</button>`:''}</div>`}).join('');
+ $('ofLockL').innerHTML=lk.map(s=>{const w=why(s);return `<div class="lk"><b>${esc(s)}</b><span>${esc(dname(s))}</span><small>${esc(w.t)}</small>${w.miss.length&&ABA_CURSADAS?`<button class="btn" data-pre="${esc(w.miss.join(','))}">Já cursei ${esc(w.miss.join(', '))}</button>`:''}</div>`}).join('');
  $('ofLockL').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{b.dataset.pre.split(',').forEach(p=>{if(!isDone(p))S.done=[...S.done,p]});all()});
  const tot=ch.reduce((a,o)=>a+chOf(o.s),0);
  const map={};ch.forEach(o=>o.cells.forEach(c=>(map[c]=map[c]||[]).push(o)));
@@ -1116,7 +1128,7 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
   L.sort((a,b)=>daCasa(b)-daCasa(a)||VO.get(b)-VO.get(a))});
  const VM=s=>Math.max(...g[s].map(o=>VO.get(o)));/* valor = peso × carga: com limite de horas, 2 disciplinas curtas não vencem 1 importante */
  const ks=Object.keys(g).sort((a,b)=>W[b]-W[a]);
- if(!ks.length){modal('Nada para acrescentar',!S.of.length?`<p>Envie primeiro as ofertas do semestre.</p>`:keep.length?`<p>Não há outras disciplinas que você possa cursar sem choque com as que já estão na grade.</p>`:`<p>Nenhuma oferta é de disciplina que você já pode cursar. Confira o “Já cursei” no topo de Ofertas.</p>`,[['OK',()=>{if(!S.of.length)location.hash='#ofertas'},'pri']]);return}
+ if(!ks.length){modal('Nada para acrescentar',!S.of.length?`<p>Envie primeiro as ofertas do semestre.</p>`:keep.length?`<p>Não há outras disciplinas que você possa cursar sem choque com as que já estão na grade.</p>`:`<p>Nenhuma oferta é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas”.</p>`,[['OK',()=>{if(!S.of.length)location.hash='#ofertas'},'pri']]);return}
  const rest=[];for(let i=ks.length-1,acc=0;i>=0;i--){acc+=VM(ks[i]);rest[i]=acc}rest[ks.length]=0;
  const coOk=sel=>sel.every(o=>isX(o.s)||(DISC[o.s].co||[]).every(c=>isDone(c)||sel.some(x=>x.s===c)));
  const run=need=>{let best=null,bsc=-1,steps=0;
@@ -1261,9 +1273,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');i
    Tudo por baixo continua: S.done, pré-requisitos, período. Para reativar a aba: ABA_CURSADAS=true.
    Entrada para integrar com outro site: ?cursadas=CDI-I,GA,MATM0120,... (siglas do PPC ou códigos do SIGAA). */
 const ABA_CURSADAS=false;
+/* marcar cursadas aqui (fora da aba)? Desligado: as cursadas vêm só do Cursos UNIVASF */
+const EDITA_AQUI=false;
 const OBRIG=D.CURSO.filter(d=>d.p&&!OPTS.includes(d.s)&&!/^(OPT|ELT)-/.test(d.s));
 function ateAuto(){let P=0;for(let k=1;k<=10;k++){const L=OBRIG.filter(d=>d.p===k);if(L.length&&L.every(d=>isDone(d.s)))P=k;else break}return P}
-function jacUI(){if(ABA_CURSADAS){$('jac').hidden=true;return}$('jac').hidden=false;const P=ateAuto();
+function jacUI(){$('jac').hidden=true;if(!ABA_CURSADAS||!EDITA_AQUI)return;$('jac').hidden=false;const P=ateAuto();
  $('jacSel').innerHTML=`<option value="0">nada ainda (vou para o 1º período)</option>`+[1,2,3,4,5,6,7,8,9].map(k=>`<option value="${k}"${k===P?' selected':''}>até o ${k}º período</option>`).join('');
  const extra=S.done.filter(x=>DISC[x]&&!OBRIG.some(d=>d.s===x&&d.p<=P)).length;
  $('jacInfo').textContent=(extra?`Mais ${extra} disciplina${extra>1?'s':''} marcada${extra>1?'s':''} à parte. `:'')+'Ajuste fino: em “ainda não pode cursar”, abaixo das ofertas.'}
@@ -1275,22 +1289,28 @@ function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search)
   let sg=DISC[u]?u:null;if(!sg){const nm=(D.CODES||{})[u]||S.codes[u];if(nm)sg=findDisc(nm,true)||findDisc(nm)}if(sg&&DISC[sg])ok.add(sg);else nao.push(t)});
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
  if(!ok.size)return '<p class="hint">O link não trouxe disciplinas cursadas que eu reconheça.</p>';
- S.done=[...ok];
+ S.done=[...ok];S.doneAt=Date.now();
  return `<p>Importei <b>${ok.size}</b> disciplina${ok.size>1?'s':''} cursada${ok.size>1?'s':''} pelo link.</p>${nao.length?`<p class="hint">Não reconheci: ${esc(nao.slice(0,12).join(', '))}${nao.length>12?'…':''}</p>`:''}`}
 /* sem a aba própria, a pílula "Cursadas" leva ao Cursos UNIVASF (Daniel e Maic), onde o aluno marca o que já cursou.
    Quando o site deles tiver o botão "Montar minha grade", ele volta para cá com as cursadas (#importar=…). */
 const CURSOS_UNIVASF='https://univasf-courses.netlify.app/course/9';
-if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href=CURSOS_UNIVASF;t.target='_blank';t.rel='noopener';t.classList.add('ext');
- t.title='Abre o Cursos UNIVASF, de Daniel e Maic, para marcar o que você já cursou';
- t.innerHTML='<b>1</b>Cursadas<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg>';
- t.setAttribute('aria-label','Cursadas (abre o Cursos UNIVASF em outra aba)');}
+if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href='#minhas';$('mhIr').href=CURSOS_UNIVASF;}
 
 
 /* ---------- importar cursadas de outro site (ex.: Cursos UNIVASF, de Daniel e Maic) ----------
    O outro site abre  .../gradesunivasf/#importar=<JSON em base64url>  com o JSON do jeito que ele guarda.
    Tudo é lido aqui no navegador; nada vai para servidor. Aceita lista de siglas, códigos do SIGAA ou nomes,
    objetos {SIGLA:true}, listas de objetos com campo de situação (concluída/aprovada/done…), JSON dentro de JSON. */
-function extraiCursadas(obj){const out=new Set();
+/* Cursos UNIVASF (github.com/Daniel-Alencar/courses-univasf): guarda em localStorage "succeed:9" uma tabela
+   [período][posição] de true/false, na ordem de src/data/json/computacao-novo-PPC.json. Esta é a mesma ordem em siglas: */
+const MAPA_CU9=[["GA","CDI-I","CEXP","APC","IEC","MD"],["AL","CDI-II","FT-I","AED","ED","LED"],["LC","FE-A","FT-II","CE","LCE","OAC","LOAC"],["CN","CDI-IV","FT-III","EA","LEA","POO","EPC"],["SO","RC","LRC","SM","ASS","BD-I","ES-I"],["SD-I","IE","AE","IA","LFA","BD-II","ES-II"],["PT","SC-I","CG","MADS","CO","IEE","ELT-I"],["ALC","SC-II","TCC-I","MP","MSD","TC","OPT-I"],["EMP","OPT-II","TCC-II","NT","OPT-III","ADS"],["ES","ELT-II","OPT-IV"]];
+function deCursosUnivasf(t){if(!Array.isArray(t)||!t.length||!t.every(p=>Array.isArray(p)&&p.every(v=>typeof v==='boolean')))return null;
+ const out=[];t.forEach((p,i)=>p.forEach((v,j)=>{const sg=(MAPA_CU9[i]||[])[j];if(v&&sg&&DISC[sg])out.push(sg)}));return out}
+function extraiCursadas(obj){
+ /* formato do botão do Cursos UNIVASF: {origem:'courses-univasf', curso:9, succeed:[[…]]}, ou a tabela pura */
+ if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&'succeed' in obj){if(+obj.curso!==9)return[];return deCursosUnivasf(obj.succeed)||[]}
+ {const r=deCursosUnivasf(obj);if(r)return r}
+ const out=new Set();
  const tenta=t=>{if(typeof t!=='string')return;const v=t.trim();if(!v||v.length>120)return;const u=v.toUpperCase();
   if(DISC[u]){out.add(u);return}const nm=(D.CODES||{})[u]||S.codes[u];if(nm){const s=findDisc(nm,true)||findDisc(nm);if(s&&DISC[s]){out.add(s);return}}
   if(v.length>=6&&/[a-zà-ú]/i.test(v)){const s=findDisc(v,true);if(s&&DISC[s])out.add(s)}};
@@ -1309,7 +1329,7 @@ function lerImport(){const m=location.hash.match(/^#importar=([A-Za-z0-9_-]+)/);
 function mostraImport(r){if(!r.lista.length){modal('Nada para importar','<p>O link não trouxe disciplinas cursadas que eu reconheça. Se você marcou disciplinas no outro site, avise quem mantém o gradesunivasf.</p>',[['OK',()=>{},'pri']]);return}
  const L=r.lista.slice().sort((a,b)=>(DISC[a].p||11)-(DISC[b].p||11)||a.localeCompare(b));
  modal('Importar cursadas',`<p>Encontrei <b>${L.length}</b> disciplina${L.length>1?'s':''} cursada${L.length>1?'s':''} no outro site:</p><p class="hint">${esc(L.join(', '))}</p><p class="hint">Isso substitui o que estava marcado neste aparelho.</p>`,
-  [['Cancelar',()=>{}],['Marcar como cursadas',()=>{S.done=L;all()},'pri']])}
+  [['Cancelar',()=>{}],['Marcar como cursadas',()=>{S.done=L;S.doneAt=Date.now();all();if(vAtual()==='minhas')minhas()},'pri']])}
 /* aviso de créditos: só na primeira visita (e pelo link "Sobre" no rodapé) */
 const AVISO='<p>Esse site foi inspirado por Daniel e Maic, e produzido com auxílio de Inteligência Artificial. Todo mérito vai para estes.</p>';
 const sobre=()=>modal('Sobre',AVISO,[['Fechar',()=>{},'pri']]);
@@ -1319,9 +1339,17 @@ function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const m
  d.innerHTML='<span>Seu navegador está em <b>“Versão para computador”</b>. Desative no menu ⋮ para ver o site no tamanho certo.</span><button class="btn" type="button">OK</button>';
  d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('ecomp-dm','1')}catch(e){}};document.body.prepend(d)}catch(e){}}
 
+
+/* aba "Cursadas" (só leitura): mostra o que veio do Cursos UNIVASF; marcar e desmarcar é lá */
+function minhas(){const fe=S.done.filter(x=>DISC[x]);const g={};fe.forEach(x=>{const p=DISC[x].p||0;(g[p]=g[p]||[]).push(x)});
+ const ch=fe.reduce((a,x)=>a+(+DISC[x].ch||0),0);
+ $('mhRes').textContent=fe.length?`${fe.length} disciplina${fe.length>1?'s':''} · ${ch} h · você está no ${perAuto()}º período${S.doneAt?' · trazidas em '+new Date(S.doneAt).toLocaleDateString('pt-BR'):''}`:'Nenhuma disciplina trazida ainda.';
+ $('mhL').innerHTML=fe.length?Object.keys(g).map(Number).sort((a,b)=>(a||99)-(b||99)).map(p=>`<div class="mhp">${p?p+'º período':'Optativas e outras'}</div><div class="mhc">${g[p].sort().map(x=>`<span><b>${esc(x)}</b>${esc(DISC[x].f)}</span>`).join('')}</div>`).join('')
+  :`<div class="mhv">Toque em <b>Marcar cursadas no Cursos UNIVASF</b>, marque o que você já cursou e use o botão <b>“Montar minha grade”</b> de lá para voltar.</div>`}
+
 /* ---------- etapas ---------- */
-const VIEWS=['cursadas','ofertas','grade'];
-function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!VIEWS.includes(v)||(!ABA_CURSADAS&&v==='cursadas'))v=ABA_CURSADAS?'cursadas':'ofertas';document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
+const VIEWS=['cursadas','minhas','ofertas','grade'];
+function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'ofertas';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
 function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
