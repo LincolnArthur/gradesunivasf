@@ -447,6 +447,21 @@ body.sem-cur #progW{display:none}
 @media(max-width:700px){.mhb{width:100%;justify-content:center;padding:12px}}
 .mhp{margin:14px 0 4px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
 .mhc{display:flex;flex-wrap:wrap;gap:6px}.mhc span{border:1px solid var(--ln);background:var(--light);border-radius:999px;padding:5px 11px;font-size:12.5px}.mhc b{font-weight:600;margin-right:4px}
+.gleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:12px 0 8px}
+.gleg .lg::before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.gleg .done::before{background:var(--blue)}.gleg .avail::before{border:1.5px solid var(--blue)}.gleg .lock::before{background:var(--soft);border:1px solid var(--ln)}
+.gscr{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gcol{flex:0 0 172px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.ghd{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;border-radius:12px;background:var(--pa);border:1px solid var(--ln);font-size:12.5px;position:sticky;top:0}
+.ghd small{color:var(--mu)}
+.gcd{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;min-height:78px;padding:10px 12px;border-radius:14px;font:inherit;font-size:12.5px;line-height:1.3;cursor:pointer;
+ background:var(--pa);color:var(--ink);border:1.5px solid var(--ln);transition:transform .2s var(--mola,ease)}
+.gcd b{font-size:11px;letter-spacing:.03em;opacity:.8}.gcd:active{transform:scale(.97)}
+.gcd.done{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(23,105,176,.25)}.gcd.done b{opacity:.9}
+.gcd.done i{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px}
+.gcd.avail{border-color:var(--blue)}
+.gcd.lock{color:var(--mu);background:var(--soft);border-style:dashed}
+@media(max-width:700px){.gcol{flex-basis:150px}}
 .mhv{border:1px dashed var(--ln);border-radius:14px;padding:18px;text-align:center;color:var(--mu);margin-top:10px}#tabs a.ext svg{width:10px;height:10px;margin-left:3px;vertical-align:1px;opacity:.7}
 .jac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.jac label{font-weight:600}.jac small{color:var(--mu);font-size:11.5px;flex-basis:100%}
 footer .leg{margin-top:6px;line-height:1.7}
@@ -536,7 +551,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -629,7 +644,7 @@ if(e.cr)h+=`<p class="note">${e.cr} créditos · teórica ${e.ct} h · prática 
 if(e.bb?.length)h+=`<details><summary>Bibliografia básica</summary><ul>${e.bb.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>`;
 if(e.ref)h+=`<p class="note">${esc(e.ref)}</p>`;
 {const p=peso(s);h+=`<p class="hint" style="margin-top:10px">Peso na montagem automática: <b>${p.v}</b> (${NIVEL[nivel(p.v)]}) · ${esc(p.why.join(' · '))}</p>`}
-$('dB').innerHTML=h;$('dTog').textContent=isDone(s)?'Desmarcar cursada':'Marcar como cursada';if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dB').scrollTop=0}
+$('dB').innerHTML=h;$('dTog').textContent=isDone(s)?'Desmarcar cursada':'Marcar como cursada';$('dTog').hidden=!ABA_CURSADAS;if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dB').scrollTop=0}
 $('dX').onclick=()=>$('dlg').close();$('dTog').onclick=()=>{toggle(cur);ementa(cur)};
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
@@ -1340,13 +1355,18 @@ function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const m
  d.querySelector('button').onclick=()=>{d.remove();try{sessionStorage.setItem('ecomp-dm','1')}catch(e){}};document.body.prepend(d)}catch(e){}}
 
 
-/* aba "Cursadas" (só leitura): mostra o que veio do Cursos UNIVASF; marcar e desmarcar é lá */
-function minhas(){const fe=S.done.filter(x=>DISC[x]);const g={};fe.forEach(x=>{const p=DISC[x].p||0;(g[p]=g[p]||[]).push(x)});
- const ch=fe.reduce((a,x)=>a+(+DISC[x].ch||0),0);
+/* aba "Cursadas" (só leitura), no formato do Cursos UNIVASF: um período por coluna, rolando na horizontal.
+   Cursada = preenchida · pode cursar = contorno · bloqueada = apagada. Tocar abre a ementa (sem marcar nada). */
+function minhas(){const fe=S.done.filter(x=>DISC[x]);const ch=fe.reduce((a,x)=>a+(+DISC[x].ch||0),0);
  $('mhRes').textContent=fe.length?`${fe.length} disciplina${fe.length>1?'s':''} · ${ch} h · você está no ${perAuto()}º período${S.doneAt?' · trazidas em '+new Date(S.doneAt).toLocaleDateString('pt-BR'):''}`:'Nenhuma disciplina trazida ainda.';
- $('mhL').innerHTML=fe.length?Object.keys(g).map(Number).sort((a,b)=>(a||99)-(b||99)).map(p=>`<div class="mhp">${p?p+'º período':'Optativas e outras'}</div><div class="mhc">${g[p].sort().map(x=>`<span><b>${esc(x)}</b>${esc(DISC[x].f)}</span>`).join('')}</div>`).join('')
-  :`<div class="mhv">Toque em <b>Marcar cursadas no Cursos UNIVASF</b>, marque o que você já cursou e use o botão <b>“Montar minha grade”</b> de lá para voltar.</div>`}
-
+ const P=[...new Set(D.CURSO.filter(d=>d.p).map(d=>d.p))].sort((a,b)=>a-b);
+ const col=k=>{const L=D.CURSO.filter(d=>d.p===k);const n=L.filter(d=>isDone(d.s)).length;
+  return `<div class="gcol"><div class="ghd"><b>${k}º período</b><small>${n}/${L.length}</small></div>${L.map(d=>{const st=status(d.s);
+   return `<button type="button" class="gcd ${st}" data-g="${esc(d.s)}" aria-label="${esc(d.f)}: ${st==='done'?'cursada':st==='avail'?'pode cursar':'bloqueada'}"><b>${esc(d.s)}</b><span>${esc(d.f)}</span>${st==='done'?'<i aria-hidden="true">✓</i>':''}</button>`}).join('')}</div>`};
+ $('mhL').innerHTML=`<div class="gleg"><span class="lg done">Cursada</span><span class="lg avail">Pode cursar</span><span class="lg lock">Bloqueada</span></div><div class="gscr" tabindex="0" aria-label="Grade do curso por período">${P.map(col).join('')}</div>${fe.length?'':`<div class="mhv">Toque em <b>Marcar cursadas no Cursos UNIVASF</b>, marque o que você já cursou e use o botão <b>“Montar minha grade”</b> de lá para voltar.</div>`}`;requestAnimationFrame(rolaPeriodo)}
+/* abre rolada até o período atual (o anterior fica à vista, para dar contexto) */
+function rolaPeriodo(){const sc=$q('#mhL .gscr');if(!sc)return;const c=sc.children[Math.max(0,perAuto()-2)];if(c)sc.scrollLeft=c.offsetLeft-sc.offsetLeft}
+$('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ementa(b.dataset.g)});
 /* ---------- etapas ---------- */
 const VIEWS=['cursadas','minhas','ofertas','grade'];
 function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'ofertas';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
