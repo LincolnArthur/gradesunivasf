@@ -549,7 +549,7 @@ footer a{color:#fff}
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h15<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 03h45<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1194,19 +1194,28 @@ const TAGS=[['Positivas',[['didatica','Explica bem'],['pontual','Pontual'],['qua
  ['Negativas',[['confusa','Explicação confusa'],['atrasa','Atrasa as aulas'],['prova_fora','Prova não condiz com a aula'],['correcao','Demora a corrigir'],['canceladas','Muitas aulas canceladas'],['sem_retorno','Não responde dúvidas']]]];
 const TAGN={};TAGS.forEach(([,L])=>L.forEach(([k,l])=>TAGN[k]=l));
 const PSET=new Set(PROFS);
-let RAT={},sb=null,USER=null,CONV=null;/* CONV: se essa conta já colocou o código de convite */
+let RAT={},sb=null,USER=null,CONV=null;
+/* modo avaliação: só aparece pra quem abriu o link dos veteranos (#v-...). aqui fica só o hash do link */
+const VET_H='f688cd4355b7c0f42fcba0fbf63302bc355dd10bdf451d9d419ad86cff9a980f';let VET=false;try{VET=localStorage.getItem('ecomp-vet')==='1'}catch(e){}
+const podeAvaliar=()=>VET||!!USER;
+async function checaVet(){const m=location.hash.match(/^#v-([A-Za-z0-9_-]{6,})$/);if(!m)return;
+ try{history.replaceState(null,'',location.pathname+location.search+'#ofertas')}catch(e){}
+ let ok=false;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1]));ok=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===VET_H}catch(e){}
+ if(!ok)return;VET=true;try{localStorage.setItem('ecomp-vet','1')}catch(e){}contaUI();mont();
+ if(AVAL)modal('Avaliação de professores','<p>Pronto, a avaliação tá liberada neste aparelho. Toque no nome de um professor em Ofertas pra avaliar.</p>',[['OK',()=>{},'pri']])}/* CONV: se essa conta já colocou o código de convite */
 try{RAT=JSON.parse(localStorage.getItem('ecomp-aval')||'{}').d||{}}catch(e){}
 const profsDe=o=>(o.prof||'').split(' / ').map(x=>x.trim()).filter(x=>PSET.has(x));
 const fmtN=m=>(+m).toFixed(1).replace('.',',');
 const curto=p=>{const w=p.split(' ');return w.length>2?w[0]+' '+w[w.length-1]:p};
 /* nota no montador: 1 estrela = 0.90, 3 = 1.00, 5 = 1.10. sem nota (menos de 5 avaliações) fica 1 */
 function profF(o){if(!AVAL||!priOn('prof'))return 1;const r=profsDe(o).map(p=>RAT[p]).filter(Boolean);if(!r.length)return 1;return 1+0.05*(r.reduce((a,x)=>a+x.m,0)/r.length-3)}
-function profRow(L){const ps=[...new Set(L.flatMap(profsDe))];if(!ps.length)return '';
+function profRow(L){let ps=[...new Set(L.flatMap(profsDe))];if(!podeAvaliar())ps=ps.filter(p=>RAT[p]);if(!ps.length)return '';
  return `<div class="pfs"><span>Professores:</span>${ps.map(p=>{const r=RAT[p];return `<button class="pfb${r?' tem':''}" data-prof="${esc(p)}" title="${esc(p)}">${esc(curto(p))}<small>${r?`★ ${fmtN(r.m)} (${r.n})`:'sem nota'}</small></button>`}).join('')}</div>`}
 $('bSobre').onclick=()=>sobre();
 $('ofertas').addEventListener('click',e=>{const b=e.target.closest('.pfb');if(b)fichaProf(b.dataset.prof)});
 function sbLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
-async function sbInit(){if(!AVAL)return;$('ckProf').hidden=false;
+function ckProfUI(){$('ckProf').hidden=!(AVAL&&(podeAvaliar()||Object.keys(RAT).length))}
+async function sbInit(){if(!AVAL)return;ckProfUI();
  try{await sbLib();sb=window.supabase.createClient(SB.url,SB.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
   sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>trataSessao(ses)));
   const {data}=await sb.auth.getSession();await trataSessao(data.session)}catch(e){sb=null}
@@ -1215,17 +1224,18 @@ async function trataSessao(ses){const u=ses?.user||null;
  if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
  if(u&&!(u.email||'').toLowerCase().endsWith('@'+DOM_ALUNO)){try{await sb.auth.signOut()}catch(e){}USER=null;contaUI();
   modal('Use o e-mail de estudante',`<p>Só contas <b>@${DOM_ALUNO}</b> podem avaliar professores. Entre de novo e escolha essa conta.</p>`,[['OK',()=>{},'pri']]);return}
- const antes=USER?.id;USER=u;if(u?.id!==antes)CONV=null;contaUI();
+ const antes=USER?.id;USER=u;if(u?.id!==antes)CONV=null;contaUI();ckProfUI();
  if(u&&!antes){let v=null,f=null;try{v=sessionStorage.getItem('ecomp-volta');f=sessionStorage.getItem('ecomp-ficha');sessionStorage.removeItem('ecomp-volta');sessionStorage.removeItem('ecomp-ficha')}catch(e){}
   if(v&&location.hash!==v)location.hash=v;if(f)setTimeout(()=>fichaProf(f),300)}}
 async function carregaNotas(){if(!sb)return;const {data,error}=await sb.rpc('resumo');if(error)throw error;
  RAT={};(data||[]).forEach(r=>RAT[r.prof]={n:r.n,m:+r.media,t:r.tags||{}});
- try{localStorage.setItem('ecomp-aval',JSON.stringify({at:Date.now(),d:RAT}))}catch(e){}mont()}
+ try{localStorage.setItem('ecomp-aval',JSON.stringify({at:Date.now(),d:RAT}))}catch(e){}ckProfUI();mont()}
 function contaUI(){const el=$('contaF');if(!el)return;if(!AVAL){el.innerHTML='';return}
+ if(!USER&&!VET){el.innerHTML='';return}
  el.innerHTML=USER?` · avaliando como ${esc(USER.email)} · <button class="lk2" id="bSair">Sair</button> · <button class="lk2" id="bApaga">Apagar minha conta</button>`
   :` · <button class="lk2" id="bEntrar">Entrar para avaliar professores</button>`;
  if($('bEntrar'))$('bEntrar').onclick=()=>entrar();
- if($('bSair'))$('bSair').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}USER=null;contaUI()};
+ if($('bSair'))$('bSair').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}USER=null;VET=false;try{localStorage.removeItem('ecomp-vet')}catch(e){}contaUI();mont();ckProfUI()};
  if($('bApaga'))$('bApaga').onclick=()=>modal('Apagar minha conta',`<p>Apaga sua conta e <b>todas as suas avaliações</b>, na hora. Não dá para desfazer.</p><p class="hint">As médias dos professores são recalculadas sem os seus votos.</p>`,
   [['Cancelar',()=>{}],['Apagar conta e avaliações',()=>{apagaConta();},'pri']])}
 async function apagaConta(){try{const {error}=await sb.rpc('apagar_minha_conta');if(error)throw error;try{await sb.auth.signOut()}catch(e){}USER=null;contaUI();await carregaNotas();
@@ -1244,8 +1254,8 @@ async function fichaProf(p){const r=RAT[p];let meu=null;
  const corpo=`<div class="fic">${onde.length?`<p class="hint">Nas ofertas: ${esc(onde.join(', '))}</p>`:''}
   ${r?`<div class="nota"><b>${fmtN(r.m)}</b><span>★ média de ${r.n} avaliações</span></div>${tagsTop.length?`<div class="tgs">${tagsTop.map(([k,c])=>`<span class="tg ro">${esc(TAGN[k])} · ${c}</span>`).join('')}</div>`:''}`
    :`<p>Ainda não tem 5 avaliações. A nota aparece quando tiver.</p>`}
-  <hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">
-  ${!sb?`<p class="hint">Avaliações indisponíveis no momento.</p>`
+  ${!podeAvaliar()?'':`<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">`}
+  ${!podeAvaliar()?'':!sb?`<p class="hint">Avaliações indisponíveis no momento.</p>`
    :!USER?`<p>Para avaliar, entre com seu e-mail <b>@${DOM_ALUNO}</b>. Ninguém vê quem votou.</p><div class="row"><button class="btn pri" id="fEntrar">Entrar com o Google</button></div>`
    :!CONV?`<p><b>Avaliar</b> <span class="hint">· precisa do código de convite</span></p><p class="hint">A avaliação é liberada para quem recebeu o código de um veterano. Você só digita uma vez.</p>
     <div class="row"><input id="fCod" class="campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de convite" aria-label="Código de convite" style="flex:1;min-width:150px"><button class="btn pri" id="fLib">Liberar</button></div><p class="hint" id="fMsg" role="status"></p>`
@@ -1371,7 +1381,7 @@ const VIEWS=['cursadas','minhas','ofertas','grade'];
 function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'ofertas';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
-function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
+function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();try{sbInit()}catch(e){}contaUI();avisoDesktop();
  let visto=false;try{visto=localStorage.getItem('ecomp-aviso')==='1';localStorage.setItem('ecomp-aviso','1')}catch(e){}
  if(ext)mostraImport(ext);else if(imp)modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]);else if(!visto)modal('Aviso',AVISO,[['Entendi',()=>{},'pri']])}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

@@ -78,6 +78,11 @@ create table if not exists public.tentativas (              -- trava contra chut
   ultima timestamptz not null default now()
 );
 alter table public.tentativas enable row level security;
+alter table public.tentativas add column if not exists total int not null default 0;   -- erros somados, nunca zera sozinho
+
+-- log de erros de todo mundo, pra pegar chute espalhado em várias contas
+create table if not exists public.tentativas_log (em timestamptz not null default now());
+alter table public.tentativas_log enable row level security;
 
 create or replace function public.esta_liberado() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -93,16 +98,24 @@ begin
   if auth.uid() is null or not public.eh_discente() then return 'conta'; end if;
   if public.esta_liberado() then return 'ok'; end if;
   select * into t from public.tentativas where votante = auth.uid();
+  -- 15 erros no total: conta travada até eu liberar na mão (delete from public.tentativas where ...)
+  if found and t.total >= 15 then return 'bloqueado'; end if;
+  -- 5 erros seguidos: espera 1 hora
   if found and t.erros >= 5 and t.ultima > now() - interval '1 hour' then return 'espera'; end if;
+  -- muita gente errando ao mesmo tempo (mais de 30 erros em 10 min): fecha pra todo mundo por um tempo
+  if (select count(*) from public.tentativas_log where em > now() - interval '10 minutes') >= 30 then return 'espera'; end if;
   select c.hash into h from public.convite c where c.id = 1;
   if h is not null and crypt(coalesce(codigo,''), h) = h then
     insert into public.liberados(votante) values (auth.uid()) on conflict do nothing;
     delete from public.tentativas where votante = auth.uid();
     return 'ok';
   end if;
-  insert into public.tentativas as x (votante, erros, ultima) values (auth.uid(), 1, now())
+  insert into public.tentativas as x (votante, erros, total, ultima) values (auth.uid(), 1, 1, now())
     on conflict (votante) do update
-    set erros = case when x.ultima < now() - interval '1 hour' then 1 else x.erros + 1 end, ultima = now();
+    set erros = case when x.ultima < now() - interval '1 hour' then 1 else x.erros + 1 end,
+        total = x.total + 1, ultima = now();
+  insert into public.tentativas_log default values;
+  delete from public.tentativas_log where em < now() - interval '1 day';
   return 'errado';
 end $$;
 revoke all on function public.liberar(text) from public, anon;
@@ -306,5 +319,7 @@ on conflict do nothing;
 --   insert into public.professores(nome) values ('Nome Completo');
 -- pra tirar um professor que pediu:
 --   insert into public.retirados(nome) values ('Nome Completo');
+-- pra destravar uma conta que errou o código demais:
+--   delete from public.tentativas where votante = (select id from auth.users where email = 'fulano@discente.univasf.edu.br');
 -- pra tirar a liberação de uma conta:
 --   delete from public.liberados where votante = (select id from auth.users where email = 'fulano@discente.univasf.edu.br');
