@@ -267,6 +267,14 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
 .cal .ev.cf{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 5px,transparent 5px 10px)}
 @media(max-width:700px){.cal .ev{padding:2px 3px;font-size:10.5px}.cal .ev small{display:none}.cal .ev .pf{font-size:10px;white-space:normal;line-height:1.1}.cal .hd b{font-size:15px}.cal .hd.td b{width:26px;height:26px;line-height:26px}}
 
+.altbar{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px;border:1px solid var(--ln);border-radius:16px;background:var(--pa)}.altbar[hidden]{display:none}
+.altbar .btn{min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1;border-radius:12px}.altbar .btn:disabled{opacity:.35;pointer-events:none}
+.altt{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:3px 4px;text-align:center}
+.altt b{display:block;font-size:14px}.altt small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.slot{min-height:48px;padding:6px 8px;border:1px dashed var(--ln);border-radius:14px;background:none;font:inherit;color:var(--mu);cursor:pointer;text-align:center;line-height:1.2}
+.slot b{display:block;font-size:13px;color:var(--ink)}.slot small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.ch{border-style:solid;background:var(--pa)}.slot.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}.slot.on b{color:var(--blue)}
 </style>
  <section data-view="grade">
   <div class="gsum" id="sum"></div>
@@ -277,6 +285,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    <button class="btn" id="bCopy">Copiar</button>
    <button class="btn" id="bLimpaSel">Limpar</button>
   </div>
+  <div class="slots" id="slots" role="group" aria-label="Grades salvas"></div>
   <p class="hint" id="autoHint"></p>
   <details class="more crit"><summary>Critérios da montagem automática</summary>
    <div class="perrow"><span>Período que você vai cursar</span><select id="perSel" class="psel" aria-label="Período que você vai cursar"></select></div>
@@ -291,6 +300,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    <button class="btn lnk" id="bPesos">Ver o peso de cada disciplina</button>
   </details>
   <div id="warns"></div>
+  <div class="altbar" id="altbar" hidden><button class="btn" id="altP" aria-label="Combinação anterior">‹</button><button class="altt" id="altT" aria-label="Ver todas as combinações"></button><button class="btn" id="altN" aria-label="Próxima combinação">›</button></div>
   <div class="cal" id="cal"></div>
   <p class="hint" style="margin-top:8px">Listrado = choque de horário. Para trocar turmas, volte em Ofertas.</p>
  </section>
@@ -632,7 +642,7 @@ footer a{color:#fff}
 
 <div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-t="pular">Pular</button><button type="button" class="btn" data-t="volta">Voltar</button><button type="button" class="btn pri" data-t="vai">Próximo</button></div></div></div>
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 19/12 16h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 22/12 10h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -649,7 +659,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const $=i=>document.getElementById(i);
 
-let S={done:[],of:[],sel:{},n:1,codes:{}};
+let S={done:[],of:[],sel:{},n:1,codes:{},salvas:[null,null,null]};
 const KEY='ecomp-univasf-v1';
 function load(d){if(d&&d.done)S=Object.assign(S,d);else try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S=Object.assign(S,x)}catch(e){}
  S.codes=S.codes||{};S.of.forEach(o=>{if(!Array.isArray(o.cells)){o.cells=cellsFromText(o.hor||'');o.hor=horText(o.cells)}o.src=o.src||'';o.code=o.code||''})}
@@ -1113,7 +1123,7 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  const map={};ch.forEach(o=>o.cells.forEach(c=>(map[c]=map[c]||[]).push(o)));
  const conf=new Set();Object.values(map).forEach(a=>{if(a.length>1)a.forEach(o=>conf.add(o.s))});
  $('selbar').hidden=!has;$('selTxt').innerHTML=ch.length?`<b>${ch.length}</b> escolhida${ch.length>1?'s':''} · <b>${tot} h</b>${conf.size?` · <b style="color:#c62828">${conf.size} em choque</b>`:''}`:'Nenhuma turma escolhida ainda';
- grade(ch,map,conf,tot)}
+ grade(ch,map,conf,tot);altUI();slotsUI()}
 const pad2=n=>String(n).padStart(2,'0');
 const shortProf=p=>{const n=String(p).split(/\s*\/\s*/)[0].replace(/^(prof[a-zª.]*|dr[a.]*)\s+/i,'').trim().split(/\s+/).filter(w=>!/^(de|da|do|dos|das|e)$/i.test(w));return n.length>1?n[0]+' '+n[n.length-1]:(n[0]||'')};
 function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
@@ -1227,12 +1237,18 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
  if(!ks.length){modal('Nada para acrescentar',!S.of.length?`<p>Envie primeiro as ofertas do semestre.</p>`:keep.length?`<p>Não há outras disciplinas que você possa cursar sem choque com as que já estão na grade.</p>`:`<p>Nenhuma oferta é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas”.</p>`,[['OK',()=>{if(!S.of.length)location.hash='#ofertas'},'pri']]);return}
  const rest=[];for(let i=ks.length-1,acc=0;i>=0;i--){acc+=VM(ks[i]);rest[i]=acc}rest[ks.length]=0;
  const coOk=sel=>sel.every(o=>isX(o.s)||(DISC[o.s].co||[]).every(c=>isDone(c)||sel.some(x=>x.s===c)));
- const run=need=>{let best=null,bsc=-1,steps=0;
-  function go(i,sel,occ,ch,sc){if(++steps>400000)return;if(sc+rest[i]+(sel.length+ks.length-i)*0.01+0.01<=bsc)return;
-   if(i===ks.length){if(!coOk(keep.concat(sel)))return;/* desempate bem pequeno pra não mexer no peso: primeiro turma do curso, depois mais horas */const v=sc+sel.filter(daCasa).length*0.01+ch/1e5;if(v>bsc){bsc=v;best=sel.slice()}return}
+ /* K=1: só a melhor. K>1: as K melhores, pra pessoa comparar. nessas só entra grade "cheia" (onde não cabe mais nada),
+    senão a 2ª opção seria só a 1ª sem uma disciplina. e no máximo 4 com as mesmas disciplinas (só mudando a turma), pra sobrar espaço pra trocas de disciplina */
+ const run=(need,K=1)=>{const top=[];let bsc=-1,steps=0;
+  const cheia=(sel,occ,ch)=>{const tem=new Set(sel.map(o=>o.s));return !ks.some(s=>!tem.has(s)&&ch+chOf(s)<=max&&g[s].some(o=>!o.cells.some(x=>occ.has(x))))};
+  function guarda(sel,v,occ,ch){if(K>1&&!cheia(sel,occ,ch))return;const dk=sel.map(o=>o.s).sort().join('|'),ig=top.filter(t=>t.dk===dk);
+   if(ig.length>=4){const w=ig[ig.length-1];if(v<=w.v)return;top.splice(top.indexOf(w),1)}
+   top.push({sel:sel.slice(),v,dk});top.sort((a,b)=>b.v-a.v);if(top.length>K)top.pop();if(top.length===K)bsc=top[K-1].v}
+  function go(i,sel,occ,ch,sc){if(++steps>(K>1?600000:400000))return;if(sc+rest[i]+(sel.length+ks.length-i)*0.01+0.01<=bsc)return;
+   if(i===ks.length){if(!coOk(keep.concat(sel)))return;/* desempate bem pequeno pra não mexer no peso: primeiro turma do curso, depois mais horas */const v=sc+sel.filter(daCasa).length*0.01+ch/1e5;if(v>bsc)guarda(sel,v,occ,ch);return}
    for(const o of g[ks[i]]){if(ch+chOf(o.s)>max||o.cells.some(x=>occ.has(x)))continue;o.cells.forEach(x=>occ.add(x));sel.push(o);go(i+1,sel,occ,ch+chOf(o.s),sc+VO.get(o));sel.pop();o.cells.forEach(x=>occ.delete(x))}
    if(!need.has(ks[i]))go(i+1,sel,occ,ch,sc)}
-  go(0,[],new Set(occ0),ch0,0);return best};
+  go(0,[],new Set(occ0),ch0,0);return K>1?top.map(t=>t.sel):(top[0]?top[0].sel:null)};
  /* perguntas: monta a grade, vê qual disciplina importante ficou de fora porque TODAS as turmas dela batem com algo,
     e pergunta qual a pessoa prefere. depois monta de novo com a resposta */
  const forced=new Set(),decided=new Set(),picks=[];let nq=0,best=run(forced)||[];
@@ -1256,11 +1272,51 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
    setTimeout(step)},{once:true})}
  function finish(){
   $('cal').classList.add('anim');setTimeout(()=>$('cal').classList.remove('anim'),900);
-  prev=JSON.stringify(S.sel);if(fromZero)S.sel={};best.forEach(o=>S.sel[o.s]=o.id);all();if(location.hash!=='#grade')location.hash='#grade';
+  prev=JSON.stringify(S.sel);
+  /* outras combinações boas, com o que já tava na grade mantido em todas */
+  const base=fromZero?{}:{...S.sel},idsDe=L=>L.map(o=>o.id).sort().join(),b0=idsDe(best);
+  const ops=[best,...(run(forced,10)||[]).filter(L=>idsDe(L)!==b0)].slice(0,10);
+  ALT=ops.length>1?{ops:ops.map(L=>{const m={...base};L.forEach(o=>m[o.s]=o.id);return m}),i:0}:null;
+  S.sel={...(ALT?ALT.ops[0]:base)};if(!ALT)best.forEach(o=>S.sel[o.s]=o.id);all();if(location.hash!=='#grade')location.hash='#grade';
   const added=best.map(o=>nm(o.s));
-  modal('Grade montada',`${keep.length?`<p>${keep.length>1?`Mantive as <b>${keep.length}</b> disciplinas que você já tinha escolhido.`:'Mantive a disciplina que você já tinha escolhido.'}</p>`:''}${(()=>{const inB=new Set(best.map(o=>o.s));const ps=picks.map(([a,o])=>[a,o.filter(x=>!inB.has(x))]).filter(([a,o])=>o.length);return ps.length?`<p>Suas escolhas: ${esc(ps.map(([a,o])=>`${nm(a)} em vez de ${o.map(nm).join('/')}`).join('; '))}.</p>`:''})()}<p>${added.length?`Acrescentei <b>${added.length}</b>, pela ordem de peso: ${esc(added.join(', '))}.`:'Não coube mais nenhuma disciplina sem choque ou dentro do limite de horas.'}</p>${cedo.size?`<p class="hint">Deixei de fora ${cedo.size} adiantada${cedo.size>1?'s':''} demais para quem está no ${curP()}º período (${esc([...cedo].join(', '))}). Se quiser, escolha à mão em Ofertas.</p>`:''}${AVAL&&priOn('prof')?`<p class="hint">${usouNota?'A <b>dificuldade dos professores</b> entrou no cálculo: muda o peso de cada turma em até 10%.':'O critério <b>dificuldade dos professores</b> está ligado, mas nenhum professor destas turmas tem avaliações suficientes ainda.'} Para desligar: Critérios da montagem automática.</p>`:''}<p class="hint">Limite: ${max} h. Para trocar uma turma, toque em outra em Ofertas.</p>`,
-   [['Desfazer',()=>{S.sel=JSON.parse(prev);all()}],['OK',()=>{},'pri']])}
+  modal('Grade montada',`${keep.length?`<p>${keep.length>1?`Mantive as <b>${keep.length}</b> disciplinas que você já tinha escolhido.`:'Mantive a disciplina que você já tinha escolhido.'}</p>`:''}${(()=>{const inB=new Set(best.map(o=>o.s));const ps=picks.map(([a,o])=>[a,o.filter(x=>!inB.has(x))]).filter(([a,o])=>o.length);return ps.length?`<p>Suas escolhas: ${esc(ps.map(([a,o])=>`${nm(a)} em vez de ${o.map(nm).join('/')}`).join('; '))}.</p>`:''})()}<p>${added.length?`Acrescentei <b>${added.length}</b>, pela ordem de peso: ${esc(added.join(', '))}.`:'Não coube mais nenhuma disciplina sem choque ou dentro do limite de horas.'}</p>${cedo.size?`<p class="hint">Deixei de fora ${cedo.size} adiantada${cedo.size>1?'s':''} demais para quem está no ${curP()}º período (${esc([...cedo].join(', '))}). Se quiser, escolha à mão em Ofertas.</p>`:''}${AVAL&&priOn('prof')?`<p class="hint">${usouNota?'A <b>dificuldade dos professores</b> entrou no cálculo: muda o peso de cada turma em até 10%.':'O critério <b>dificuldade dos professores</b> está ligado, mas nenhum professor destas turmas tem avaliações suficientes ainda.'} Para desligar: Critérios da montagem automática.</p>`:''}<p class="hint">Limite: ${max} h. Para trocar uma turma, toque em outra em Ofertas.</p>${ALT?`<p>Achei mais <b>${ALT.ops.length-1}</b> ${ALT.ops.length>2?'combinações boas':'combinação boa'}. Use as setas ‹ › em cima da grade pra comparar.</p>`:''}`,
+   [['Desfazer',()=>{ALT=null;S.sel=JSON.parse(prev);all()}],...(ALT?[['Ver outras',()=>{$('dlg2').addEventListener('close',()=>setTimeout(altLista),{once:true})}]]:[]),['OK',()=>{},'pri']])}
  step()}
+/* ---------- outras combinações do automático ----------
+   ALT.ops guarda cada combinação já pronta (disciplina -> turma). a barra só aparece enquanto a grade
+   for exatamente uma delas, se a pessoa mexer à mão ela some */
+var ALT=null;
+const selK=m=>Object.entries(m).sort().join(';');
+const altNm=s=>isX(s)?dname(s).slice(0,22):s;
+function altStat(m,c){const L=Object.entries(m).map(([s,id])=>S.of.find(o=>o.id===id)).filter(Boolean);const h=L.reduce((a,o)=>a+chOf(o.s),0);return c?`${L.length} mat. · ${h} h`:`${L.length} disciplina${L.length>1?'s':''} · ${h} h`}
+function altDesc(i){if(!i)return 'a melhor pelo peso';const a=ALT.ops[0],b=ALT.ops[i];
+ const entra=Object.keys(b).filter(s=>!(s in a)),sai=Object.keys(a).filter(s=>!(s in b));
+ const tr=Object.keys(b).filter(s=>s in a&&a[s]!==b[s]);
+ return [entra.length?'+ '+entra.map(altNm).join(', '):'',sai.length?'− '+sai.map(altNm).join(', '):'',tr.length?'outra turma de '+tr.map(altNm).join(', '):''].filter(Boolean).join(' · ')}
+function altUI(){const on=!!ALT&&selK(S.sel)===selK(ALT.ops[ALT.i]);$('altbar').hidden=!on;if(!on)return;
+ $('altT').innerHTML=`<b>Combinação ${ALT.i+1} de ${ALT.ops.length}</b><small>${esc(altDesc(ALT.i))} · ${esc(altStat(ALT.ops[ALT.i]))}</small>`;
+ $('altP').disabled=ALT.i===0;$('altN').disabled=ALT.i===ALT.ops.length-1}
+function altVai(i){if(!ALT||i<0||i>=ALT.ops.length)return;ALT.i=i;S.sel={...ALT.ops[i]};$('cal').classList.add('anim');setTimeout(()=>$('cal').classList.remove('anim'),900);all()}
+function altLista(){if(!ALT)return;
+ modal('Outras combinações',`<p class="hint">Todas sem choque e dentro do seu limite de horas, da melhor pra pior pelo peso. Toque numa pra ver na grade.</p>`+ALT.ops.map((m,i)=>`<button class="qopt" data-a="${i}"><b>Combinação ${i+1}${i===ALT.i?' · na grade':''}</b><small>${esc(altDesc(i))}</small><small>${esc(altStat(m))}</small></button>`).join(''),[['Fechar',()=>{}]]);
+ $('d2b').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{altVai(+b.dataset.a);$('dlg2').close()})}
+/* ---------- grades salvas (até 3) ----------
+   cada vaga guarda a grade (disciplina -> turma) no S, então fica no aparelho junto com o resto */
+const NSALVAS=3;
+function slotsUI(){const L=(S.salvas=(S.salvas||[]).slice(0,NSALVAS));while(L.length<NSALVAS)L.push(null);const cur=selK(S.sel);
+ $('slots').hidden=!S.of.length;
+ $('slots').innerHTML=L.map((x,i)=>x?`<button class="slot ch${selK(x.sel)===cur?' on':''}" data-sl="${i}"><b>Grade ${i+1}${selK(x.sel)===cur?' ✓':''}</b><small>${esc(altStat(x.sel,1))}</small></button>`
+  :`<button class="slot" data-sl="${i}"><b>+ Salvar</b><small>vaga ${i+1}</small></button>`).join('');
+ $('slots').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>slotToque(+b.dataset.sl))}
+const salvaNa=i=>{S.salvas[i]={sel:{...S.sel},em:Date.now()};all();confirma($('slots').children[i].querySelector('b'),'Salva ✓')};
+function slotToque(i){const x=S.salvas[i],tem=chosen().length>0,cur=selK(S.sel);
+ if(!x){if(!tem)return modal('Nada pra salvar','<p>Monte ou escolha uma grade primeiro, depois salve aqui.</p>',[['OK',()=>{},'pri']]);return salvaNa(i)}
+ const naTela=selK(x.sel)===cur,salva=S.salvas.some(y=>y&&selK(y.sel)===cur);
+ const apaga=['Apagar',()=>{S.salvas[i]=null;all()}];
+ if(naTela)return modal(`Grade ${i+1}`,`<p>Essa é a grade que está na tela (${esc(altStat(x.sel))}).</p>`,[apaga,['Fechar',()=>{},'pri']]);
+ modal(`Grade ${i+1}`,`<p>${esc(altStat(x.sel))}.</p>${tem&&!salva?'<p class="hint">A grade que está na tela agora não está salva. Se abrir esta, ela some (dá pra salvar numa vaga livre antes).</p>':''}`,
+  [apaga,...(tem?[['Trocar pela da tela',()=>salvaNa(i)]]:[]),['Abrir',()=>{S.sel={...x.sel};$('cal').classList.add('anim');setTimeout(()=>$('cal').classList.remove('anim'),900);all()},'pri']])}
+$('altP').onclick=()=>altVai(ALT.i-1);$('altN').onclick=()=>altVai(ALT.i+1);$('altT').onclick=altLista;
 $('bAuto').onclick=()=>ocupado($('bAuto'),'Montando…',()=>autoMontar(false));
 document.addEventListener('click',e=>{if(e.target.id==='bZero')ocupado($('bAuto'),'Montando…',()=>autoMontar(true))});
 $('bPesos').onclick=()=>{const rows=Object.values(DISC).filter(d=>!/^(OPT|ELT)-/.test(d.s)&&!isDone(d.s)).map(d=>({d,p:peso(d.s)})).sort((a,b)=>b.p.v-a.p.v);
