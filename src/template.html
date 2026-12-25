@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Monte sua grade de Engenharia de Computação da UNIVASF sem choque de horário: envie as ofertas do semestre e o site monta sozinho. Site não oficial, feito por estudantes.">
+<meta name="description" content="Monte sua grade das engenharias da UNIVASF (Computação, Civil, Elétrica, Mecânica, Produção e Agrícola e Ambiental) sem choque de horário: envie as ofertas do semestre e o site monta sozinho. Site não oficial, feito por estudantes.">
 <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://lincolnarthur.github.io/gradesunivasf/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M2 16c5-6 9-6 13 0s8 6 13 0' fill='none' stroke='%231769b0' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M2 9c5-6 9-6 13 0s8 6 13 0' fill='none' stroke='%233f8f5a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="gradesunivasf">
 <meta property="og:title" content="Monte sua grade sem choque de horário">
-<meta property="og:description" content="Eng. de Computação · UNIVASF. Envie as ofertas do semestre e o site monta sua grade sozinho.">
+<meta property="og:description" content="Engenharias da UNIVASF · Juazeiro. Envie as ofertas do semestre e o site monta sua grade sozinho.">
 <meta property="og:url" content="https://lincolnarthur.github.io/gradesunivasf/"><meta property="og:image" content="https://lincolnarthur.github.io/gradesunivasf/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Grade semanal colorida com as disciplinas de Engenharia de Computação">
 <meta name="twitter:card" content="summary_large_image">
-<title>Engenharia de Computação UNIVASF — grade e montador</title>
-<meta name="claude:search" content="Planejador de matrícula de Engenharia de Computação em três passos: marcar as disciplinas já cursadas, enviar o PDF ou a planilha de oferta do colegiado e montar a grade semanal sem choques. Lista simples por período com ementas, pré-requisitos e optativas; parecido com um planejador de horários ou fluxograma de curso.">
+<title>gradesunivasf — grade e montador das engenharias da UNIVASF</title>
+<meta name="claude:search" content="Planejador de matrícula das engenharias da UNIVASF em Juazeiro (Computação, Civil, Elétrica, Mecânica, Produção e Agrícola e Ambiental): escolher o curso, trazer as disciplinas já cursadas, enviar a planilha ou o PDF de oferta dos colegiados e montar a grade semanal sem choque de horário. Parece um app de horário escolar com grade colorida por dia e hora, ementas e pré-requisitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -49,12 +49,12 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 12px}
 #splash.fora{opacity:0;visibility:hidden}
 #splash .sp-in{transition:transform .8s cubic-bezier(.32,.72,0,1),opacity .5s ease}
 #splash.fora .sp-in{transform:scale(1.35);opacity:0}
-#splash .sp-in svg{animation:spRespira 2.4s ease-in-out .9s infinite}
+#splash .sp-in{animation:spRespira 2.4s ease-in-out .9s infinite}
 @keyframes spRespira{50%{transform:scale(1.06)}}
 #splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;font:600 15px/1.2 Poppins,system-ui,sans-serif;color:#1c2a3a}
 :root[data-modo=escuro] #splash .sp-in{color:#e6ebf2}
-#splash svg path{stroke-dasharray:100;stroke-dashoffset:100;animation:spDesenha 1s cubic-bezier(.65,0,.35,1) .1s forwards}
-#splash svg path+path{animation-delay:.3s}
+#splash .sp-on path{stroke-dasharray:100;stroke-dashoffset:100;animation:spDesenha 1s cubic-bezier(.65,0,.35,1) .1s forwards}
+#splash .sp-on path+path{animation-delay:.3s}
 @keyframes spDesenha{to{stroke-dashoffset:0}}
 #splash .sp-bar{position:fixed;top:0;left:0;height:3px;width:100%;overflow:hidden}
 #splash .sp-bar::before{content:'';position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#1769b0,#3f8f5a);border-radius:0 3px 3px 0;animation:spBarra 1.1s cubic-bezier(.4,0,.2,1) infinite}
@@ -63,9 +63,10 @@ body.chegando>header{animation:fade .8s ease both}
 body.chegando>main{animation:chega .9s cubic-bezier(.32,.72,0,1) both}
 @keyframes chega{from{opacity:0;transform:scale(.965)}}
 @keyframes spBarra{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
-@media(prefers-reduced-motion:reduce){#splash svg path{animation:none;stroke-dashoffset:0}#splash .sp-bar::before{animation-duration:2.4s}}
+@media(prefers-reduced-motion:reduce){#splash .sp-on path{animation:none;stroke-dashoffset:0}#splash .sp-bar::before{animation-duration:2.4s}}
 </style>
-<div id="splash" aria-hidden="true"><div class="sp-bar"></div><div class="sp-in"><svg width="64" height="47" viewBox="0 0 30 22"><path pathLength="100" d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path pathLength="100" d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-bar"></div><div class="sp-in"><span id="spSelo"></span><svg class="sp-on" width="64" height="47" viewBox="0 0 30 22"><path pathLength="100" d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path pathLength="100" d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<script>__IDENT__</script>
 <input type="file" id="file" class="vh" accept=".pdf,.xls,.xlsx,.ods,.xml,.csv,.txt,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/xml,application/xml,text/csv,text/plain" multiple>
 
 <style>
@@ -96,7 +97,7 @@ nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
 <script>try{if(localStorage.getItem('ecomp-modo')==='escuro')document.documentElement.dataset.modo='escuro'}catch(e){}</script>
 <header>
  <div class="wrap top">
-  <a class="logo" href="#grade"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 16c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#1769b0" stroke-width="3" stroke-linecap="round"/><path d="M2 9c5-6 9-6 13 0s8 6 13 0" fill="none" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/></svg><span><b>Eng. Computação</b><small class="cred">Inspirado por Daniel e Maic</small></span></a>
+  <div class="logo"><button class="troca" id="bCurso" type="button" aria-haspopup="dialog"><span id="cSelo"></span><span class="lt"><span class="cn"><b id="cNome">Computação</b><span class="pl"><span id="cPpc">PPC IV</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><small class="cred">Inspirado por Daniel e Maic</small></span></button></div>
   <button class="tema" id="bTema" type="button" aria-label="Modo escuro" title="Modo escuro"><svg class="ic-lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3V1.5M12 22.5V21M3 12H1.5M22.5 12H21M5.6 5.6 4.5 4.5M19.5 19.5l-1.1-1.1M5.6 18.4l-1.1 1.1M19.5 4.5l-1.1 1.1"/><circle cx="12" cy="12" r="4.5"/></svg></button>
   <label class="up" for="file" id="upTop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Enviar<span class="upx"> ofertas</span></label>
  </div>
@@ -196,13 +197,15 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
 </style>
  <section data-view="minhas">
   <div class="mh"><div><h2>Suas cursadas</h2><p class="hint" id="mhRes"></p></div>
-   <a class="btn pri mhb" id="mhIr" href="#">Marcar cursadas no Cursos UNIVASF<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg></a></div>
-  <p class="hint">As cursadas são marcadas no <b>Cursos UNIVASF</b>, de Daniel e Maic. Lá, depois de marcar, toque em <b>“Montar minha grade”</b> para trazer tudo para cá.</p>
+   <div class="mhA" id="mhA"></div></div>
+  <p class="hint" id="mhP"></p>
   <div id="mhL"></div>
+  <div class="selbar" id="mhBar"></div>
  </section>
  <section data-view="ofertas">
   <div class="jac" id="jac" hidden><label for="jacSel">Já cursei</label><select id="jacSel" class="psel" aria-label="Até que período você já cursou"></select><small id="jacInfo"></small></div>
-  <label class="drop" id="drop" for="file"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span><span><b id="dropT">Enviar PDF ou planilha de oferta</b><small>Arquivo do colegiado (PDF, XLS, XLSX). Pode escolher vários.</small></span><i class="dp" aria-hidden="true"></i></label>
+  <label class="drop" id="drop" for="file"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span><span><b id="dropT">Enviar PDF ou planilha de oferta</b><small id="dropS">Arquivo do colegiado (PDF, XLS, XLSX). Pode escolher vários.</small></span><i class="dp" aria-hidden="true"></i></label>
+  <p class="hint onde" id="onde"></p>
   <div class="msg"><p id="fileMsg"></p><div id="parseMsg"></div></div>
   <div id="ofBody" hidden>
    <div class="ofh"><h2 id="ofCount"></h2>
@@ -216,7 +219,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    </div>
    <p class="hint" style="margin:0 0 4px">Toque numa turma para pôr na grade. <span style="color:#c62828;font-weight:600">Vermelho</span> = choque com algo que já está na grade.</p>
    <div id="ofertas"></div>
-   <details class="more lockd" id="ofLock" hidden><summary id="ofLockS"></summary><p class="hint">Estão no arquivo, mas faltam pré-requisitos nas suas cursadas. Se já cursou, marque no Cursos UNIVASF (aba “Cursadas”).</p><div id="ofLockL"></div></details>
+   <details class="more lockd" id="ofLock" hidden><summary id="ofLockS"></summary><p class="hint">Estão no arquivo, mas ainda falta algum pré-requisito. Se você já cursou, marque na aba <a href="#minhas">Cursadas</a>.</p><div id="ofLockL"></div></details>
   </div>
   <details class="more" id="dPaste"><summary>Colar texto ou adicionar turma à mão</summary>
    <p class="hint">Uma turma por linha: disciplina; turma; horário (SN 08:00-10:00 ou 24M12).</p>
@@ -227,7 +230,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
    <div class="row"><input id="mTurma" placeholder="Turma" aria-label="Turma"><input id="mHor" placeholder="SN 08:00-10:00" aria-label="Horário"><input id="mProf" placeholder="Docente" aria-label="Docente"></div>
    <div class="row" style="margin-bottom:10px"><button class="btn" id="bAdd">Adicionar turma</button></div>
   </details>
-  <div class="selbar" id="selbar" hidden><span id="selTxt"></span><a class="btn pri" href="#grade" style="text-decoration:none">Ver grade →</a></div>
+  <div class="selbar" id="selbar" hidden><span id="selTxt"></span><a class="btn pri" id="selIr" href="#grade">Ver grade →</a></div>
  </section>
 
 <style>
@@ -275,19 +278,22 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
 .slot{min-height:48px;padding:6px 8px;border:1px dashed var(--ln);border-radius:14px;background:none;font:inherit;color:var(--mu);cursor:pointer;text-align:center;line-height:1.2}
 .slot b{display:block;font-size:13px;color:var(--ink)}.slot small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.ch{border-style:solid;background:var(--pa)}.slot.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}.slot.on b{color:var(--blue)}
+body.trocando main,body.trocando header{opacity:.4;transition:opacity .18s}
 </style>
  <section data-view="grade">
+  <div class="gt"><h2 id="gtT"></h2><p id="gtS"></p></div>
+  <div id="guia"></div>
   <div class="gsum" id="sum"></div>
-  <div class="acts">
+  <div class="acts" id="acts">
    <button class="btn pri" id="bAuto">Montar automaticamente</button>
    <div class="rng"><span>até</span><div class="rw"><input id="maxCH" type="range" min="120" max="600" step="30" value="420" aria-label="Limite de horas da grade" aria-valuetext="420 horas"><output class="bub" id="chOut" aria-hidden="true">420 h</output></div><b class="chv" id="chTxt">420 h</b></div>
-   <button class="btn" id="bShare">Compartilhar</button>
+   <div class="a3" id="acts3"><button class="btn" id="bShare">Compartilhar</button>
    <button class="btn" id="bCopy">Copiar</button>
-   <button class="btn" id="bLimpaSel">Limpar</button>
+   <button class="btn" id="bLimpaSel">Limpar</button></div>
   </div>
   <div class="slots" id="slots" role="group" aria-label="Grades salvas"></div>
   <p class="hint" id="autoHint"></p>
-  <details class="more crit"><summary>Critérios da montagem automática</summary>
+  <details class="more crit" id="crit"><summary>Critérios da montagem automática</summary>
    <div class="perrow"><span>Período que você vai cursar</span><select id="perSel" class="psel" aria-label="Período que você vai cursar"></select></div>
    <p class="hint">Cada disciplina recebe um peso; a montagem escolhe a combinação sem choque que mais aproveita suas horas nas de maior peso, mantendo o que você já pôs na grade. Quando duas importantes caem no mesmo horário, ela pergunta qual você prefere.</p>
    <label class="ckl"><input type="checkbox" data-pri="esp" checked> Específicas do curso valem um pouco mais que as do ciclo básico</label>
@@ -302,13 +308,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:4px
   <div id="warns"></div>
   <div class="altbar" id="altbar" hidden><button class="btn" id="altP" aria-label="Combinação anterior">‹</button><button class="altt" id="altT" aria-label="Ver todas as combinações"></button><button class="btn" id="altN" aria-label="Próxima combinação">›</button></div>
   <div class="cal" id="cal"></div>
-  <p class="hint" style="margin-top:8px">Listrado = choque de horário. Para trocar turmas, volte em Ofertas.</p>
+  <p class="hint" id="calDica" style="margin-top:8px">Listrado = choque de horário. Toque numa aula para ver detalhes; para trocar de turma, vá em Ofertas.</p>
  </section>
 </main>
 
 <style>
 dialog{border:0;border-radius:6px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--pa);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
-dialog:focus{outline:none}
+dialog:focus,.dlg-b:focus,#d2b:focus,#dB:focus{outline:none}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 /* animações curtas, e somem se o celular tiver 'reduzir movimento' ligado */
 header{transition:box-shadow .2s}header.sh{box-shadow:0 2px 10px rgba(0,0,0,.08)}
@@ -431,8 +437,8 @@ dialog[open]{animation:popo .24s cubic-bezier(.2,.9,.3,1.05)}
  --vh:inset 1px 1px 0 rgba(255,255,255,.22),inset -1px -1px 0 rgba(255,255,255,.06),inset 0 0 14px rgba(255,255,255,.06);
  --vs:0 10px 32px rgba(0,0,0,.5);--vf:blur(14px) saturate(170%) brightness(.95);--bg:#0f1317;--vs2:rgba(44,50,60,.62)}
 body{background:var(--bg)}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 8% -10%,rgba(23,105,176,.16),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.12),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(23,105,176,.10),transparent 60%)}
-:root[data-modo=escuro] body::before{background:radial-gradient(900px 520px at 8% -10%,rgba(47,127,196,.24),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.15),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(47,127,196,.15),transparent 60%)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 8% -10%,color-mix(in srgb,var(--cur) 20%,transparent),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.12),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(23,105,176,.10),transparent 60%)}
+:root[data-modo=escuro] body::before{background:radial-gradient(900px 520px at 8% -10%,color-mix(in srgb,var(--cur) 34%,transparent),transparent 60%),radial-gradient(700px 480px at 105% 25%,rgba(61,150,90,.15),transparent 60%),radial-gradient(800px 600px at 40% 115%,rgba(47,127,196,.15),transparent 60%)}
 /* vidro */
 /* o que fica parado usa vidro sem desfoque pra não pesar no celular */
 .tema,.busca,.segc,.cal,.btn:not(.pri):not(.lnk):not(.ok),.flt summary{background:var(--vs2);border:1px solid var(--vb);box-shadow:var(--vh),var(--vs)}
@@ -541,12 +547,12 @@ section[data-view].on{animation:entra2 .55s var(--suave)}
 @keyframes trocaTxt{from{opacity:0;transform:translateX(10px)}}
 #tut .tut-buraco{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,12,20,.6);pointer-events:none;transition:top .55s var(--suave,ease),left .55s var(--suave,ease),width .55s var(--suave,ease),height .55s var(--suave,ease),border-radius .55s}
 #tut .tut-buraco.nada{top:50%;left:50%;width:0;height:0}
-#tut .tut-cartao{position:fixed;width:min(340px,calc(100vw - 24px));padding:16px 16px 12px;border-radius:20px;background:var(--pa);color:var(--ink);border:1px solid var(--ln);box-shadow:0 12px 40px rgba(0,0,0,.25);transition:top .55s var(--suave,ease),left .55s var(--suave,ease)}
+#tut .tut-cartao{position:fixed;width:min(340px,calc(100vw - 24px));padding:18px 18px 14px;border-radius:28px;background:var(--vd2);color:var(--ink);border:1px solid var(--vb);box-shadow:var(--vh),var(--vs);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf);transition:top .55s var(--suave,ease),left .55s var(--suave,ease)}
 #tut .tut-n{display:block;font-size:11px;color:var(--mu);letter-spacing:.04em;margin-bottom:2px}
 #tut .tut-t{display:block;font-size:16px;margin-bottom:4px}
 #tut .tut-d{margin:0 0 12px;font-size:13.5px;line-height:1.45}
 #tut .tut-b{display:flex;gap:8px;justify-content:flex-end;align-items:center}
-#tut .tut-b [data-t=pular]{margin-right:auto;background:none;border:0;color:var(--mu);padding:6px 2px;font:inherit;font-size:13px;cursor:pointer}
+#tut .tut-b [data-tut=pular]{margin-right:auto;background:none;border:0;color:var(--mu);padding:6px 2px;font:inherit;font-size:13px;cursor:pointer}
 #tut .tut-pts{display:flex;gap:4px;margin:0 0 10px}#tut .tut-pts i{width:6px;height:6px;border-radius:50%;background:var(--ln)}#tut .tut-pts i.on{background:var(--blue);width:16px;border-radius:3px}
 
 .dmode{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff4d6;color:#3d2e00;font-size:14px;border-bottom:1px solid #e8d49a}
@@ -638,41 +644,134 @@ footer a{color:#fff}
 
 </style>
 <dialog id="dlg" tabindex="-1"><div class="dh" id="dH"></div><div class="db" id="dB"></div><div class="df"><button class="btn" id="dTog"></button><button class="btn pri" id="dX">Fechar</button></div></dialog>
+<style>
+/* ---------- curso: selo, cabeçalho e seletor ---------- */
+:root{--cur:#1769b0;--cure:#5aa2e6}
+.selo{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 70%);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.selo .ic{position:relative;width:62%;height:62%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-bottom:9%}
+.selo .on{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;fill:rgba(255,255,255,.2)}
+.selo.g{width:84px;height:84px;border-radius:25px}
+#splash .sp-in{gap:14px}#splash .selo{animation:selo .7s cubic-bezier(.2,1.3,.4,1) both}@keyframes selo{from{transform:scale(.6);opacity:0}}
+#bCurso{display:flex;align-items:center;gap:10px;max-width:100%;padding:3px 10px 3px 3px;margin-left:-3px;border:0;border-radius:15px;background:none;text-align:left;color:var(--ink);transition:background-color .2s,transform .3s}
+#bCurso:hover{background:color-mix(in srgb,var(--cur) 12%,transparent)}#bCurso:active{transform:scale(.98)}
+#bCurso .lt{min-width:0}#bCurso .cn{display:flex;align-items:center;gap:7px}#bCurso b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bCurso .pl{display:inline-flex;align-items:center;gap:3px;flex:none;padding:1px 7px;border-radius:99px;font-size:11.5px;font-weight:500;color:var(--cur);background:color-mix(in srgb,var(--cur) 13%,transparent)}
+:root[data-modo=escuro] #bCurso .pl{color:var(--cure);background:color-mix(in srgb,var(--cure) 18%,transparent)}
+@media(max-width:700px){#upTop{width:42px;padding:0;justify-content:center;font-size:0;gap:0}#upTop svg{width:17px;height:17px}}
+.cur-l{display:grid;gap:8px}@media(min-width:620px){.cur-l{grid-template-columns:1fr 1fr}}
+.cur-i{border:1px solid var(--ln);border-radius:18px;background:var(--pa);padding:10px 12px}
+.cur-i.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.cur-h{display:flex;align-items:center;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:600;font-size:14.5px;line-height:1.25}
+.cur-h small{display:block;font-weight:400;font-size:12px;color:var(--mu);margin-top:1px}.cur-h i{margin-left:auto;font-style:normal;color:var(--c);font-size:16px}
+:root[data-modo=escuro] .cur-h i{color:var(--ink)}
+.cur-p{display:grid;gap:6px;margin-top:9px}
+.cur-p button{display:block;width:100%;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--soft);padding:8px 11px;min-height:44px;font-size:13.5px;line-height:1.3}
+.cur-p button b{font-weight:600}.cur-p button small{display:block;color:var(--mu);font-size:12px}.cur-p button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.cur-i button:hover b,.cur-h:hover{color:var(--blued)}
+/* ---------- título da grade e guia de passos ---------- */
+/* vidro mais fechado nas barras de baixo: com cartão azul atrás o texto sumia */
+#tabs,.selbar{background:color-mix(in srgb,var(--pa) 93%,transparent)}
+@media(max-width:700px){.tb{min-height:40px}#bPesos,#bClearOf{min-height:38px}}
+.gcd,.cd{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}@media(max-width:430px){#cNome i{display:none}}#cNome i{font-style:normal}
+.gt{margin:0 0 12px}main.wrap{padding-top:18px;padding-bottom:28px}.gt h2{font-size:19px}.gt p{margin:2px 0 0;font-size:12.5px;color:var(--mu)}
+.gui{border-radius:22px;background:var(--vs2);border:1px solid var(--vb);box-shadow:var(--vh),var(--vs);padding:6px 16px;margin:0 0 14px;max-width:680px}
+.gui ol{list-style:none;margin:0;padding:0}
+.gui li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0}
+.gui li+li{border-top:1px solid var(--ln)}
+.gui .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;border:1.5px solid var(--ln);color:var(--mu)}
+.gui .ok .n{background:var(--cur);border-color:var(--cur);color:#fff}
+.gui .ag .n{border-color:var(--blue);color:#fff;background:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.gui h3{font-size:14px;line-height:28px}.gui .ag h3{font-size:15.5px}.gui .de h3{color:var(--mu);font-weight:500}
+.gui p{margin:2px 0 10px;font-size:13.5px;color:var(--mu)}.gui .ok h3{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.gui .ok h3>span{line-height:1.4;padding-top:4px}@media(max-width:430px){.gui .ok small{display:block}}.gui .ok small{font-weight:400;font-size:12.5px;color:var(--mu)}.gui .ok a{font-weight:500;font-size:12.5px;color:var(--blue);padding:8px 0 8px 8px;line-height:1.2}
+.gui .ax{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.btn,a.btn,label.btn,.up{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;line-height:1.25}.btn[hidden]{display:none}
+.gui .btn{min-height:44px;padding:8px 18px;font-size:14px}.gui label.btn{cursor:pointer}
+.acts[hidden],.a3[hidden],.crit[hidden]{display:none}.a3{display:flex;gap:6px}
+@media(max-width:700px){.a3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.a3 .btn{padding:6px 4px;min-height:42px}.gui{padding:4px 14px}.gui .ax .btn{flex:1 1 auto}}
+/* passo feito na barra de abas vira ✓, o próximo ganha um pontinho */
+#tabs a.ok b{color:var(--cur)}:root[data-modo=escuro] #tabs a.ok b{color:var(--cure)}
+#tabs a.vez{position:relative}#tabs a.vez::after{content:'';position:absolute;top:7px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@media(min-width:701px){#tabs a.vez::after{right:5px;top:6px}}
+/* ---------- cursadas marcadas aqui ---------- */
+.mhA{display:flex;flex-wrap:wrap;gap:8px}.gcw{position:relative}.gcw .gcd{width:100%;height:100%}.gcw .gcd b{padding-right:42px}.gcw .gcd.done i{right:38px}
+.gcw .gi{position:absolute;right:-2px;top:-7px;width:40px;height:40px;border:0;background:none;color:inherit;opacity:.65;font:600 12px/1 Poppins,sans-serif;display:grid;place-items:center}
+.gcw .gi span{width:20px;height:20px;border-radius:50%;border:1.3px solid currentColor;display:grid;place-items:center;font-size:11px}.gcw.done .gi{color:#fff}.gcw .gi:hover{opacity:1}
+.ghd{align-items:center;white-space:nowrap}.ghd button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mu);font-size:11.5px;padding:10px 0 10px 8px;margin:-10px 0}
+.ghd svg{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ghd svg path{opacity:.45}.ghd .on svg{fill:var(--blue)}.ghd .on svg path{stroke:#fff;opacity:1}
+.gcd .cqs{display:block;font-size:11px;opacity:.85;margin-top:auto}
+.avs{margin:0 0 10px;padding:9px 13px;border-radius:13px;background:var(--tint);font-size:13px}
+.onde{margin:8px 2px 4px}.onde a,.hint a{color:var(--blue)}
+/* ---------- aviso rápido com desfazer ---------- */
+.toast{width:max-content;position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;max-width:min(92vw,520px);padding:11px 18px;border-radius:18px;background:#1f2730;color:#fff;font-size:13.5px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:toa .35s cubic-bezier(.2,1,.3,1)}
+.toast[hidden]{display:none}.toast button{border:0;background:none;color:#9ccbf5;font-weight:600;padding:8px 2px;flex:none}@keyframes toa{from{opacity:0;transform:translate(-50%,14px)}}
+@media(min-width:701px){.toast{bottom:28px}}
+/* com a barra de baixo na tela, o aviso sobe pra não tampar o botão */
+body:has(.selbar:not([hidden])) .toast.sobe{bottom:calc(158px + env(safe-area-inset-bottom))}
+@supports(selector(::marker)){.selbar[hidden]{display:none}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="dlg2"><div class="dh"><h2 id="d2t"></h2></div><div class="db" id="d2b"></div><div class="df" id="d2f"></div></dialog>
 
-<div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-t="pular">Pular</button><button type="button" class="btn" data-t="volta">Voltar</button><button type="button" class="btn pri" data-t="vai">Próximo</button></div></div></div>
+<div id="tut" hidden><div class="tut-buraco"></div><div class="tut-cartao" role="dialog" aria-modal="true" aria-labelledby="tutT"><small class="tut-n"></small><b class="tut-t" id="tutT"></b><p class="tut-d"></p><div class="tut-pts"></div><div class="tut-b"><button type="button" data-tut="pular">Pular</button><button type="button" class="btn" data-tut="volta">Voltar</button><button type="button" class="btn pri" data-tut="vai">Próximo</button></div></div></div>
 <template id="tplTermos">__TERMOS__</template><template id="tplPriv">__PRIV__</template>
-<footer><div class="wrap">Dados do <a href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 22/12 10h00<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
+<footer><div class="wrap">Dados do <a id="fFonte" href="https://cecomp.univasf.edu.br/index.php/projeto-pedagogico-ppc/">PPC (CECOMP)</a> · baseado em <a id="fCu" href="https://univasf-courses.netlify.app/course/9">Cursos UNIVASF</a> · salvo só neste aparelho · versão 25/12 15h30<div class="leg">Site não oficial, sem vínculo com a UNIVASF · <a href="termos.html" data-legal="termos">Termos de Uso</a> · <a href="privacidade.html" data-legal="priv">Privacidade</a> · <a href="mailto:arthur.lincoln0904@gmail.com">Contato</a> · <button class="lk2" type="button" id="bSobre">Sobre</button> · <button class="lk2" type="button" id="bTut">Tutorial</button><span id="contaF"></span></div></div></footer>
 
 <script type="application/json" id="data">__DATA__</script>
+__CURSOS__
 <script>
 {
-const D=JSON.parse(document.getElementById('data').textContent);
+/* ---------- curso escolhido ----------
+   Eng. de Computação (PPC IV) vem no #data. os outros cursos ficam cada um num <script id="c-chave"> e só o escolhido é lido.
+   cu = id do curso no Cursos UNIVASF (Daniel e Maic), usado pra importar as cursadas de lá */
+const LISTA_CURSOS=JSON.parse(document.getElementById('cursos-lista').textContent);
+const CURSOS=Object.fromEntries(LISTA_CURSOS.map(c=>[c.key,c]));
+/* o carregador antes deste script já escolheu o curso e puxou cursos/<chave>.js (window.GU_CURSO) */
+let CK=CURSOS[window.GU_CK]&&(window.GU_CK==='ecomp'||window.GU_CURSO)?window.GU_CK:'ecomp';
+/* link de importar do Cursos UNIVASF já diz o curso, então troca pra ele antes de montar tudo */
+function cursoDoImport(){const m=location.hash.match(/^#importar=([A-Za-z0-9_-]+)/);if(!m)return null;try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');const o=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));
+ const k=o&&o.curso!=null&&LISTA_CURSOS.find(c=>c.cu===+o.curso);return k?k.key:null}catch(e){return null}}
+const EC=CK==='ecomp',CUR=CURSOS[CK];
+const D0=JSON.parse(document.getElementById('data').textContent);
+const D=EC?D0:(c=>{c.CODES=Object.assign({},D0.CODES,c.CODES);return c})(window.GU_CURSO);
 const AREA={basica:'Formação básica',geral:'Formação geral',flexivel:'Formação flexível',complementar:'Formação complementar'};
-const META={basica:750,geral:1860,flexivel:240,complementar:780};
-const TOTAL=3630;
+const META=Object.assign({basica:0,geral:0,flexivel:0,complementar:0},D.META||{basica:750,geral:1860,flexivel:240,complementar:780});
+const TOTAL=D.TOTAL||3630;
 const DISC={};D.CURSO.forEach(d=>DISC[d.s]=d);
 D.TRILHAS.forEach(t=>t.discs.forEach(d=>{d.a='flexivel';d.opt=true;d.trilha=t.nome;DISC[d.s]=d}));
-const OPTS=['OPT-I','OPT-II','OPT-III','OPT-IV'];
+/* turmas de hoje que valem por disciplina antiga (ex.: Física Experimental A = Experimental I + II).
+   entram só no DISC: aparecem nas ofertas e no montador, mas não viram card nem contam horas a mais no curso */
+const EQ=(D.EQ||[]).filter(q=>!DISC[q.s]);EQ.forEach(q=>DISC[q.s]=q);
+const OPTS=D.OPTS||['OPT-I','OPT-II','OPT-III','OPT-IV'];
+/* disciplina pelo código do sigaa (os outros cursos têm o código no perfil curricular) */
+const BYCOD={};Object.values(DISC).forEach(d=>{if(d.cod)BYCOD[d.cod]=d.s;(d.cods||[]).forEach(c=>BYCOD[c]=d.s)});Object.assign(BYCOD,(D.ALT||{}).cod||{});
 const LIB={};Object.values(DISC).forEach(d=>[...(d.pre||[]),...(d.co||[])].forEach(p=>(LIB[p]=LIB[p]||[]).push(d.s)));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const $=i=>document.getElementById(i);
 
 let S={done:[],of:[],sel:{},n:1,codes:{},salvas:[null,null,null]};
-const KEY='ecomp-univasf-v1';
+const KEY=EC?'ecomp-univasf-v1':'grade-univasf-'+CK;
+/* versões antigas do tutorial gravavam os próprios botões como se fossem disciplinas */
+let NOVATO=false;
+const LIXO=['vai','volta','pular'];
 function load(d){if(d&&d.done)S=Object.assign(S,d);else try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S=Object.assign(S,x)}catch(e){}
- S.codes=S.codes||{};S.of.forEach(o=>{if(!Array.isArray(o.cells)){o.cells=cellsFromText(o.hor||'');o.hor=horText(o.cells)}o.src=o.src||'';o.code=o.code||''})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ S.done=S.done.filter(x=>!LIXO.includes(x));S.codes=S.codes||{};S.of.forEach(o=>{if(!Array.isArray(o.cells)){o.cells=cellsFromText(o.hor||'');o.hor=horText(o.cells)}o.src=o.src||'';o.code=o.code||''})}
+function save(){/* visita nova que ainda não escolheu o curso: não grava nada, senão ao recarregar o site acha que é de Computação */
+ if(NOVATO&&!S.done.length&&!S.of.length)try{if(!localStorage.getItem('gu-curso'))return}catch(e){}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 window.claude?.hot?.snapshot(()=>S);
 
 const done=s=>S.done.includes(s);
 const optDone=()=>Object.values(DISC).filter(d=>d.opt&&done(d.s)).map(d=>d.s);
 function slotFill(){const o=optDone();const m={};let k=0;OPTS.forEach(s=>{if(done(s))m[s]='manual';else if(o[k])m[s]=o[k++]});return m}
-function isDone(s){if(OPTS.includes(s))return!!slotFill()[s];return done(s)}
-function chDone(){const by={basica:0,geral:0,flexivel:0,complementar:0};D.CURSO.forEach(d=>{if(d.a!=='flexivel'&&done(d.s))by[d.a]+=d.ch});by.flexivel=Math.min(4,Object.keys(slotFill()).length)*60;return by}
+function isDone(s){if(DISC[s]&&DISC[s].eq)return DISC[s].eq.every(isDone);if(OPTS.includes(s))return!!slotFill()[s];return done(s)}
+function chDone(){const by={basica:0,geral:0,flexivel:0,complementar:0};D.CURSO.forEach(d=>{if(d.a!=='flexivel'&&done(d.s))by[d.a]+=d.ch});by.flexivel=D.OPTS?OPTS.filter(s=>slotFill()[s]).reduce((a,s)=>a+(+DISC[s].ch||0),0):Math.min(4,Object.keys(slotFill()).length)*60;return by}
+function chFeita(){return Object.values(chDone()).reduce((a,c)=>a+c,0)}
 function pct(){const b=chDone();return Object.values(b).reduce((a,c)=>a+c,0)/TOTAL*100}
-function status(s){const d=DISC[s];if(isDone(s))return'done';if(d.marco){const need=s==='ES'?50:70;if(pct()<need)return'lock'}if((d.pre||[]).every(isDone))return'avail';return'lock'}
+function status(s){const d=DISC[s];if(isDone(s))return'done';if(d.marco){if(d.chMin){if(chFeita()<d.chMin)return'lock'}else{const need=s==='ES'?50:70;if(pct()<need)return'lock'}}if((d.pre||[]).every(isDone)&&!coPreso(s).length)return'avail';return'lock'}
+/* co-requisitos que ainda não dá pra cursar junto (ex.: laboratório cuja teoria tá bloqueada) */
+function coPreso(s,vi=new Set()){vi.add(s);return(DISC[s].co||[]).filter(c=>DISC[c]&&!isDone(c)&&!vi.has(c)&&(!(DISC[c].pre||[]).every(isDone)||coPreso(c,vi).length>0))}
 const STL={done:'✓ cursada',avail:'disponível',lock:'bloqueada'};
 
 /* ao marcar: cor sai do ponto do toque, ✓ desenhado, vibra rapidinho e as liberadas brilham */
@@ -693,7 +792,8 @@ function prog(){const b=chDone(),p=pct(),tot=Object.values(b).reduce((a,c)=>a+c,
 
 function missing(s){return(DISC[s].pre||[]).filter(p=>!isDone(p))}
 function hint(s){const st=status(s),d=DISC[s];if(st==='done')return'cursada';if(st==='avail')return'pode cursar agora'+(d.co?' · junto com '+d.co.join(', '):'');
- if(d.marco&&!missing(s).length)return'exige '+d.marco;return'falta '+missing(s).join(', ')}
+ const m=missing(s);if(m.length)return'falta '+m.join(', ');if(d.marco){const need=d.chMin?d.chMin-chFeita():0;return'exige '+d.marco+(need>0?` (faltam ${need} h)`:'')}
+ return'é junto com '+coPreso(s).join(', ')+', que ainda está bloqueada'}
 function row(s){const d=DISC[s],st=status(s);const f=OPTS.includes(s)?slotFill()[s]:null;
  const nm=f&&f!=='manual'?DISC[f].f:d.f;
  return `<div class="cd ${st}" data-t="${esc(s)}" role="button" tabindex="0" aria-pressed="${st==='done'}" title="${esc(s+' · '+hint(s))}" aria-label="${esc(d.f)}: ${esc(hint(s))}"><span>${esc(nm)}</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><button class="i" data-i="${esc(s)}" aria-label="Ementa de ${esc(d.f)}">i</button></div>`}
@@ -731,19 +831,25 @@ $('dH').innerHTML=`<h2>${esc(d.f)}</h2><p>${esc(s)} · ${d.ch} h · ${d.p?d.p+'�
 let h=`<span class="stt">${esc(hint(s))}</span>`;
 h+=`<p><b>Pré-requisitos:</b> ${chips(d.pre)}${d.co?`<br><b>Cursar junto (co-requisito):</b> ${chips(d.co)}`:''}<br><b>Libera:</b> ${chips(LIB[s])}</p>`;
 if(e.obj)h+=`<h3>Objetivo</h3><p>${esc(e.obj)}</p>`;if(e.em)h+=`<h3>Ementa</h3><p>${esc(e.em)}</p>`;
-if(e.cr)h+=`<p class="note">${e.cr} créditos · teórica ${e.ct} h · prática ${e.cp} h${e.ce?' · extensão '+e.ce+' h':''} · ${AREA[d.a]}</p>`;
+if(e.cr||e.ct||e.cp)h+=`<p class="note">${e.cr?e.cr+' créditos · ':''}teórica ${e.ct} h · prática ${e.cp} h${e.ce?' · extensão '+e.ce+' h':''} · ${AREA[d.a]}</p>`;
 if(e.bb?.length)h+=`<details><summary>Bibliografia básica</summary><ul>${e.bb.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>`;
+if(e.bc?.length)h+=`<details><summary>Bibliografia complementar</summary><ul>${e.bc.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>`;
+if(d.eq&&d.eq.length)h+=`<p class="avs">Vale por <b>${d.eq.map(x=>esc(DISC[x].f)).join(d.cada?'</b> ou <b>':'</b> e <b>')}</b> no seu PPC${d.eq.length>1&&!d.cada?', as duas juntas':''}.</p>`;
+if(d.aviso)h+=`<p class="avs">${esc(d.aviso)}</p>`;
+if(e.aviso)h+=`<p class="avs">${esc(e.aviso)}</p>`;
+if(!EC&&!e.em&&!d.eq&&!/^(OPT|ELT|NT)/.test(s))h+='<p class="hint">A ementa desta disciplina não está nos documentos que a UNIVASF publicou.</p>';
+if(!EC&&(e.fonte||e.cod))h+=`<p class="note">${e.fonte?'Fonte: '+esc(e.fonte):''}${e.fonte&&e.cod?' · ':''}${e.cod?`código ${esc(e.cod)}`:''}</p>`;
 if(e.ref)h+=`<p class="note">${esc(e.ref)}</p>`;
 {const p=peso(s);h+=`<p class="hint" style="margin-top:10px">Peso na montagem automática: <b>${p.v}</b> (${NIVEL[nivel(p.v)]}) · ${esc(p.why.join(' · '))}</p>`}
 $('dB').innerHTML=h;$('dTog').textContent=isDone(s)?'Desmarcar cursada':'Marcar como cursada';$('dTog').hidden=!ABA_CURSADAS;if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dB').scrollTop=0}
 $('dX').onclick=()=>$('dlg').close();$('dTog').onclick=()=>{toggle(cur);ementa(cur)};
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
-function modal(t,body,btns){$('d2t').textContent=t;$('d2b').innerHTML=body;$('d2f').innerHTML='';btns.forEach(([l,f,c])=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=l;b.onclick=()=>{if(f()!==false)$('dlg2').close()};$('d2f').append(b)});$('dlg2').showModal()}
-$('bAte').onclick=()=>modal('Marcar até um período',`<p>Marca como cursadas todas as obrigatórias até o período escolhido. Depois é só desmarcar o que faltou.</p><div class="row"><select id="ateP">${[1,2,3,4,5,6,7,8,9,10].map(p=>`<option value="${p}">até o ${p}º período</option>`).join('')}</select></div>`,[['Cancelar',()=>{}],['Marcar',()=>{const p=+$('ateP').value;const add=D.CURSO.filter(d=>d.p<=p&&!OPTS.includes(d.s)).map(d=>d.s);S.done=[...new Set([...S.done,...add])];all()},'pri']]);
+function modal(t,body,btns){$('d2t').textContent=t;$('d2b').innerHTML=body;$('d2f').innerHTML='';btns.forEach(([l,f,c])=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=l;b.onclick=()=>{if(f()!==false)$('dlg2').close()};$('d2f').append(b)});$('dlg2').showModal();const f=$('d2f').querySelector('.pri');if(f)f.focus({preventScroll:true});$('dlg2').scrollTop=0;$('d2b').scrollTop=0}
+$('bAte').onclick=()=>modal('Marcar até um período',`<p>Marca como cursadas todas as obrigatórias até o período escolhido. Depois é só desmarcar o que faltou.</p><div class="row"><select id="ateP">${[1,2,3,4,5,6,7,8,9,10].map(p=>`<option value="${p}">até o ${p}º período</option>`).join('')}</select></div>`,[['Cancelar',()=>{}],['Marcar',()=>{const p=+$('ateP').value,antes=[...S.done],cal=S.calouro;S.calouro=false;const add=D.CURSO.filter(d=>d.p<=p&&!OPTS.includes(d.s)).map(d=>d.s);S.done=[...new Set([...S.done,...add])];all();toast(`Marcado até o ${p}º período.`,()=>{S.done=antes;S.calouro=cal;all()})},'pri']]);
 /* limpar tudo: segurar pra confirmar (o hold tá mais abaixo) */
-$('bExp').onclick=async()=>{const t='ECOMP:'+S.done.join(',');try{await navigator.clipboard.writeText(t);modal('Progresso copiado',`<p>Guarde este texto. Para restaurar em outro aparelho, use “Colar progresso”.</p><pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}catch(e){modal('Copie o texto abaixo',`<pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}};
-$('bImp').onclick=()=>modal('Colar progresso',`<textarea id="impT" placeholder="ECOMP:GA,CDI-I,…"></textarea>`,[['Cancelar',()=>{}],['Restaurar',()=>{const v=$('impT').value.replace(/^\s*ECOMP:/i,'').split(/[,;\s]+/).map(x=>x.trim().toUpperCase()).filter(x=>DISC[x]);S.done=[...new Set(v)];all()},'pri']]);
+$('bExp').onclick=async()=>{const t=(EC?'ECOMP':CK.toUpperCase())+':'+S.done.join(',');try{await navigator.clipboard.writeText(t);modal('Progresso copiado',`<p>Guarde este texto. Para restaurar em outro aparelho, use “Colar progresso”.</p><pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}catch(e){modal('Copie o texto abaixo',`<pre style="white-space:pre-wrap">${esc(t)}</pre>`,[['OK',()=>{},'pri']])}};
+$('bImp').onclick=()=>modal('Colar progresso',`<textarea id="impT" placeholder="ECOMP:GA,CDI-I,…"></textarea>`,[['Cancelar',()=>{}],['Restaurar',()=>{const v=$('impT').value.replace(/^\s*[A-Z0-9]+:/i,'').split(/[,;\s]+/).map(x=>x.trim().toUpperCase()).filter(x=>DISC[x]);S.done=[...new Set(v)];all()},'pri']]);
 
 /* ---------- montador ---------- */
 const DAYS=['2','3','4','5','6','7'],DN={2:'Seg',3:'Ter',4:'Qua',5:'Qui',6:'Sex',7:'Sáb'},DFULL={2:'Segunda',3:'Terça',4:'Quarta',5:'Quinta',6:'Sexta',7:'Sábado'};
@@ -774,6 +880,7 @@ const ALIAS={'calculo i':'CDI-I','calculo ii':'CDI-II','calculo iv':'CDI-IV','ca
 const pad=s=>' '+s+' ';
 const NUMW=/^(i{1,3}|iv|v|vi{0,3}|\d+)$/;
 function nameMatch(P,k){let i=P.indexOf(pad(k));while(i>=0){const nx=P.slice(i+k.length+2).split(' ')[0];if(!NUMW.test(nx))return true;i=P.indexOf(pad(k),i+1)}return false}
+for(const k in LABAL)if(!DISC[LABAL[k]])delete LABAL[k];for(const k in ALIAS)if(!DISC[ALIAS[k]])delete ALIAS[k];
 function findDisc(txt,fromFile){
  if(!fromFile)for(const tok of String(txt).split(/[\s;|,\t]+/)){const t=tok.replace(/[^A-Za-z0-9-]/g,'');if(t.length>1&&t===t.toUpperCase()&&DISC[t]&&!/^\d+$/.test(t))return t}
  const n=norm(String(txt).replace(HRE,' ').replace(/\(optativa\)/i,' '));if(!n)return null;const P=pad(n);
@@ -785,18 +892,18 @@ function findDisc(txt,fromFile){
  for(const k in ALIAS)if(k.length>bl&&nameMatch(P,k)){best=ALIAS[k];bl=k.length}
  return best}
 const SMALL=new Set(['de','da','do','das','dos','e','a','o','à','ao','em','para','na','no','com','por']);
-const tc=s=>String(s).toLowerCase().replace(/\s+/g,' ').trim().split(' ').map((w,i)=>/^(i{1,3}|iv|v|vi{0,3})$/.test(w)?w.toUpperCase():(i&&SMALL.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+const tc=s=>String(s).toLowerCase().replace(/ ([ab])$/,(m,c)=>' '+c.toUpperCase()).replace(/\s+/g,' ').trim().split(' ').map((w,i)=>/^(i{1,3}|iv|v|vi{0,3})$/.test(w)?w.toUpperCase():(i&&SMALL.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 const isX=s=>s.startsWith('X:');
 const dname=s=>isX(s)?s.slice(2):DISC[s].f;
 function canTake(s){return isX(s)||status(s)==='avail'}
 
 /* ---------- leitura dos quadros de horário (planilha e pdf da univasf) ---------- */
-const CODE1=/^[A-Z]{3,5}\d{3,4}$/;
+const CODE1=/^[A-Z]{3,5}\d{3,5}$/;
 const DAYW={segunda:2,seg:2,terca:3,ter:3,quarta:4,qua:4,quinta:5,qui:5,sexta:6,sex:6,sabado:7,sab:7};
 const dayOf=t=>{const raw=String(t).trim();if(raw.length>14)return undefined;let n=norm(raw).replace(/ ?feira$/,'').trim();if(/^[2-7]$/.test(n))return /(ª|a\b|feira)/i.test(raw)?+n:undefined;return DAYW[n]};
 const BADT=new Set(['SL','NT','LAB','SA','EXP','E','OU','DE','DA','DO','EM','N','SALA','S']);
 function codesIn(t){const out=[];
- const re=/([A-Z]{3,5}\d{3,4})(?:\s*[:(\-–]\s*([A-Z0-9]{1,3}(?:\s*\/\s*[A-Z0-9]{1,3})*)\)?(?=$|[\s\/,;)])|\s+([A-Z]{1,2}\d?|\d[A-Z])(?=$|[\s\/,;)]))?/g;
+ const re=/([A-Z]{3,5}\d{3,5})(?:\s*[:(\-–]\s*([A-Z0-9]{1,3}(?:\s*\/\s*[A-Z0-9]{1,3})*)\)?(?=$|[\s\/,;)])|\s+([A-Z]{1,2}\d?|\d[A-Z])(?=$|[\s\/,;)]))?/g;
  for(const m of String(t).toUpperCase().matchAll(re)){const tur=(m[2]||m[3]||'');out.push({code:m[1],ts:tur?tur.split(/\s*\/\s*/).filter(x=>x&&!BADT.has(x)&&!/^\d{3,}$/.test(x)):[]})}
  return out}
 function timeOf(t){t=String(t).trim();if(!t)return null;let m;
@@ -809,7 +916,7 @@ function timeOf(t){t=String(t).trim();if(!t)return null;let m;
 const tcells=(d,tm)=>tm.e?range(d,tm.s,tm.e):[d+'@'+nearSlot(tm.s)];
 function parseDetail(text){
  let t=String(text).replace(/^\s*(?:detalhamento|detalhes)\s*:?\s*\|?\s*/i,'').replace(/^[A-Z]\s+(?=[A-ZÀ-Ú]{2})/,'').replace(/^["'\s]+/,'');
- const m=t.match(/([A-Z]{3,5}\d{3,4})(?:\s*[:(]\s*([A-Z0-9]{1,3})\s*\)?(?=[\s|]|$))?/);if(!m)return null;
+ const m=t.match(/([A-Z]{3,5}\d{3,5})(?:\s*[:(]\s*([A-Z0-9]{1,3})\s*\)?(?=[\s|]|$))?/);if(!m)return null;
  const code=m[1];let turma=(m[2]||'').toUpperCase();
  const before=t.slice(0,m.index).replace(/[(\s|]+$/,'').trim();
  const after=t.slice(m.index+m[0].length).replace(/^[\s)\-–:|]+/,'');
@@ -906,7 +1013,7 @@ function parseRecords(lines,src){const out=[];let rec=null,mode='';const recs=[]
   if(/^(FUNDACAO|PRO-REITORIA|COORDENACAO|RELATORIO|DATA:|HORA:|\* PROFESSOR|TOTAL DE TURMAS)/.test(u)){flush();mode='';return}
   if(/^PROFESSOR/.test(u)){mode='prof';return}
   if(/^DIA DA SEMANA/.test(u)){mode='dias';return}
-  if(mode==='head'){const m=l.match(/^(\S+)\s+(?:SUBTURMA\s+DE:?\s*(\S+)\s+)?(\d+)\s+([A-Z]{3,5}\d{3,4})\s*[-–]?\s*(.*)$/i);
+  if(mode==='head'){const m=l.match(/^(\S+)\s+(?:SUBTURMA\s+DE:?\s*(\S+)\s+)?(\d+)\s+([A-Z]{3,5}\d{3,5})\s*[-–]?\s*(.*)$/i);
    if(m){rec.turma=m[1].toUpperCase();rec.par=(m[2]||'').toUpperCase();rec.code=m[4].toUpperCase();rec.name=m[5].trim()}else if(rec.code)rec.name+=' '+l;return}
   if(mode==='prof'){const p=l.replace(/\*?\s*(\d+|N[ÃA]O INFORMADA)\s*$/i,'').replace(/\*$/,'').trim();if(p&&!/^N[ÃA]O INFORMADO/i.test(p))rec.prof.push(tc(p));return}
   if(mode==='dias'){const dm=l.match(DRE2);if(dm){rec.day=DAYAB[deacc(dm[1]).toUpperCase()];if(rec.pend.length){rec.pend.forEach(([a,b])=>range(rec.day,a,b).forEach(c=>rec.cells.add(c)));rec.pend=[]}}
@@ -924,8 +1031,8 @@ function entTurma(ents,t){if(t)return t;const ts=[...new Set(ents.map(e=>e.turma
 
 /* limpeza no final pra qualquer formato: código colado no nome, carga tipo (T:60 P:0) e professor falso */
 function tidy(o){let n=String(o.name||'').replace(/\s+/g,' ').trim();
- const cm=n.match(/^\(?([A-Z]{3,5}\d{3,4})\)?\s*[-–:]?\s*/i);if(cm){if(!o.code)o.code=cm[1].toUpperCase();n=n.slice(cm[0].length)}
- const cm2=n.match(/\s*\(([A-Z]{3,5}\d{3,4})\)/i);if(cm2){if(!o.code)o.code=cm2[1].toUpperCase();n=n.replace(cm2[0],' ')}
+ const cm=n.match(/^\(?([A-Z]{3,5}\d{3,5})\)?\s*[-–:]?\s*/i);if(cm){if(!o.code)o.code=cm[1].toUpperCase();n=n.slice(cm[0].length)}
+ const cm2=n.match(/\s*\(([A-Z]{3,5}\d{3,5})\)/i);if(cm2){if(!o.code)o.code=cm2[1].toUpperCase();n=n.replace(cm2[0],' ')}
  n=n.replace(/\s*\(?\s*\bT\s*:\s*\d+.*$/i,'').replace(/\s+\/\s.*$/,'').replace(/\s[-–]\s*(PROF|COORD).*$/i,'').replace(/\s*\(\s*turma\s+\w+\s*\).*$/i,'').replace(/[-–:|\/\s]+$/,'').trim();
  if(n)o.name=n;
  let p=String(o.prof||'').replace(/\s+/g,' ').trim().replace(/^[º°ª.\-–\s]+/,'').replace(/^(resp|coord)[a-z.]*\s*:?\s*/i,'').replace(/^prof[a-zª.]*\s+/i,'').replace(/\(\s*(CENMEC|CCIVIL|CECOMP|CENEL|CPROD|CENAMB|OFERTA)[^)]*\)?/gi,'').replace(/\s+/g,' ').trim();
@@ -956,8 +1063,11 @@ function fullProf(p,o){const ws=p.replace(/^prof[a-zª.]*\s+/i,'').split(/\s+/).
  return p}
 /* lista nova: as disciplinas entram uma atrás da outra (roda depois que a lista é desenhada) */
 function entraLista(){setTimeout(()=>{const L=$('ofertas');if(!L.children.length)return;L.classList.remove('entra');void L.offsetWidth;L.classList.add('entra');setTimeout(()=>L.classList.remove('entra'),1500)},0)}
+/* núcleo temático muda de nome todo semestre: vale pelo código ou pelo começo do nome, e ocupa o primeiro que faltar */
+function nucleo(o){const NTS=D.CURSO.filter(d=>/^NT(-|$)/.test(d.s)).map(d=>d.s);if(!NTS.length||EC)return null;
+ if(!((D.ALT||{}).nt||[]).includes(o.code)&&!(/^nucleo tematico/.test(norm(o.name||''))&&COD_CURSO.test(o.code||'')))return null;return NTS.find(s=>!isDone(s))||NTS[0]}
 function addOffers(list){entraLista();let ok=0,dup=0,ppc=0,x=0;
- list.forEach(o=>{tidy(o);let s=findDisc(o.name||'',true)||('X:'+(o.name?tc(o.name):o.code));
+ list.forEach(o=>{tidy(o);let s=BYCOD[o.code]||nucleo(o)||((D.ALT||{}).nome||{})[norm(o.name||'')]||findDisc(o.name||'',true)||('X:'+(o.name?tc(o.name):o.code));
   if(DO_CURSO.has(s)&&(o.code?!COD_CURSO.test(o.code):!SRC_CURSO.test(o.src||'')))s='X:'+tc(o.name||o.code);
   const key=[...o.cells].sort().join(',');
   const ex=S.of.find(y=>y.s===s&&[...y.cells].sort().join(',')===key&&(y.turma||'')===(o.turma||''));
@@ -972,9 +1082,9 @@ function parseLine(l){const cs=cellsFromText(l);if(!cs.length)return null;
  const parts=clean.split(/\t|;|\|| - /).map(x=>x.trim()).filter(Boolean);
  const hasH=p=>cellsFromText(p).length>0,isT=p=>/^(turma\s*:?\s*)?[A-Z]?[A-Z0-9]{1,2}$/i.test(p)&&p.length<=4;
  const free=parts.filter(p=>!hasH(p)&&!isT(p));
- const cm=l.match(/\b([A-Z]{3,5}\d{3,4})\b/);
+ const cm=l.match(/\b([A-Z]{3,5}\d{3,5})\b/);
  const s=findDisc(clean);
- const nameP=free.filter(p=>!/^[A-Z]{2,}[-\s]?\d+$/i.test(p)&&!/prof/i.test(p)).map(p=>p.replace(/\b[A-Z]{3,5}\d{3,4}\b/,'').trim()).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||'';
+ const nameP=free.filter(p=>!/^[A-Z]{2,}[-\s]?\d+$/i.test(p)&&!/prof/i.test(p)).map(p=>p.replace(/\b[A-Z]{3,5}\d{3,5}\b/,'').trim()).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||'';
  const prof=(free.find(p=>/prof/i.test(p))||(s?free.slice(1).find(p=>findDisc(p)!==s&&!/\d{3}/.test(p)):'')||'').replace(/^prof[a-z.ª]*\s*:?\s*/i,'');
  return{code:cm?cm[1]:'',name:s?DISC[s].f:nameP,turma,cells:cs,prof,src:'colado'}}
 
@@ -1054,19 +1164,20 @@ $('bAdd').onclick=()=>{let s=$('mDisc').value;const cs=cellsFromText($('mHor').v
    pra usar em outra engenharia é só trocar o PESO e a lista de oferta anual */
 const PESO={tipo:{geral:30,complementar:22,basica:26,flexivel:12},anual:12,porLib:2.5,maxLib:12,porCadeia:4,porAtraso:6,maxAtraso:4,/* adiantar disciplina: no 1º e 2º período não adianta nada, do 3º em diante vai liberando aos poucos
    penalidade por semestre adiantado = adiantBase * adiantQueda^(período-3)   (3º: 24, 4º: 16, 5º: 10, 6º: 7, 7º: 4)
-   e no máximo floor(1.5^(período-3)) semestres à frente   (3º: 1, 4º: 1, 5º: 2, 6º: 3, 7º: 5) */ adiantBase:24,adiantQueda:0.65,marco:20,fora:4,marcos:['TCC-I','TCC-II','ES'],
+   e no máximo floor(1.5^(período-3)) semestres à frente   (3º: 1, 4º: 1, 5º: 2, 6º: 3, 7º: 5) */ adiantBase:24,adiantQueda:0.65,marco:20,fora:4,marcos:D.MARCOS||['TCC-I','TCC-II','ES'],
  /* a partir desse peso, choque entre duas disciplinas vira pergunta */ pergunta:35,maxPerguntas:4,
  /* só pergunta se os pesos forem parecidos, se uma for bem mais importante ele decide sozinho */ difMax:20};
 const NXT={};D.CURSO.forEach(d=>(d.pre||[]).forEach(p=>(NXT[p]=NXT[p]||[]).push(d.s)));
+EQ.forEach(q=>NXT[q.s]=[...new Set(q.eq.flatMap(x=>NXT[x]||[]))].filter(x=>!q.eq.includes(x)));
 const DESC={},DEP={};
 function descN(s){if(DESC[s]!=null)return DESC[s];const seen=new Set(),st=[...(NXT[s]||[])];while(st.length){const q=st.pop();if(!seen.has(q)){seen.add(q);st.push(...(NXT[q]||[]))}}return DESC[s]=seen.size}
 function depN(s){if(DEP[s]!=null)return DEP[s];return DEP[s]=Math.max(0,...(NXT[s]||[]).map(q=>1+depN(q)))}
 /* anual ou semestral: vi nas ofertas de 2026.2 e 2027.1 (todos os colegiados)
    essas apareceram nos dois semestres, o resto só em um (o cecomp oferta par no 2º semestre e ímpar no 1º) */
-const SEMESTRAIS=new Set(['CDI-I','CEXP','GA','MD','AL','CDI-II','FT-I','FE-A','FT-II','CDI-IV','CN','FT-III','AE','MADS','MP','ASS','PT','IE','LEA','TCC-I','TCC-II','ES']);
+const SEMESTRAIS=D.SEMESTRAIS?new Set(D.SEMESTRAIS):new Set(['CDI-I','CEXP','GA','MD','AL','CDI-II','FT-I','FE-A','FT-II','CDI-IV','CN','FT-III','AE','MADS','MP','ASS','PT','IE','LEA','TCC-I','TCC-II','ES']);
 const isAnual=s=>!isX(s)&&!SEMESTRAIS.has(s);
 /* disciplinas do próprio curso, TCC ou estágio de outro curso não conta */
-const DO_CURSO=new Set(['TCC-I','TCC-II','ES','NT']),COD_CURSO=/^CCMP/i,SRC_CURSO=/cecomp|ccomp|ecomp|computa/i;
+const DO_CURSO=new Set(D.DO_CURSO||['TCC-I','TCC-II','ES','NT']),COD_CURSO=new RegExp(EC?'^CCMP':D.cod,'i'),SRC_CURSO=new RegExp(EC?'cecomp|ccomp|ecomp|computa':D.src,'i');
 /* turma do próprio colegiado (cecomp) tem preferência quando tem outra opção da mesma disciplina */
 const daCasa=o=>SRC_CURSO.test((o.src||'').split(' / ')[0].split(' · ')[0]);
 /* período do aluno pela carga horária obrigatória que ele já fez (adiantar uma disciplina não muda o período) */
@@ -1098,7 +1209,7 @@ const COLORS=['#2a5bd7','#c4501c','#7a3fc0','#1f7f8a','#9a7212','#2b3a99','#b336
 function chosen(){return Object.entries(S.sel).map(([s,id])=>S.of.find(o=>o.id===id)).filter(Boolean)}
 const chOf=s=>isX(s)?60:DISC[s].ch;
 const shortHor=o=>o.hor.replace(/ · /g,', ');
-function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classList.toggle('sm',has);$('dropT').textContent=has?'Enviar mais arquivos':'Enviar PDF ou planilha de oferta';
+function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classList.toggle('sm',has);$('dropT').textContent=has?'Enviar mais arquivos':'Enviar PDF ou planilha de oferta';$('onde').hidden=has;$('onde').innerHTML=`Não tem o arquivo? As ofertas saem no <a href="${esc(CUR.colUrl)}" target="_blank" rel="noopener">site do ${esc(CUR.col)}</a>, o colegiado de ${esc(CUR.curto)}. Se você pega aula de outro colegiado, envie o arquivo dele também.`;
  const g={};S.of.forEach(o=>(g[o.s]=g[o.s]||[]).push(o));const only=$('soDisp').checked,incX=$('incX').checked,q=norm($('ofQ').value),src=$('ofSrc').value;
  const srcs=[...new Set(S.of.flatMap(o=>o.src.split(' / ').map(x=>x.split(' · ')[0])))].sort();
  $('ofSrc').innerHTML='<option value="">Todos os arquivos</option>'+srcs.map(x=>`<option${x===src?' selected':''}>${esc(x)}</option>`).join('');
@@ -1110,11 +1221,11 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  const ch=chosen();const clash=o=>ch.filter(x=>x.s!==o.s&&x.cells.some(c=>o.cells.includes(c))).map(x=>isX(x.s)?dname(x.s).slice(0,18):x.s);
  const multiSrc=srcs.length>1;
  $('ofCount').textContent=`${vis.length} disciplina${vis.length===1?'':'s'}`+(only?' que você pode cursar':'');
- $('ofertas').innerHTML=vis.length?vis.map((s,i)=>`<div class="og" style="--i:${i}"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');const dfs=AVAL?[...new Set(profsDe(o).map(difDe).filter(x=>x!=null))]:[];
+ $('ofertas').innerHTML=vis.length?vis.map((s,i)=>`<div class="og" style="--i:${i}"><div class="oh"><b>${esc(isX(s)?'':s)}</b><span>${esc(dname(s))}</span><small>${isX(s)?'fora do PPC':(DISC[s].eq?`vale por ${esc(DISC[s].eq.join(DISC[s].cada?' ou ':' + '))} · `:'')+chOf(s)+' h'}</small>${(()=>{const p=peso(s),n=p.cedo?'baixa':nivel(p.v);return `<span class="pr ${n}" title="${esc(p.why.join(' · '))} (peso ${p.v})">${p.cedo?'adiantada':n==='media'?'média':n}</span>`})()}</div><div class="tch">${g[s].slice().sort((a,b)=>daCasa(b)-daCasa(a)).filter(o=>!src||o.src.includes(src)||S.sel[s]===o.id).map(o=>{const on=S.sel[s]===o.id;const sub=[o.prof,multiSrc?o.src.split(' · ')[0]:''].filter(Boolean).join(' · ');const dfs=AVAL?[...new Set(profsDe(o).map(difDe).filter(x=>x!=null))]:[];
    const cl=clash(o);return `<button class="tb ${cl.length?'cf':''}" data-s="${esc(s)}" data-id="${o.id}" aria-pressed="${on}"${cl.length?` aria-description="choque com ${esc(cl.join(', '))}"`:''}><b>${esc(o.turma?o.turma+' · ':'')}${esc(shortHor(o))}</b>${sub?`<small>${esc(sub.slice(0,60))}</small>`:''}${dfs.map(difTag).join('')}${cl.length?`<small class="cfm">${on?'⚠ em choque com':'Choque com'} ${esc(cl.join(', '))}</small>`:''}</button>`}).join('')}</div>${AVAL?profRow(g[s]):''}</div>`).join('')
   :`<p class="empty">${only?'Nenhuma das ofertas é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas” ou abra os filtros.':'Nada com esses filtros.'}</p>`;
  /* as que estão no arquivo mas tão bloqueadas por pré-requisito, mostro pra não parecer que não foram lidas */
- const why=s=>{const d=DISC[s];const miss=(d.pre||[]).filter(p=>!isDone(p));if(miss.length)return{t:'falta '+miss.join(', '),miss};if(d.marco)return{t:'precisa de mais carga horária cursada',miss:[]};return{t:'bloqueada',miss:[]}};
+ const why=s=>{const d=DISC[s];const miss=(d.pre||[]).filter(p=>!isDone(p));if(miss.length)return{t:'falta '+miss.join(', '),miss};return{t:hint(s),miss:[]}};
  const lk=only?keys.filter(s=>!isX(s)&&!isDone(s)&&!canTake(s)&&!S.sel[s]):[];
  $('ofLock').hidden=!lk.length;$('ofLockS').textContent=`${lk.length} disciplina${lk.length>1?'s':''} do arquivo que você ainda não pode cursar`;
  $('ofLockL').innerHTML=lk.map(s=>{const w=why(s);return `<div class="lk"><b>${esc(s)}</b><span>${esc(dname(s))}</span><small>${esc(w.t)}</small>${w.miss.length&&ABA_CURSADAS?`<button class="btn" data-pre="${esc(w.miss.join(','))}">Já cursei ${esc(w.miss.join(', '))}</button>`:''}</div>`}).join('');
@@ -1122,7 +1233,7 @@ function mont(){const has=S.of.length>0;$('ofBody').hidden=!has;$('drop').classL
  const tot=ch.reduce((a,o)=>a+chOf(o.s),0);
  const map={};ch.forEach(o=>o.cells.forEach(c=>(map[c]=map[c]||[]).push(o)));
  const conf=new Set();Object.values(map).forEach(a=>{if(a.length>1)a.forEach(o=>conf.add(o.s))});
- $('selbar').hidden=!has;$('selTxt').innerHTML=ch.length?`<b>${ch.length}</b> escolhida${ch.length>1?'s':''} · <b>${tot} h</b>${conf.size?` · <b style="color:#c62828">${conf.size} em choque</b>`:''}`:'Nenhuma turma escolhida ainda';
+ $('selbar').hidden=!has;$('selTxt').innerHTML=ch.length?`<b>${ch.length}</b> escolhida${ch.length>1?'s':''} · <b>${tot} h</b>${conf.size?` · <b style="color:#c62828">${conf.size} em choque</b>`:''}`:'Toque numa turma, ou deixe comigo:';$('selIr').textContent=ch.length?'Ver grade →':'Montar pra mim';
  grade(ch,map,conf,tot);altUI();slotsUI()}
 const pad2=n=>String(n).padStart(2,'0');
 const shortProf=p=>{const n=String(p).split(/\s*\/\s*/)[0].replace(/^(prof[a-zª.]*|dr[a.]*)\s+/i,'').trim().split(/\s+/).filter(w=>!/^(de|da|do|dos|das|e)$/i.test(w));return n.length>1?n[0]+' '+n[n.length-1]:(n[0]||'')};
@@ -1130,14 +1241,39 @@ function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.
 function wkStart(){if(S.wk){const[y,m,dd]=S.wk.split('-').map(Number);return new Date(y,m-1,dd)}return monday(new Date())}
 const isoD=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-function grade(ch,map,conf,tot){
+/* ---------- guia: mostra em que passo a pessoa tá e o que fazer agora ----------
+   1 cursadas (ou calouro)  2 ofertas  3 montar. some quando já tem turma na grade */
+const passos=()=>({cur:S.done.length>0||!!S.calouro,of:S.of.length>0,gr:Object.keys(S.sel).length>0});
+function guia(ch){const p=passos(),nd=S.done.filter(x=>DISC[x]).length,vez=!p.cur?1:!p.of?2:3,tem=ch.length>0;
+ $('gtT').textContent=tem?'Sua grade':'Vamos montar sua grade';
+ $('gtS').textContent=`${CUR.nome} · ${CUR.ppc}${p.cur?` · ${curP()}º período`:''}`;
+ const arq=[...new Set(S.of.map(o=>o.src.split(' / ')[0].split(' · ')[0]).filter(Boolean))];
+ const T=[[p.cur,'O que você já cursou',nd?`${nd} disciplina${nd>1?'s':''}`:'calouro','#minhas','mudar',
+   'Assim eu só mostro o que você pode pegar e coloco primeiro o que está atrasado.',
+   `<a class="btn pri" href="#minhas">Marcar cursadas</a><button class="btn" type="button" data-gu="calouro">Sou calouro</button>`],
+  [p.of,'Ofertas do semestre',`${S.of.length} turma${S.of.length>1?'s':''}${arq.length?' · '+arq.join(', ').slice(0,24):''}`,'#ofertas','ver',
+   'É o PDF ou a planilha de horários que o colegiado divulga. O arquivo é lido só no seu aparelho.',
+   `<label class="btn pri" for="file" tabindex="0" role="button" data-gu="arq">Enviar arquivo</label><a class="btn" href="${esc(CUR.colUrl)}" target="_blank" rel="noopener">Achar no site do ${esc(CUR.col)}</a>`],
+  [false,'Montar a grade','','','',
+   'Eu escolho a melhor combinação sem choque, ou você escolhe turma por turma.',
+   `<button class="btn pri" type="button" data-gu="auto">Montar pra mim</button><a class="btn" href="#ofertas">Escolher à mão</a>`]];
+ $('guia').innerHTML=tem?'':`<div class="gui"><ol>${T.map(([ok,t,res,href,lk,de,ax],i)=>ok?`<li class="ok"><span class="n" aria-label="feito">✓</span><h3><span>${t} <small>${esc(res)}</small></span><a href="${href}">${lk}</a></h3></li>`
+  :i+1===vez?`<li class="ag" aria-current="step"><span class="n">${i+1}</span><div><h3>${t}</h3><p>${de}</p><div class="ax">${ax}</div></div></li>`
+  :`<li class="de"><span class="n">${i+1}</span><h3>${t}</h3></li>`).join('')}</ol></div>`;
+ /* só mostra botão que já serve pra alguma coisa */
+ const pronto=tem||(p.cur&&p.of);$('acts').hidden=!pronto;$('bAuto').hidden=!tem;$('acts3').hidden=!tem;$('crit').hidden=!pronto;$('calDica').hidden=!tem;$('sum').hidden=!tem;$('autoHint').hidden=!tem;
+ guiaAbas()}
+function guiaAbas(){const p=passos(),vez=p.gr?-1:!p.cur?0:!p.of?1:2;[p.cur,p.of,p.gr].forEach((ok,i)=>{const a=document.querySelectorAll('#tabs a')[i],b=a.querySelector('b');a.classList.toggle('ok',ok);a.classList.toggle('vez',i===vez);b.textContent=ok?'✓':i+1})}
+$('guia').addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(!b)return;const q=b.dataset.gu;if(q==='calouro'){S.calouro=true;all();toast('Beleza! Agora as ofertas do semestre.')}if(q==='auto')ocupado(b,'Montando…',()=>autoMontar(false))});
+$('guia').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-gu=arq]')){e.preventDefault();$('file').click()}});
+function grade(ch,map,conf,tot){guia(ch);
  $('bAuto').textContent=ch.length?'Completar automaticamente':'Montar automaticamente';
  $('autoHint').innerHTML=ch.length?`O automático mantém ${ch.length>1?`as ${ch.length} disciplinas que já estão`:'a disciplina que já está'} na grade e completa o resto. <button class="btn lnk" id="bZero" style="padding:0">Refazer do zero</button>`:'';
  document.querySelectorAll('[data-pri]').forEach(c=>c.checked=priOn(c.dataset.pri));
  {const ps=$('perSel'),a=perAuto();ps.innerHTML=`<option value="">${a}º (pelas cursadas)</option>`+Array.from({length:10},(_,i)=>`<option value="${i+1}"${S.per===i+1?' selected':''}>${i+1}º</option>`).join('');if(!S.per)ps.value=''}
  const col={};ch.forEach((o,i)=>col[o.s]=COLORS[i%COLORS.length]);
  const lbl=o=>esc(isX(o.s)?dname(o.s).slice(0,14):o.s);
- if(!ch.length){$('warns').innerHTML='';$('cal').innerHTML='';$('cal').style.display='none';$('sum').innerHTML=`<div class="emptyG" style="width:100%">${S.of.length?'Nenhuma turma escolhida ainda. Toque em <b>Montar automaticamente</b>.':'Envie as ofertas do semestre primeiro.<br><a class="btn pri" href="#ofertas" style="display:inline-block;margin-top:8px;text-decoration:none">Ir para Ofertas</a>'}</div>`;return}
+ if(!ch.length){$('warns').innerHTML='';$('cal').innerHTML='';$('cal').style.display='none';$('sum').innerHTML='';return}
  $('cal').style.display='';
  const used=SLOTS.filter(sl=>DAYS.some(d=>map[d+'@'+sl]));
  let i0=Math.min(SLOTS.indexOf(used[0]),SLOTS.indexOf('08:00')),i1=Math.max(SLOTS.indexOf(used[used.length-1]),SLOTS.indexOf('17:00'));
@@ -1174,14 +1310,16 @@ async function readMany(files){if(!files.length)return;$('parseMsg').innerHTML='
 /* pulso quando confirma: o próprio botão mostra que deu certo, sem abrir janela */
 function confirma(el,txt){const l=el.dataset.l||(el.dataset.l=el.textContent);el.textContent=txt;el.classList.remove('ok');void el.offsetWidth;el.classList.add('ok');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('ok');el.textContent=l},1600)}
 /* o botão reage na hora, antes do cálculo terminar */
-function ocupado(el,txt,fn){if(el.classList.contains('busy'))return;el.classList.add('busy');el.textContent=txt;requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{el.classList.remove('busy')}},20))}
+let toaT=null;function toast(txt,desf){const t=$('toast');clearTimeout(toaT);t.hidden=true;void t.offsetWidth;t.innerHTML=`<span>${esc(txt)}</span>`;
+ if(desf){const b=document.createElement('button');b.type='button';b.textContent='Desfazer';b.onclick=()=>{t.hidden=true;desf()};t.append(b)}t.classList.toggle('sobe',[...document.querySelectorAll('.selbar')].some(x=>x.offsetParent!==null||x.getClientRects().length));t.hidden=false;toaT=setTimeout(()=>t.hidden=true,desf?6500:3200)}
+function ocupado(el,txt,fn){if(el.classList.contains('busy'))return;const antes=el.textContent;el.classList.add('busy');el.textContent=txt;requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{el.classList.remove('busy');if(el.textContent===txt)el.textContent=antes}},20))}
 /* segurar pra confirmar */
 function hold(el,ms,txtHold,fn){const lbl=el.textContent;let t=null,done=false;el.classList.add('hold');el.style.setProperty('--hold',ms+'ms');
  const start=e=>{if(e.type==='keydown'&&!(e.key==='Enter'||e.key===' '))return;if(t)return;e.preventDefault();done=false;el.classList.add('holding');el.textContent=txtHold;
   t=setTimeout(()=>{done=true;t=null;el.classList.remove('holding');el.classList.add('held');fn();el.textContent='Feito ✓';setTimeout(()=>{el.classList.remove('held');el.textContent=lbl},1100)},ms)};
  const stop=()=>{if(!t)return;clearTimeout(t);t=null;el.classList.remove('holding');if(!done){el.textContent='Segure para confirmar';setTimeout(()=>{if(!t&&!el.classList.contains('held'))el.textContent=lbl},1300)}};
  el.addEventListener('pointerdown',start);el.addEventListener('keydown',start);['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(ev=>el.addEventListener(ev,stop));el.addEventListener('contextmenu',e=>e.preventDefault())}
-hold($('bLimpaSel'),800,'Segure…',()=>{S.sel={};all()});
+$('bLimpaSel').onclick=()=>{const a={...S.sel};if(!Object.keys(a).length)return;S.sel={};all();toast('Grade limpa.',()=>{S.sel=a;all()})};
 hold($('bLimpa'),900,'Segure…',()=>{S.done=[];all()});
 /* pílula que desliza */
 function glide(box,act,ind,vert){if(!act||!box.offsetWidth)return;const nx=act.offsetLeft+'';if(ind.dataset.x&&ind.dataset.x!==nx){ind.classList.remove('mov');void ind.offsetWidth;ind.classList.add('mov')}ind.dataset.x=nx;ind.style.width=act.offsetWidth+'px';ind.style.transform=`translateX(${act.offsetLeft}px)`;ind.style.opacity=1}
@@ -1223,7 +1361,8 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
  const keep=fromZero?[]:chosen();const fixed=new Set(keep.map(o=>o.s));
  const occ0=new Set(keep.flatMap(o=>o.cells)),ch0=keep.reduce((a,o)=>a+chOf(o.s),0);
  const cedo=new Set(S.of.filter(o=>!fixed.has(o.s)&&!isX(o.s)&&canTake(o.s)&&peso(o.s).cedo).map(o=>o.s));
- const g={};S.of.filter(o=>!fixed.has(o.s)&&!cedo.has(o.s)&&canTake(o.s)&&(incX||!isX(o.s))&&(!fs||o.src.includes(fs))&&!o.cells.some(c=>occ0.has(c))).forEach(o=>(g[o.s]=g[o.s]||[]).push(o));
+ /* d.cada: vale por uma OU outra e o SIGAA não garante as duas, então só entra se a pessoa escolher */
+ const g={};S.of.filter(o=>!fixed.has(o.s)&&!cedo.has(o.s)&&canTake(o.s)&&!(DISC[o.s]||{}).cada&&(incX||!isX(o.s))&&(!fs||o.src.includes(fs))&&!o.cells.some(c=>occ0.has(c))).forEach(o=>(g[o.s]=g[o.s]||[]).push(o));
  Object.values(g).forEach(L=>L.sort((a,b)=>daCasa(b)-daCasa(a)));
  const W={},V={};Object.keys(g).forEach(s=>{W[s]=peso(s).v;V[s]=W[s]*chOf(s)/60});
  /* valor da turma = valor da disciplina * nota do professor (de 0.90 a 1.10)
@@ -1234,9 +1373,14 @@ function autoMontar(fromZero){const max=+$('maxCH').value||420;const incX=$('inc
   L.sort((a,b)=>daCasa(b)-daCasa(a)||VO.get(b)-VO.get(a))});
  const VM=s=>Math.max(...g[s].map(o=>VO.get(o)));/* valor = peso * carga, assim com limite de horas duas curtinhas não passam na frente de uma importante */
  const ks=Object.keys(g).sort((a,b)=>W[b]-W[a]);
- if(!ks.length){modal('Nada para acrescentar',!S.of.length?`<p>Envie primeiro as ofertas do semestre.</p>`:keep.length?`<p>Não há outras disciplinas que você possa cursar sem choque com as que já estão na grade.</p>`:`<p>Nenhuma oferta é de disciplina que você já pode cursar. Traga suas cursadas na aba “Cursadas”.</p>`,[['OK',()=>{if(!S.of.length)location.hash='#ofertas'},'pri']]);return}
+ if(!ks.length){const ad=[...cedo],vai=x=>()=>{location.hash=x};
+  if(!S.of.length)modal('Faltam as ofertas','<p>Envie primeiro o arquivo de ofertas do semestre.</p>',[['Ir para Ofertas',vai('#ofertas'),'pri']]);
+  else if(keep.length)modal('Nada para acrescentar','<p>Nenhuma outra disciplina que você pode cursar cabe sem choque com as que já estão na grade.</p>',[['OK',()=>{},'pri']]);
+  else if(ad.length)modal('Só tem disciplina adiantada',`<p>Das ofertas enviadas, você já pode cursar ${ad.length>1?`<b>${ad.length}</b>, mas todas são`:'<b>1</b>, mas ela é'} de períodos bem à frente do seu (${curP()}º): ${esc(ad.map(s=>dname(s)).join(', '))}.</p><p class="hint">${S.done.length?'Confira se suas cursadas estão em dia. Pode ser também que o arquivo não tenha as turmas do seu período.':'Se você já cursou alguma coisa, marque primeiro. Se é calouro, este arquivo não tem as turmas do 1º período: veja se o colegiado divulgou outro.'}</p>`,[['Escolher à mão',vai('#ofertas')],['Ver cursadas',vai('#minhas'),'pri']]);
+  else modal('Nada que você possa cursar',`<p>Nenhuma turma deste arquivo está liberada para você ainda. ${S.done.length?'Confira suas cursadas ou envie também o arquivo de outro colegiado.':'Marque o que você já cursou para liberar mais disciplinas.'}</p>`,[['Ver cursadas',vai('#minhas'),'pri']]);
+  return}
  const rest=[];for(let i=ks.length-1,acc=0;i>=0;i--){acc+=VM(ks[i]);rest[i]=acc}rest[ks.length]=0;
- const coOk=sel=>sel.every(o=>isX(o.s)||(DISC[o.s].co||[]).every(c=>isDone(c)||sel.some(x=>x.s===c)));
+ const coOk=sel=>sel.every(o=>isX(o.s)||((DISC[o.s].co||[]).every(c=>isDone(c)||sel.some(x=>x.s===c))&&!(DISC[o.s].eq||[]).some(c=>sel.some(x=>x.s===c))));
  /* K=1: só a melhor. K>1: as K melhores, pra pessoa comparar. nessas só entra grade "cheia" (onde não cabe mais nada),
     senão a 2ª opção seria só a 1ª sem uma disciplina. e no máximo 4 com as mesmas disciplinas (só mudando a turma), pra sobrar espaço pra trocas de disciplina */
  const run=(need,K=1)=>{const top=[];let bsc=-1,steps=0;
@@ -1304,7 +1448,7 @@ function altLista(){if(!ALT)return;
    cada vaga guarda a grade (disciplina -> turma) no S, então fica no aparelho junto com o resto */
 const NSALVAS=3;
 function slotsUI(){const L=(S.salvas=(S.salvas||[]).slice(0,NSALVAS));while(L.length<NSALVAS)L.push(null);const cur=selK(S.sel);
- $('slots').hidden=!S.of.length;
+ $('slots').hidden=!chosen().length&&!(S.salvas||[]).some(Boolean);
  $('slots').innerHTML=L.map((x,i)=>x?`<button class="slot ch${selK(x.sel)===cur?' on':''}" data-sl="${i}"><b>Grade ${i+1}${selK(x.sel)===cur?' ✓':''}</b><small>${esc(altStat(x.sel,1))}</small></button>`
   :`<button class="slot" data-sl="${i}"><b>+ Salvar</b><small>vaga ${i+1}</small></button>`).join('');
  $('slots').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>slotToque(+b.dataset.sl))}
@@ -1317,6 +1461,7 @@ function slotToque(i){const x=S.salvas[i],tem=chosen().length>0,cur=selK(S.sel);
  modal(`Grade ${i+1}`,`<p>${esc(altStat(x.sel))}.</p>${tem&&!salva?'<p class="hint">A grade que está na tela agora não está salva. Se abrir esta, ela some (dá pra salvar numa vaga livre antes).</p>':''}`,
   [apaga,...(tem?[['Trocar pela da tela',()=>salvaNa(i)]]:[]),['Abrir',()=>{S.sel={...x.sel};$('cal').classList.add('anim');setTimeout(()=>$('cal').classList.remove('anim'),900);all()},'pri']])}
 $('altP').onclick=()=>altVai(ALT.i-1);$('altN').onclick=()=>altVai(ALT.i+1);$('altT').onclick=altLista;
+$('selIr').onclick=e=>{if(chosen().length)return;e.preventDefault();ocupado($('selIr'),'Montando…',()=>autoMontar(false))};
 $('bAuto').onclick=()=>ocupado($('bAuto'),'Montando…',()=>autoMontar(false));
 document.addEventListener('click',e=>{if(e.target.id==='bZero')ocupado($('bAuto'),'Montando…',()=>autoMontar(true))});
 $('bPesos').onclick=()=>{const rows=Object.values(DISC).filter(d=>!/^(OPT|ELT)-/.test(d.s)&&!isDone(d.s)).map(d=>({d,p:peso(d.s)})).sort((a,b)=>b.p.v-a.p.v);
@@ -1325,7 +1470,7 @@ $('bCopy').onclick=async()=>{const ch=chosen();const t=ch.map(o=>`${isX(o.s)?dna
 
 /* ---------- avaliação de professores (supabase) ----------
    só @discente avalia e o público só vê as médias (função resumo(), com 5 avaliações ou mais). ver supabase/2_schema.sql */
-const SB={url:'__SB_URL__',key:'__SB_KEY__'},AVAL=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB.url)&&SB.key.length>20;
+const SB={url:'__SB_URL__',key:'__SB_KEY__'},AVAL=(CK==='ecomp'||CK==='ecomp3')&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB.url)&&SB.key.length>20;
 const TERMOS_V='2026-12-19b',DOM_ALUNO='discente.univasf.edu.br';
 const TAGS=[['Positivas',[['didatica','Explica bem'],['pontual','Pontual'],['quadro','Quadro organizado'],['duvidas','Tira dúvidas'],['material','Bom material'],['justa','Avaliação justa']]],
  ['Neutras',[['listas','Muitas listas'],['prova_longa','Prova longa'],['chamada','Cobra presença'],['exigente','Exigente'],['trabalhos','Muitos trabalhos'],['ritmo','Ritmo rápido']]],
@@ -1456,8 +1601,11 @@ function importaCursadas(){let q=null;try{q=new URLSearchParams(location.search)
  return `<p>Importei <b>${ok.size}</b> disciplina${ok.size>1?'s':''} cursada${ok.size>1?'s':''} pelo link.</p>${nao.length?`<p class="hint">Não reconheci: ${esc(nao.slice(0,12).join(', '))}${nao.length>12?'…':''}</p>`:''}`}
 /* a pílula Cursadas mostra a grade e o botão leva pro Cursos UNIVASF (Daniel e Maic) pra marcar lá.
    o botão Montar minha grade de lá volta pra cá com as cursadas (#importar=...) */
-const CURSOS_UNIVASF='https://univasf-courses.netlify.app/course/9';
-if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href='#minhas';$('mhIr').href=CURSOS_UNIVASF;}
+const CURSOS_UNIVASF='https://univasf-courses.netlify.app/'+(CUR.cu?'course/'+CUR.cu:'');
+/* cursos em que o botão "Montar minha grade" já tá no ar lá no Cursos UNIVASF. nos outros a pessoa marca aqui mesmo,
+   senão ela ia pra lá e não tinha como voltar. quando o PR entrar é só colocar os ids: [1,2,3,4,5,6,9] */
+const BOTAO_LA=[9],MARCA_AQUI=!BOTAO_LA.includes(CUR.cu);
+if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.href='#minhas'}
 
 
 /* ---------- importar cursadas de outro site (Cursos UNIVASF) ----------
@@ -1468,10 +1616,10 @@ if(!ABA_CURSADAS){document.body.classList.add('sem-cur');const t=$('tabCur');t.h
    [período][posição] de true/false, na ordem do computacao-novo-PPC.json deles. aqui é a mesma ordem só que em sigla: */
 const MAPA_CU9=[["GA","CDI-I","CEXP","APC","IEC","MD"],["AL","CDI-II","FT-I","AED","ED","LED"],["LC","FE-A","FT-II","CE","LCE","OAC","LOAC"],["CN","CDI-IV","FT-III","EA","LEA","POO","EPC"],["SO","RC","LRC","SM","ASS","BD-I","ES-I"],["SD-I","IE","AE","IA","LFA","BD-II","ES-II"],["PT","SC-I","CG","MADS","CO","IEE","ELT-I"],["ALC","SC-II","TCC-I","MP","MSD","TC","OPT-I"],["EMP","OPT-II","TCC-II","NT","OPT-III","ADS"],["ES","ELT-II","OPT-IV"]];
 function deCursosUnivasf(t){if(!Array.isArray(t)||!t.length||!t.every(p=>Array.isArray(p)&&p.every(v=>typeof v==='boolean')))return null;
- const out=[];t.forEach((p,i)=>p.forEach((v,j)=>{const sg=(MAPA_CU9[i]||[])[j];if(v&&sg&&DISC[sg])out.push(sg)}));return out}
+ const M=D.MAPA||MAPA_CU9,out=[];t.forEach((p,i)=>p.forEach((v,j)=>{const sg=(M[i]||[])[j];if(v&&sg)[].concat(sg).forEach(x=>{if(DISC[x])out.push(x)})}));return out}
 function extraiCursadas(obj){
  /* jeito que o botão de lá manda: {origem:'courses-univasf', curso:9, succeed:[[...]]}, ou só a tabela */
- if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&'succeed' in obj){if(+obj.curso!==9)return[];return deCursosUnivasf(obj.succeed)||[]}
+ if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&'succeed' in obj){if(+obj.curso!==CUR.cu)return[];return deCursosUnivasf(obj.succeed)||[]}
  {const r=deCursosUnivasf(obj);if(r)return r}
  const out=new Set();
  const tenta=t=>{if(typeof t!=='string')return;const v=t.trim();if(!v||v.length>120)return;const u=v.toUpperCase();
@@ -1496,6 +1644,22 @@ function mostraImport(r){if(!r.lista.length){modal('Nada para importar','<p>O li
 /* aviso dos créditos só na primeira vez (e no link Sobre do rodapé) */
 const AVISO='<p>Esse site foi inspirado por Daniel e Maic, e produzido com auxílio de Inteligência Artificial. Todo mérito vai para estes.</p>';
 const sobre=()=>modal('Sobre',AVISO,[['Fechar',()=>{},'pri']]);
+/* ---------- trocar de curso ----------
+   cada curso guarda as cursadas, ofertas e grades salvas separado (chave própria no localStorage) */
+function cursoUI(){GU_PINTA(CK);const nm='Eng. '+(CUR.curtinho||CUR.curto);$('cNome').innerHTML='<i>Eng. </i>'+esc(CUR.curtinho||CUR.curto);$('cPpc').textContent=CUR.ppcCurto||'';
+ $('bCurso').setAttribute('aria-label',`Curso: ${CUR.nome}, ${CUR.ppc}. Trocar de curso`);$('bCurso').title='Trocar de curso';
+ const f=$('fFonte');f.textContent=CUR.fonteCurta||'PPC';f.href=CUR.url||f.href;$('fCu').href=CURSOS_UNIVASF;
+ document.title=`${nm} · grade UNIVASF`;document.body.dataset.curso=CK;
+ try{if(sessionStorage.getItem('gu-trocou')){sessionStorage.removeItem('gu-trocou');toast('Agora você está em '+CUR.nome+' ('+CUR.ppc+').')}}catch(e){}}
+function escolheCurso(primeira){const G=[...new Set(LISTA_CURSOS.map(c=>c.grupo))],atual=!primeira||!NOVATO;
+ modal(primeira?'Qual é o seu curso?':'Trocar de curso',`<p class="hint">${primeira?'Dá pra trocar depois tocando no nome do curso, lá em cima.':'Cada curso guarda as próprias cursadas, ofertas e grades neste aparelho.'}</p><div class="cur-l">`+G.map(g=>{const L=LISTA_CURSOS.filter(c=>c.grupo===g),um=L.length===1,on=atual&&CUR.grupo===g,c=L[0];
+  const cab=`${GU_SELO(g)}<span>${esc(c.nome)}<small>${um?esc(c.ppc):'Qual é a sua matriz?'}</small></span>${on?'<i aria-label="curso atual">✓</i>':''}`;
+  return `<div class="cur-i${on?' on':''}" style="--c:${GU_ID[g].c}">${um?`<button type="button" class="cur-h" data-c="${c.key}">${cab}</button>`:`<div class="cur-h">${cab}</div><div class="cur-p">${L.map(c=>`<button type="button" data-c="${c.key}" aria-pressed="${atual&&c.key===CK}"><b>${esc(c.ppc)}</b><small>${esc(c.quem)}</small></button>`).join('')}</div>`}</div>`}).join('')+'</div>',primeira?[]:[['Cancelar',()=>{}]]);
+ $('d2b').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;try{localStorage.setItem('gu-curso',k);if(k!==CK&&!primeira)sessionStorage.setItem('gu-trocou','1')}catch(e){}
+  if(k===CK){$('dlg2').close();if(primeira&&!tutJaVisto())setTimeout(tutorial,350);return}
+  document.body.classList.add('trocando');setTimeout(()=>{try{history.replaceState(null,'',location.pathname+'#grade')}catch(e){}location.reload()},180)})}
+const tutJaVisto=()=>{try{return localStorage.getItem('ecomp-tut')==='1'}catch(e){return false}};
+$('bCurso').onclick=()=>escolheCurso(false);
 /* se o celular tiver em versão pra computador avisa uma vez por sessão (o site não tem como desligar isso) */
 function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const mob=matchMedia('(pointer:coarse)').matches,curto=Math.min(screen.width,screen.height)<600;
  if(!(mob&&curto&&innerWidth>=900))return;const d=document.createElement('div');d.className='dmode';
@@ -1506,26 +1670,46 @@ function avisoDesktop(){try{if(sessionStorage.getItem('ecomp-dm'))return;const m
 /* aba Cursadas (só pra ver), igual a do Cursos UNIVASF: um período por coluna rolando pro lado.
    cursada = preenchida, pode cursar = só a borda, bloqueada = apagada. tocar abre a ementa e não marca nada */
 function minhas(){const fe=S.done.filter(x=>DISC[x]);const ch=fe.reduce((a,x)=>a+(+DISC[x].ch||0),0);
- $('mhRes').textContent=fe.length?`${fe.length} disciplina${fe.length>1?'s':''} · ${ch} h · você está no ${perAuto()}º período${S.doneAt?' · trazidas em '+new Date(S.doneAt).toLocaleDateString('pt-BR'):''}`:'Nenhuma disciplina trazida ainda.';
+ $('mhRes').textContent=fe.length?`${fe.length} disciplina${fe.length>1?'s':''} · ${ch} de ${TOTAL} h · você está no ${curP()}º período${S.doneAt&&!MARCA_AQUI?' · trazidas em '+new Date(S.doneAt).toLocaleDateString('pt-BR'):''}`:S.calouro?'Calouro: nenhuma cursada ainda.':'Nada marcado ainda.';
+ const seta='<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg>';
+ $('mhA').innerHTML=(MARCA_AQUI?`<button class="btn pri" data-mh="ate">Marcar até um período</button>`:`<a class="btn pri" href="${CURSOS_UNIVASF}">Marcar cursadas no Cursos UNIVASF${seta}</a>`)+(fe.length?(MARCA_AQUI?'<button class="btn" data-mh="limpa">Desmarcar tudo</button>':''):`<button class="btn" data-mh="calouro" aria-pressed="${!!S.calouro}">${S.calouro?'✓ ':''}Sou calouro</button>`);
+ $('mhP').innerHTML=MARCA_AQUI?`Toque no que você já cursou. Os pré-requisitos são marcados junto.${CUR.cu?` Esta grade também está no <a href="${CURSOS_UNIVASF}">Cursos UNIVASF</a>, de Daniel e Maic.`:''}`:'As cursadas são marcadas no <b>Cursos UNIVASF</b>, de Daniel e Maic. Lá, depois de marcar, toque em <b>“Montar minha grade”</b> para trazer tudo para cá.';
  const P=[...new Set(D.CURSO.filter(d=>d.p).map(d=>d.p))].sort((a,b)=>a-b);
  const col=k=>{const L=D.CURSO.filter(d=>d.p===k);const n=L.filter(d=>isDone(d.s)).length;
-  return `<div class="gcol"><div class="ghd"><b>${k}º período</b><small>${n}/${L.length}</small></div>${L.map(d=>{const st=status(d.s);
-   return `<button type="button" class="gcd ${st}" data-g="${esc(d.s)}" aria-label="${esc(d.f)}: ${st==='done'?'cursada':st==='avail'?'pode cursar':'bloqueada'}"><b>${esc(d.s)}</b><span>${esc(d.f)}</span>${st==='done'?'<i aria-hidden="true">✓</i>':''}</button>`}).join('')}</div>`};
- $('mhL').innerHTML=`<div class="gleg"><span class="lg done">Cursada</span><span class="lg avail">Pode cursar</span><span class="lg lock">Bloqueada</span></div><div class="gscr" tabindex="0" aria-label="Grade do curso por período">${P.map(col).join('')}</div>${fe.length?'':`<div class="mhv">Toque em <b>Marcar cursadas no Cursos UNIVASF</b>, marque o que você já cursou e use o botão <b>“Montar minha grade”</b> de lá para voltar.</div>`}`;requestAnimationFrame(rolaPeriodo)}
+  return `<div class="gcol"><div class="ghd"><b>${k}º período</b>${MARCA_AQUI?`<button type="button" data-per="${k}" aria-label="${n===L.length?'Desmarcar':'Marcar'} todas do ${k}º período"${n===L.length?' class="on"':''}>${n}/${L.length}<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.4 10.4l2.4 2.4 4.8-5"/></svg></button>`:`<small>${n}/${L.length}</small>`}</div>${L.map(d=>{const st=status(d.s),ok=st==='done',tx=ok?'cursada':st==='avail'?'pode cursar':'bloqueada';
+   const m=`<b>${esc(d.s)}</b><span>${esc(d.f)}</span>${ok?'<i aria-hidden="true">✓</i>':''}`;
+   return MARCA_AQUI?`<div class="gcw ${st}"><button type="button" class="gcd ${st}" data-m="${esc(d.s)}" aria-pressed="${ok}" aria-label="${esc(d.f)}: ${tx}. Marcar como cursada">${m}</button><button type="button" class="gi" data-g="${esc(d.s)}" aria-label="Ementa de ${esc(d.f)}"><span>i</span></button></div>`
+    :`<button type="button" class="gcd ${st}" data-g="${esc(d.s)}" aria-label="${esc(d.f)}: ${tx}">${m}</button>`}).join('')}</div>`};
+ const sc0=$q('#mhL .gscr'),x0=sc0?sc0.scrollLeft:null;
+ $('mhL').innerHTML=`<div class="gleg"><span class="lg done">Cursada</span><span class="lg avail">Pode cursar</span><span class="lg lock">Bloqueada</span></div><div class="gscr" tabindex="0" aria-label="Grade do curso por período">${P.map(col).join('')}</div>`;
+ const pode=fe.length||S.calouro;$('mhBar').hidden=!pode;
+ $('mhBar').innerHTML=pode?`<span>${fe.length?`<b>${fe.length}</b> cursada${fe.length>1?'s':''}`:'<b>Calouro</b>'}</span><a class="btn pri" href="${S.of.length?'#grade':'#ofertas'}">${S.of.length?'Ver grade →':'Próximo: ofertas →'}</a>`:'';
+ /* marcando várias seguidas a rolagem fica onde tava */
+ if(x0!=null&&minhas.v)$q('#mhL .gscr').scrollLeft=x0;else requestAnimationFrame(rolaPeriodo);minhas.v=true}
+/* marca ou desmarca aqui: ao marcar vai junto tudo que é pré-requisito, com desfazer */
+function marca(L,on){const antes=[...S.done];let extra=[];
+ if(on){const add=new Set();const vai=s=>{if(add.has(s)||done(s))return;add.add(s);(DISC[s].pre||[]).forEach(vai)};L.forEach(vai);extra=[...add].filter(s=>!L.includes(s));S.done=[...S.done,...add]}
+ else S.done=S.done.filter(s=>!L.includes(s));
+ S.calouro=false;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}all();
+ if(extra.length)toast(`Marquei também ${extra.join(', ')}: ${extra.length>1?'são pré-requisitos':'é pré-requisito'}.`,()=>{S.done=antes;all()});
+ else if(L.length>1)toast(on?'Período marcado.':'Desmarcado.',()=>{S.done=antes;all()})}
 /* já abre no período atual, deixando o anterior aparecendo */
 function rolaPeriodo(){const sc=$q('#mhL .gscr');if(!sc)return;const c=sc.children[Math.max(0,perAuto()-2)];if(c)sc.scrollLeft=c.offsetLeft-sc.offsetLeft}
-$('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ementa(b.dataset.g)});
+$('mhL').addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-m],[data-per]');if(!b)return;
+ if(b.dataset.g)return ementa(b.dataset.g);if(b.dataset.m)return marca([b.dataset.m],!done(b.dataset.m));
+ const L=D.CURSO.filter(d=>d.p===+b.dataset.per&&!OPTS.includes(d.s)).map(d=>d.s);marca(L,!L.every(done))});
+const souCalouro=()=>{S.calouro=true;all()};
+$('mhA').addEventListener('click',e=>{const b=e.target.closest('[data-mh]');if(!b)return;const q=b.dataset.mh;if(q==='ate')$('bAte').onclick();if(q==='calouro'){S.calouro=!S.calouro;all()}
+ if(q==='limpa'){const a=[...S.done];S.done=[];all();toast('Cursadas desmarcadas.',()=>{S.done=a;all()})}});
 
 /* ---------- tutorial (primeira visita e link "Tutorial" no rodapé). não fala da avaliação de professores ---------- */
 const TUT=[
  {t:'Bem-vindo!',d:'Em menos de um minuto te mostro como montar sua grade aqui.'},
- {v:'minhas',el:'#tabCur',t:'Suas cursadas',d:'Aqui aparecem as disciplinas que você já fez. Pra marcar, toque em “Marcar cursadas no Cursos UNIVASF” e, lá, use o botão “Montar minha grade” pra voltar com tudo.'},
- {v:'ofertas',el:'#drop',t:'Envie as ofertas',d:'Mande o arquivo de ofertas do semestre (o PDF ou a planilha que o colegiado divulga). Ele é lido só no seu aparelho. Também dá pelo botão Enviar lá em cima.'},
- {v:'ofertas',el:'#ofertas',t:'Escolha as turmas',d:'Depois de enviar, aparecem aqui as turmas que você pode cursar. Toque numa turma pra colocar ou tirar da grade.'},
- {v:'grade',el:'#bAuto',t:'Ou deixe montar sozinho',d:'O site escolhe as disciplinas mais importantes pra você, sem choque de horário. O que você escolheu à mão continua.'},
- {v:'grade',el:'.crit>summary',t:'Critérios',d:'Aqui você ajusta a montagem automática: limite de horas, seu período e o que deve pesar mais.'},
- {v:'grade',el:'#cal',t:'Sua semana',d:'A grade da semana fica aqui. Listrado é choque de horário. Toque numa aula pra ver os detalhes ou tirar ela.'},
- {el:'#bTema',t:'Claro ou escuro',d:'Troca o tema do site.'},
+ {el:'#bCurso',t:'Seu curso',d:`Você está em ${CUR.nome}. O ícone e a cor mudam conforme o curso. Se não for o seu, toque aqui pra trocar.`},
+ {v:'minhas',el:'#mhA',t:'1. O que você já cursou',d:MARCA_AQUI?'Toque nas disciplinas que você já fez, ou marque de uma vez até um período. Se acabou de entrar, toque em “Sou calouro”.':'Marque no Cursos UNIVASF e, lá, use o botão “Montar minha grade” pra voltar com tudo. Se acabou de entrar, toque em “Sou calouro”.'},
+ {v:'ofertas',el:'#drop',t:'2. As ofertas',d:'Mande o PDF ou a planilha de horários que o colegiado divulga. Depois aparecem as turmas que você pode cursar, e é só tocar pra colocar na grade.'},
+ {v:'grade',el:'#guia',t:'3. A grade',d:'O site diz sempre qual é o próximo passo. No fim ele monta sozinho, sem choque, mostra outras combinações, guarda até 3 grades e gera uma imagem pra compartilhar.'},
+ {el:'#tabs',t:'Onde você está',d:'O ✓ mostra o que já está pronto e o pontinho mostra o que falta.'},
  {t:'Pronto!',d:'Dá pra rever isso quando quiser no rodapé, em “Tutorial”. O site foi inspirado por Daniel e Maic e feito com ajuda de Inteligência Artificial; todo mérito vai pra eles.'}];
 let tutI=0;
 const tutVisivel=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'};
@@ -1535,8 +1719,8 @@ function tutPasso(){const p=TUT[tutI],T=$('tut'),bur=T.querySelector('.tut-burac
  car.classList.remove('troca');void car.offsetWidth;car.classList.add('troca');
  T.querySelector('.tut-t').textContent=p.t;T.querySelector('.tut-d').textContent=p.d;
  T.querySelector('.tut-pts').innerHTML=TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('');
- T.querySelector('[data-t=volta]').hidden=!tutI;T.querySelector('[data-t=vai]').textContent=tutI===TUT.length-1?'Começar':'Próximo';
- T.querySelector('[data-t=pular]').hidden=tutI===TUT.length-1;
+ T.querySelector('[data-tut=volta]').hidden=!tutI;T.querySelector('[data-tut=vai]').textContent=tutI===TUT.length-1?'Começar':'Próximo';
+ T.querySelector('[data-tut=pular]').hidden=tutI===TUT.length-1;
  requestAnimationFrame(()=>{const el=p.el&&$q(p.el);const vw=innerWidth,vh=innerHeight,cw=car.offsetWidth,ch=car.offsetHeight;
   if(tutVisivel(el)){const fixo=!!el.closest('#tabs,header');if(!fixo)el.scrollIntoView({block:'center',behavior:'instant'});
    const r=el.getBoundingClientRect(),m=6,top=Math.max(4,r.top-m),h=Math.min(r.height+2*m,vh*.55);bur.classList.remove('nada');
@@ -1544,12 +1728,12 @@ function tutPasso(){const p=TUT[tutI],T=$('tut'),bur=T.querySelector('.tut-burac
    const embaixo=top+h+12,y=embaixo+ch<vh-8?embaixo:Math.max(8,top-ch-12),x=Math.min(vw-cw-12,Math.max(12,r.left+r.width/2-cw/2));
    car.style.top=y+'px';car.style.left=x+'px'}
   else{bur.classList.add('nada');bur.removeAttribute('style');car.style.top=Math.max(12,vh/2-ch/2)+'px';car.style.left=Math.max(12,vw/2-cw/2)+'px'}
-  T.querySelector('[data-t=vai]').focus({preventScroll:true})})}
+  T.querySelector('[data-tut=vai]').focus({preventScroll:true})})}
 function tutorial(){tutI=0;$('tut').hidden=false;document.body.style.overflow='hidden';tutPasso()}
 function tutFim(){const T=$('tut');T.classList.add('saindo');setTimeout(()=>{T.hidden=true;T.classList.remove('saindo')},calmo.matches?0:300);document.body.style.overflow='';try{localStorage.setItem('ecomp-tut','1')}catch(e){}location.hash='#grade'}
-$('tut').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+$('tut').addEventListener('click',e=>{const b=e.target.closest('[data-tut]');if(!b)return;const t=b.dataset.tut;
  if(t==='pular')return tutFim();if(t==='volta'){tutI=Math.max(0,tutI-1);return tutPasso()}if(tutI>=TUT.length-1)return tutFim();tutI++;tutPasso()});
-addEventListener('keydown',e=>{if(!$('tut').hidden){if(e.key==='Escape')tutFim();else if(e.key==='ArrowRight')$q('#tut [data-t=vai]').click();else if(e.key==='ArrowLeft'&&tutI)$q('#tut [data-t=volta]').click()}});
+addEventListener('keydown',e=>{if(!$('tut').hidden){if(e.key==='Escape')tutFim();else if(e.key==='ArrowRight')$q('#tut [data-tut=vai]').click();else if(e.key==='ArrowLeft'&&tutI)$q('#tut [data-tut=volta]').click()}});
 addEventListener('resize',()=>{if(!$('tut').hidden)tutPasso()});
 
 
@@ -1582,7 +1766,7 @@ async function desenhaGrade(){const ch=chosen();if(!ch.length)return null;
  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
  /* título */
  x.fillStyle=C.ink;x.font=`600 54px ${F}`;x.textBaseline='alphabetic';x.fillText('Minha grade',P,P+56);
- x.fillStyle=C.mu;x.font=`400 26px ${F}`;x.fillText(`Eng. de Computação · UNIVASF · ${lista.length} disciplina${lista.length>1?'s':''} · ${tot} h`,P,P+100);
+ x.fillStyle=C.mu;x.font=`400 26px ${F}`;x.fillText(`${CUR.nome.replace('Engenharia','Eng.')} · UNIVASF · ${lista.length} disciplina${lista.length>1?'s':''} · ${tot} h`,P,P+100);
  /* cartão da grade */
  x.fillStyle=C.pa;rrect(x,P-14,gy-14,W-2*P+28,HD+gh+28,28);x.fill();x.strokeStyle=C.ln;x.lineWidth=1.5;x.stroke();
  x.textAlign='center';x.fillStyle=C.ink;x.font=`600 26px ${F}`;dshow.forEach((d,i)=>x.fillText(DN[d].toUpperCase(),gx+cw*i+cw/2,gy+42));
@@ -1624,11 +1808,11 @@ $('bShare').onclick=()=>compartilharGrade();
 /* ---------- etapas ---------- */
 const VIEWS=['cursadas','minhas','ofertas','grade'];
 function route(){let v=location.hash.slice(1);if(v==='montador')v='ofertas';if(!ABA_CURSADAS&&v==='cursadas')v='minhas';if(ABA_CURSADAS&&v==='minhas')v='cursadas';if(!VIEWS.includes(v))v=ABA_CURSADAS?'cursadas':'grade';if(v==='minhas')minhas();document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sujo&&v!=='cursadas'){sujo=false;mont()}scrollTo({top:0})}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{$('toast').hidden=true;route()});
 /* link dos veteranos ou de importar colado com o site já aberto: o navegador não recarrega, só troca o #, então trato aqui também */
-addEventListener('hashchange',()=>{if(/^#v-/.test(location.hash))checaVet();else if(/^#importar=/.test(location.hash)){const r=lerImport();if(r)mostraImport(r)}});
+addEventListener('hashchange',()=>{if(/^#v-/.test(location.hash))checaVet();else if(/^#importar=/.test(location.hash)){const k=cursoDoImport();if(k&&k!==CK){try{localStorage.setItem('gu-curso',k)}catch(e){}location.reload();return}const r=lerImport();if(r)mostraImport(r)}});
 addEventListener('claude:export',e=>e.detail.setRows('#cols',Object.values(DISC).map(d=>({Sigla:d.s,Disciplina:d.f,'Período':d.p||'optativa',CH:d.ch,'Pré-requisitos':(d.pre||[]).join(', '),'Co-requisitos':(d.co||[]).join(', '),'Situação':STL[status(d.s)]}))));
-function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{try{sbInit()}catch(e){}});contaUI();avisoDesktop();
+function start(d){const novo=!temCurso();NOVATO=novo;cursoUI();load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' / ').map(p=>fullProf(p,o)).join(' / ')})}catch(e){}checaVet();const imp=importaCursadas(),ext=lerImport();route();all();(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{try{sbInit()}catch(e){}});contaUI();avisoDesktop();
  let tutVisto=false;try{tutVisto=localStorage.getItem('ecomp-tut')==='1'}catch(e){}
  /* tira a tela de carregamento (fica no mínimo meio segundo pra não piscar) */
  /* fica pelo menos 1,6 s: dá tempo do logo terminar de se desenhar e respirar uma vez */
@@ -1638,7 +1822,8 @@ function start(d){load(d);try{S.of.forEach(o=>{if(o.prof)o.prof=o.prof.split(' /
  setTimeout(()=>{sp.classList.add('fora');document.body.classList.add('chegando');setTimeout(()=>{sp.remove();document.body.classList.remove('chegando');fimSplash()},950)},Math.max(900,1600-performance.now()));
  /* janelas da abertura esperam a tela de carregamento sair e o site chegar */
  const depois=f=>splashSaiu.then(()=>setTimeout(f,200));
- if(ext)depois(()=>mostraImport(ext));else if(imp)depois(()=>modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]));else if(!tutVisto)depois(tutorial)}
+ if(ext)depois(()=>mostraImport(ext));else if(imp)depois(()=>modal('Cursadas importadas',imp,[['OK',()=>{},'pri']]));else if(window.GU_ENTRADA==='nova'||(novo&&window.GU_ENTRADA!=='link'))depois(()=>escolheCurso(true));else if(!tutVisto)depois(tutorial)}
+const temCurso=()=>{try{return !!localStorage.getItem('gu-curso')||!!localStorage.getItem('ecomp-univasf-v1')}catch(e){return true}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

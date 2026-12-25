@@ -12,10 +12,21 @@ E.update(json.loads(rd('e3.json'))); d['EMENTARIO'] = E
 d['CODES'] = json.loads(rd('codes.json'))
 dados = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 profs = json.dumps(json.loads(rd('profs.json')), ensure_ascii=False)
+# outros cursos: cada um vira cursos/<chave>.js e o site só baixa o escolhido (o carregador decide qual)
+import hashlib
+lista = json.loads(rd('cursos', 'lista.json'))
+os.makedirs(os.path.join(R, 'cursos'), exist_ok=True)
+for c in lista:
+    if c['key'] != 'ecomp':
+        js = 'window.GU_CURSO=' + rd('cursos', c['key'] + '.json') + ';\n'
+        c['v'] = hashlib.sha1(js.encode()).hexdigest()[:8]     # muda o endereço quando o arquivo muda, pra não pegar versão velha do cache
+        open(os.path.join(R, 'cursos', c['key'] + '.js'), 'w', encoding='utf-8').write(js)
+cursos = ('<script type="application/json" id="cursos-lista">%s</script>\n<script>%s</script>'
+          % (json.dumps(lista, ensure_ascii=False, separators=(',', ':')), rd('cursos', 'carregador.js')))
 cfg = json.loads(rd('config.json'))          # chave pública (publishable) do supabase, a secret nunca vai aqui
 T, P = rd('legal', 'termos.html'), rd('legal', 'privacidade.html')
 h = (rd('template.html').replace('__DATA__', dados).replace('__PROFS__', profs)
-     .replace('__TERMOS__', T).replace('__PRIV__', P)
+     .replace('__IDENT__', rd('identidade.js')).replace('__CURSOS__', cursos).replace('__TERMOS__', T).replace('__PRIV__', P)
      .replace('__SB_URL__', cfg['url']).replace('__SB_KEY__', cfg['key']))
 # tira umas linhas que só servem pra pré-visualização e deixa o site puro
 h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)

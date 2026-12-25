@@ -2,7 +2,7 @@
 
 **Site:** https://lincolnarthur.github.io/gradesunivasf/
 
-Montador de grade e acompanhamento do curso de Engenharia de Computação da UNIVASF.
+Montador de grade e acompanhamento das engenharias da UNIVASF em Juazeiro: Computação (PPC IV e PPC III), Civil, Elétrica, Mecânica, Produção (PPC 2012 e 2024) e Agrícola e Ambiental.
 **Site não oficial, sem vínculo com a UNIVASF.** Inspirado por Daniel e Maic.
 
 ## Arquivos
@@ -12,6 +12,9 @@ Montador de grade e acompanhamento do curso de Engenharia de Computação da UNI
 | `index.html`, `termos.html`, `privacidade.html` | O site pronto, publicado pelo GitHub Pages. **Gerados pelo `build.py`: não edite à mão.** |
 | `src/template.html` | Página, estilos e todo o JavaScript (montador, leitura de PDF/planilha, avaliações). |
 | `src/p1.txt`, `src/e1.txt`, `src/e2.txt`, `src/e3.json` | Dados do PPC: disciplinas, pré-requisitos e ementas. |
+| `src/cursos/` | Dados dos outros cursos (`<curso>.json`), a lista de cursos e o `carregador.js`, que escolhe o curso antes do site abrir. |
+| `src/identidade.js` | Ícone e cor de cada curso. |
+| `cursos/` | Um `.js` por curso, baixado só quando a pessoa escolhe aquele curso. **Também gerado pelo `build.py`.** |
 | `src/codes.json` | Códigos do SIGAA → nome da disciplina. |
 | `src/profs.json` | Nomes completos dos professores e áreas (para completar nomes abreviados nas ofertas). |
 | `src/legal/` | Texto dos Termos de Uso e da Política de Privacidade. |
@@ -33,6 +36,8 @@ Botão pronto para o Cursos UNIVASF (manda o JSON salvo lá, sem converter): [`i
 Também aceita as disciplinas cursadas pelo endereço:
 `https://lincolnarthur.github.io/gradesunivasf/?cursadas=CDI-I,GA,MATM0120`
 (siglas do PPC ou códigos do SIGAA, separados por vírgula).
+
+Para abrir direto em um curso: `?curso=N`, com o id do curso no Cursos UNIVASF (1 a 6 e 9) ou o nome do arquivo em `cursos/` (`?curso=civil`).
 
 ## Créditos
 
